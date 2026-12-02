@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Join a team on Shramlekha</title>
+<style>
+  :root { --ink:#14122B; --muted:#5B5876; --violet:#5B3DF5; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; color:var(--ink);
+         font:16px/1.5 system-ui,-apple-system,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;
+         background:linear-gradient(160deg,#E9E2FF,#F6F5FC 60%,#DDF6FB); }
+  main { width:100%; max-width:440px; margin:20px; background:#fff; border-radius:24px; padding:26px; text-align:center;
+         box-shadow:0 18px 40px rgba(91,61,245,.12); }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p { color:var(--muted); margin:8px 0; }
+  a.btn { display:block; margin:18px 0 8px; padding:14px; border-radius:16px; background:var(--violet); color:#fff; font-weight:700; text-decoration:none; }
+  code { display:block; font-size:20px; font-weight:800; letter-spacing:1.5px; margin:10px 0; user-select:all; color:var(--ink); }
+  .small { font-size:13.5px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Join a team on Shramlekha</h1>
+  <p id="msg">Opening the app…</p>
+  <a class="btn" id="open" href="#">Open Shramlekha</a>
+  <p class="small" id="noapp">Don’t have the app yet? Install Shramlekha from the App Store or Play Store, then tap this link again.</p>
+  <p class="small" id="manual">Or open the app › Settings › Team, sign in or create an account, choose “Join a team” and enter:</p>
+  <code id="code"></code>
+</main>
+<script>
+  // The invite code is after the "#", so browsers never send it to any server.
+  var T = {
+    en: ["Join a team on Shramlekha", "Opening the app…", "Open Shramlekha",
+         "Don’t have the app yet? Install Shramlekha from the App Store or Play Store, then tap this link again.",
+         "Or open the app › Settings › Team, sign in or create an account, choose “Join a team” and enter:",
+         "If the app did not open, tap the button.", "This invite link is incomplete. Ask for a new one."],
+    hi: ["श्रमलेखा पर टीम में जुड़ें", "ऐप खुल रहा है…", "श्रमलेखा खोलें",
+         "ऐप अभी नहीं है? App Store या Play Store से श्रमलेखा इंस्टॉल करें, फिर यह लिंक दोबारा दबाएं।",
+         "या ऐप खोलें › सेटिंग › टीम, साइन इन करें या खाता बनाएं, “टीम में जुड़ें” चुनें और यह कोड लिखें:",
+         "ऐप न खुले तो बटन दबाएं।", "यह इनवाइट लिंक अधूरा है। नया लिंक मांगें।"],
+    gu: ["શ્રમલેખા પર ટીમમાં જોડાઓ", "એપ ખૂલી રહી છે…", "શ્રમલેખા ખોલો",
+         "એપ હજી નથી? App Store અથવા Play Store પરથી શ્રમલેખા ઇન્સ્ટોલ કરો, પછી આ લિંક ફરી દબાવો.",
+         "અથવા એપ ખોલો › સેટિંગ્સ › ટીમ, સાઇન ઇન કરો અથવા એકાઉન્ટ બનાવો, “ટીમમાં જોડાઓ” પસંદ કરો અને આ કોડ લખો:",
+         "એપ ન ખુલે તો બટન દબાવો.", "આ આમંત્રણ લિંક અધૂરી છે. નવી લિંક માંગો."]
+  };
+  var lang = ((navigator.language || "en").slice(0, 2)); var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  document.getElementById("title").textContent = t[0];
+  document.getElementById("msg").textContent = t[1];
+  document.getElementById("open").textContent = t[2];
+  document.getElementById("noapp").textContent = t[3];
+  document.getElementById("manual").textContent = t[4];
+  document.title = t[0];
+
+  var m = /[#&]c=([A-Za-z0-9-]{16,24})(?:&|$)/.exec(location.hash);
+  var code = m ? m[1].toUpperCase() : "";
+  if (code) {
+    document.getElementById("code").textContent = code;
+    var link = "shramlekha://join?code=" + encodeURIComponent(code);
+    document.getElementById("open").href = link;
+    // If the phone did not already open the app through the https link, open it with the app's own link.
+    location.href = link;
+    setTimeout(function () { document.getElementById("msg").textContent = t[5]; }, 1500);
+  } else {
+    document.getElementById("msg").textContent = t[6];
+    ["open", "noapp", "manual", "code"].forEach(function (id) { document.getElementById(id).hidden = true; });
+  }
+</script>
+</body>
+</html>
