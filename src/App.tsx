@@ -155,6 +155,7 @@ const HomePage = ({ setCurrentPage }: { setCurrentPage: (p: string) => void }) =
 
       <div className="hero-tags">
         <Tag icon={Code}>Swift · SwiftUI · Flutter · Kotlin</Tag>
+        <Tag icon={Code}>Android · Jetpack Compose · C++/NDK · OpenCV</Tag>
         <Tag icon={Zap}>Clean Architecture · BLoC · Coordinator</Tag>
         <Tag icon={Camera}>CI/CD · Fastlane · GitHub Actions</Tag>
         <Tag icon={Briefcase}>Fintech · Multi-tenant SaaS · White-Label</Tag>
@@ -184,18 +185,19 @@ const AboutPage = () => {
   const coreSkills = [
     { category: 'App Architecture', skills: ['Clean Architecture', 'MVVM', 'MVC', 'BLoC', 'Coordinator Pattern', 'Modularization (SPM)', 'Protocol-based DI', 'Deep Linking', 'Reusable Component Libraries', 'White-label Multi-tenant SaaS'] },
     { category: 'Swift & iOS UI', skills: ['Swift', 'Objective-C', 'UIKit', 'SwiftUI', 'Auto Layout', 'Universal iPhone/iPad UI', 'WKWebView & React Screens', 'Native Modules for Flutter', 'Accessibility (VoiceOver, Dynamic Type, WCAG)'] },
+    { category: 'Android & Native', skills: ['Kotlin', 'Java', 'Android SDK', 'Jetpack Compose', 'Coroutines & Flow', 'Hilt', 'Room', 'Camera2', 'SensorManager', 'JNI / NDK', 'C++17 & CMake', 'OpenCV', 'OpenGL ES 3.0', 'Multi-module Gradle'] },
     { category: 'Flutter & Dart', skills: ['Flutter', 'Dart', 'async/await, Futures, Streams', 'Widget & App Lifecycle', 'Platform Channels', 'Plugins & Packages', 'Responsive UI from Figma', 'Custom Widgets & Theming'] },
     { category: 'Reactive & State Management', skills: ['Streams & StreamBuilder', 'RxDart', 'BLoC', 'Cubit', 'Riverpod', 'Provider', 'GetX', 'Combine', 'RxSwift'] },
     { category: 'Concurrency', skills: ['Swift Concurrency (async/await, actors)', 'GCD', 'OperationQueue', 'Background Tasks', 'App Lifecycle'] },
     { category: 'Data & Networking', skills: ['REST', 'GraphQL & Subscriptions', 'WebSockets / Socket.IO', 'MQTT', 'URLSession', 'Alamofire', 'Codable', 'Firebase (Auth, Firestore, FCM)', 'API Contracts & Versioning'] },
     { category: 'Offline & Persistence', skills: ['Core Data', 'SQLite (sqflite, Drift)', 'Hive', 'Keychain', 'Offline Sync', 'Conflict Handling', 'Encrypted Local Storage'] },
-    { category: 'Quality & Testing', skills: ['XCTest', 'XCUITest', 'Snapshot Testing', 'Flutter Unit & Widget Tests', 'Coverage Gates', 'SonarQube', 'Static Analysis & Linting', 'Code Reviews'] },
+    { category: 'Quality & Testing', skills: ['XCTest', 'XCUITest', 'Snapshot Testing', 'Flutter Unit & Widget Tests', 'JUnit', 'Compose UI Test', 'GoogleTest', 'Coverage Gates', 'SonarQube', 'Static Analysis & Linting', 'Code Reviews'] },
     { category: 'Performance & Stability', skills: ['Instruments', 'Flutter DevTools', 'Launch-time, Memory & App-size Optimization', 'Firebase Crashlytics', 'Crash-free Targets', 'Production RCA'] },
     { category: 'Security', skills: ['Certificate Pinning', 'Secure Token Refresh', 'Encrypted Storage', 'Secure Sessions', 'OTP Authentication', 'Code Obfuscation'] },
     { category: 'CI/CD & Release', skills: ['GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Fastlane', 'CodeMagic', 'Code Signing & Provisioning', 'CocoaPods', 'SPM', 'App Store Connect & TestFlight', 'Phased Releases', 'Feature Flags', 'Firebase App Distribution'] },
     { category: 'Platform Features', skills: ['APNs & Push Notifications', 'StoreKit IAP & Subscriptions', 'Tap to Pay on iPhone', 'Card Readers & POS', 'PCI DSS', 'Payment Gateways', 'CallKit / VoIP', 'BLE / CoreBluetooth', 'Localisation in 14+ Languages'] },
     { category: 'Leadership', skills: ['ADRs & Design Docs', 'RCA Reports', 'Technical Roadmap', 'Architecture Reviews', 'Critical PR Approval', 'Mentoring 12+ Engineers', 'Agile / Scrum'] },
-    { category: 'Also', skills: ['Kotlin', 'Android', 'Jetpack Compose', 'AI-assisted Development'] }
+    { category: 'Also', skills: ['AI-assisted Development'] }
   ];
 
   return (
@@ -218,6 +220,11 @@ const AboutPage = () => {
           conflict handling; turns Figma designs into responsive, pixel-perfect UI, backed by unit and widget tests and
           tuned with Flutter DevTools.
         </p>
+        <p className="section-text" style={{ marginTop: '1rem' }}>
+          Recent Android work includes SurgiNav XR, a personal engineering prototype in Kotlin and C++: Camera2 and
+          sensor pipelines, JNI/NDK with OpenCV, OpenGL ES 3.0 visualization and a multi-module Clean Architecture,
+          using simulated data only.
+        </p>
       </GlassCard>
 
       <GlassCard>
@@ -229,6 +236,7 @@ const AboutPage = () => {
           <li>Testing strategy and quality gates: XCTest, XCUITest, snapshot, unit and widget tests, coverage, linting and release-readiness checks</li>
           <li>AI-accelerated CI/CD with GitHub Actions, GitLab CI/CD, Azure DevOps and Fastlane, cutting release cycles by 40%</li>
           <li>Optimizing app performance with 25% size reduction and 35% faster startup times, and root-cause analysis of production crashes</li>
+          <li>Native Android engineering: Kotlin, Jetpack Compose, Camera2, JNI/NDK, OpenCV, OpenGL ES and multi-module architecture</li>
           <li>Technical leadership: ADRs, design docs, architecture reviews, critical PR approval, and mentoring 12+ engineers through reviews and pairing</li>
         </ul>
       </GlassCard>
@@ -327,10 +335,11 @@ const ExperiencePage = () => {
     {
       company: 'Sunflower Lab',
       location: 'Vadodara, Gujarat',
-      role: 'Senior Flutter Developer',
+      role: 'Lead Mobile Engineer',
       period: 'Jun 2022 – May 2024',
       achievements: [
         'Led development of large-scale Flutter applications using BLoC, Flavors, and clean architecture patterns',
+        'Developed large-scale Flutter and native applications using modern architecture principles',
         'Reduced app size by 25% and improved startup time by 35% through performance optimization',
         'Implemented automated CI/CD pipelines with Fastlane and Firebase App Distribution',
         'Mentored junior developers and conducted architecture reviews'
@@ -339,10 +348,11 @@ const ExperiencePage = () => {
     {
       company: 'Knackit',
       location: 'Bengaluru, Karnataka',
-      role: 'Founding Engineer – iOS & Flutter Expert',
+      role: 'Founding Engineer – Native & Cross-platform Expert',
       period: 'Sep 2020 – May 2022',
       achievements: [
         'Built core product from scratch using Flutter and native iOS/Android modules as founding member',
+        'Developed native platform modules using method channels in Swift and Kotlin',
         'Established reusable component library and architecture patterns adopted company-wide',
         'Collaborated with founders to define technical roadmap and prioritize features',
         'Reduced app size by 50+ MB by replacing FFmpeg with native background method channels'

@@ -260,7 +260,7 @@ const response = await fetch('https://formsubmit.co/koratabhaym@gmail.com', {
                 │ • Leading 12+ engineers
                 │ • 40% faster release cycles
                 │
-2022 - 2024     │ Senior Flutter Developer @ Sunflower Lab
+2022 - 2024     │ Lead Mobile Engineer @ Sunflower Lab
                 │ • 25% app size reduction
                 │ • 35% faster startup times
                 │ • CI/CD pipeline implementation
