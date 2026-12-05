@@ -109,7 +109,7 @@ This portfolio website is a **premium, production-ready** single-page applicatio
 - **`HomePage`**: Hero section with profile, stats, and CTAs
 - **`AboutPage`**: Professional summary, skills matrix, domain expertise
 - **`ExperiencePage`**: Timeline of 6 companies with achievements
-- **`ProjectsPage`**: 9 featured projects with detailed descriptions
+- **`ProjectsPage`**: 12 featured projects with detailed descriptions
 - **`ContactPage`**: Interactive form with particle effects and neural network visualization
 
 ### State Management
@@ -310,7 +310,7 @@ const response = await fetch('https://formsubmit.co/koratabhaym@gmail.com', {
 - **Healthcare**: Real-time data, Appointments, Inventory
 - **High-Performance**: Socket integration, Market streaming
 
-### Featured Projects (9 Major Apps)
+### Featured Projects
 
 1. **LekhaSheet** - Professional spreadsheet productivity platform with CSV editing, search, filtering, sorting, and multi-format exports (Excel, PDF, JSON, JSONL)
 2. **XTSApp** - Enterprise trading platform with real-time market feeds
@@ -322,6 +322,7 @@ const response = await fetch('https://formsubmit.co/koratabhaym@gmail.com', {
 8. **Legacy Vault** - Location-based service with real-time tracking
 9. **Benefact4** - Social donation platform
 10. **Baby Led Weaning** - Multi-language nutrition guide
+11. **SurgiNav XR** - Android navigation and visualization engineering prototype (Camera2, sensors, C++/OpenCV, OpenGL ES); simulation only, not for clinical use
 
 ### Education
 

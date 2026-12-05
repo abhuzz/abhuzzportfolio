@@ -444,6 +444,21 @@ const ProjectsPage = () => {
       appStore: 'https://apps.apple.com/us/app/sundarkand-path/id6836735500'
     },
     {
+      title: 'SurgiNav XR',
+      description: 'Native Android engineering prototype for wearable-style navigation and real-time 3D visualization: camera and motion sensors, native C++ computer vision, spatial transforms and OpenGL rendering in a modular Clean Architecture. Simulation only, with synthetic data. Not a medical device and not for clinical use.',
+      features: [
+        'Camera2 pipeline with bounded frame buffers and latest-frame-wins processing, plus SensorManager acquisition and simulators',
+        'C++17 engine over JNI/NDK with OpenCV: ArUco marker detection, pose estimation and chessboard camera calibration',
+        'OpenGL ES 3.0 visualization with coordinate axes, reference grid, synthetic instrument and trajectory',
+        'Event-driven session and procedure state machines with Room persistence, audit trail and process-death recovery',
+        'Multi-module Gradle build with convention plugins, enforced module boundaries and Hilt dependency injection',
+        'Diagnostics console with performance metrics, structured logs and sanitized JSON export',
+        'JUnit, GoogleTest and Compose UI tests; simulated end-to-end flow verified on 32-bit and 64-bit Android phones'
+      ],
+      tags: ['Kotlin', 'Java', 'C++', 'Jetpack Compose', 'Camera2', 'SensorManager', 'JNI/NDK', 'CMake', 'OpenCV', 'OpenGL ES 3.0', 'Hilt', 'Room', 'Coroutines', 'Clean Architecture', 'GoogleTest'],
+      highlight: 'Android · Engineering Prototype'
+    },
+    {
       title: 'LekhaSheet',
       description: 'Professional spreadsheet productivity platform that transforms CSV files into editable spreadsheets with Excel-style editing, search, filtering, sorting, and multi-format exports.',
       features: [
