@@ -381,10 +381,10 @@ def article_page(p, kind):
         s, cap = p["shot"]
         aside = f"""<aside><div class="aside-card">{shot(s, cap)}<h3>{esc(p.get('aside_h', 'Try it in Shramlekha'))}</h3>
 <p style="color:var(--muted);font-size:15.5px">{esc(p.get('aside_p', 'Labour attendance, upad and payroll in one free app. Works offline, in Hindi, Gujarati and English.'))}</p>
-<a class="btn btn-primary" style="width:100%" href="{BASE}/#download">Get the app — free</a></div></aside>"""
+<a class="btn btn-primary" style="width:100%" href="{BASE}/#download">Get the app free</a></div></aside>"""
     cta = f"""<div class="cta-box"><h2 style="margin-top:0">{esc(p.get('cta_h', 'Keep your majdoor khata in Shramlekha'))}</h2>
 <p>{esc(p.get('cta_p', 'Mark daily hajri, note upad, let overtime calculate itself and send salary slips on WhatsApp. Free for up to 2 projects and 10 workers each.'))}</p>
-<a class="btn btn-primary" href="{BASE}/#download">Get the app — free</a></div>"""
+<a class="btn btn-primary" href="{BASE}/#download">Get the app free</a></div>"""
     body = f"""<main id="main">
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>

@@ -30,21 +30,21 @@ LANDINGS = [
         "title": "Labour Attendance App for Contractors & Factories | Shramlekha",
         "desc": "Mark daily labour attendance in seconds: present, half day, absent, overtime and shifts. Free app for contractors and factories. Works offline.",
         "kicker": "Labour attendance", "h1": "Labour Attendance App for Contractors & Factories",
-        "lead": "Mark the whole team's hajri in a few taps, even at a site with no network — and let the wages work themselves out.",
+        "lead": "Mark the whole team's hajri in a few taps, even at a site with no network, and let the wages work themselves out.",
         "answer": f"<p><strong>{APP} is a free labour attendance app</strong> for Indian contractors, factories, shops and farms. You mark each worker present, half day or absent, add overtime or shift hours, and the app keeps a monthly calendar and works out every worker's pay. It works offline and in Hindi, Gujarati and English.</p>",
         "body": """<h2>Why a register or Excel sheet is not enough</h2>
-<p>A paper muster roll gets wet, torn or lost, and the totals are added by hand at month end — usually late at night. Excel needs a laptop and someone who knows formulas. Neither tells you, at a glance, who is owed how much today.</p>
+<p>A paper muster roll gets wet, torn or lost, and the totals are added by hand at month end, usually late at night. Excel needs a laptop and someone who knows formulas. Neither tells you, at a glance, who is owed how much today.</p>
 <h2>What you can mark</h2>
 <ul>
 <li><strong>Present, half day or absent</strong> for each worker, one tap each, or the whole team at once.</li>
-<li><strong>Overtime hours</strong> and <strong>shift length</strong> — 8 hours, 12 hours or any length you use.</li>
+<li><strong>Overtime hours</strong> and <strong>shift length</strong>: 8 hours, 12 hours or any length you use.</li>
 <li><strong>Extra machines</strong> run by a worker in a shift (common in looms and embroidery units).</li>
 <li><strong>Units of piece work</strong> such as square feet, pieces or quintals, for piece-rate karigar.</li>
 </ul>
 <h2>What you get back</h2>
 <ul>
 <li>A month calendar for every worker, so disputes are settled in seconds.</li>
-<li>Today's count: how many present, half day, absent — per site.</li>
+<li>Today's count: how many present, half day, absent, per site.</li>
 <li>Pay worked out from attendance, overtime, upad and payments.</li>
 <li>A month-end sheet you can export to Excel, and salary slips you can send on WhatsApp.</li>
 </ul>
@@ -63,7 +63,7 @@ LANDINGS = [
         "title": "Labour Payroll & Salary App with WhatsApp Payslip | Shramlekha",
         "desc": "Simple labour payroll for small businesses: daily, monthly, piece-rate and contract wages, upad deductions, overtime and WhatsApp payslips. Free.",
         "kicker": "Payroll & salary", "h1": "Labour Payroll & Salary Software with WhatsApp Payslip",
-        "lead": "Payroll made for people who pay workers in cash or UPI — not for HR departments.",
+        "lead": "Payroll made for people who pay workers in cash or UPI, not for HR departments.",
         "answer": f"<p><strong>{APP} is a simple payroll app for labour and small-business staff.</strong> It supports daily wage, monthly salary, piece rate and contract pay; adds overtime, half days and shifts; takes off upad (advances); and makes a PDF salary slip you can share on WhatsApp in English, Hindi or Gujarati.</p>",
         "body": """<h2>Every way you pay people</h2>
 <table><thead><tr><th>Wage type</th><th>Who uses it</th><th>How Shramlekha pays it</th></tr></thead><tbody>
@@ -76,11 +76,11 @@ LANDINGS = [
 <ol>
 <li>Mark attendance and overtime through the month.</li>
 <li>Note every upad (advance) and part payment as you give it.</li>
-<li>At month end, Shramlekha shows each worker's balance — highest first.</li>
+<li>At month end, Shramlekha shows each worker's balance, highest first.</li>
 <li>Pay, and share the salary slip on WhatsApp. The month is settled.</li>
 </ol>
 <h2>What is on the salary slip</h2>
-<p>Worker name, month, days present and half days, overtime, rate, gross pay, upad and payments taken off, and the balance — in the worker's language. See the <a href="/ShramlekhaApp/guides/labour-payslip-format/">payslip format guide</a>.</p>
+<p>Worker name, month, days present and half days, overtime, rate, gross pay, upad and payments taken off, and the balance, in the worker's language. See the <a href="/ShramlekhaApp/guides/labour-payslip-format/">payslip format guide</a>.</p>
 <h2>Month-end payroll sheet</h2>
 <p>On Pro, factory projects get a monthly pay sheet with days, overtime hours, rate, advances and balance for every worker, which you can export to Excel for your accountant.</p>""",
         "faq": [
@@ -96,13 +96,13 @@ LANDINGS = [
         "title": "Upad & Advance Khata App for Workers – Shramlekha",
         "desc": "Keep every worker's upad (advance) khata on your phone. Each advance is taken off the next payment automatically. Free, offline, Hindi and Gujarati.",
         "kicker": "Upad khata", "h1": "Upad & Advance Khata App for Workers",
-        "lead": "Every upad written down, every balance right — no more “I took only ₹2,000, not ₹3,000”.",
+        "lead": "Every upad written down, every balance right, no more “I took only ₹2,000, not ₹3,000”.",
         "answer": f"<p><strong>{APP} keeps an upad (advance) khata for every worker.</strong> Note each advance with its date and amount; the app keeps a running advance balance and takes it off the worker's next payment automatically, and the salary slip shows exactly what was deducted.</p>",
         "body": """<h2>Why upad causes fights</h2>
-<p>Advances are given in a hurry — at the site, at the gate, on the phone. They get written on a slip, a diary page or nowhere. At month end nobody agrees on the total. A clear upad khata protects both you and the worker.</p>
+<p>Advances are given in a hurry, at the site, at the gate, on the phone. They get written on a slip, a diary page or nowhere. At month end nobody agrees on the total. A clear upad khata protects both you and the worker.</p>
 <h2>How the upad khata works in Shramlekha</h2>
 <ul>
-<li><strong>Two taps to note an upad</strong> — or say it: “Ramesh upad 500”.</li>
+<li><strong>Two taps to note an upad</strong>, or say it: “Ramesh upad 500”.</li>
 <li><strong>Running balance</strong> for each worker: earned so far, upad given, payments made, still to pay.</li>
 <li><strong>Automatic deduction</strong> from the next payment, shown line by line on the salary slip.</li>
 <li><strong>Full history</strong> of every change, so an entry can never be quietly edited.</li>
@@ -128,9 +128,9 @@ LANDINGS = [
         "title": "Mazdoor Hajri & Pagar App – Majdoor Khata | Shramlekha",
         "desc": "Mazdoor hajri and pagar app in Hindi, Gujarati and English: daily attendance, wages, upad and payments in one majdoor khata. Free and offline.",
         "kicker": "मजदूर हाजिरी · મજૂર હાજરી", "h1": "Mazdoor Hajri & Pagar App",
-        "lead": "Majdoor ki hajri, pagar aur upad — ek hi khate mein, aapki bhasha mein.",
-        "answer": f"<p><strong>{APP} (Majdoor Khata) is a mazdoor hajri and pagar app</strong> for Indian contractors, farmers and business owners. It records each majdoor's daily attendance (hajri), works out the wage (pagar) with overtime and half days, keeps the upad khata, and sends the salary slip on WhatsApp — in Hindi (मजदूर खाता), Gujarati (મજૂર ખાતું) or English.</p>",
-        "body": """<h2>Hajri, pagar, upad — all three in one place</h2>
+        "lead": "Majdoor ki hajri, pagar aur upad, ek hi khate mein, aapki bhasha mein.",
+        "answer": f"<p><strong>{APP} (Majdoor Khata) is a mazdoor hajri and pagar app</strong> for Indian contractors, farmers and business owners. It records each majdoor's daily attendance (hajri), works out the wage (pagar) with overtime and half days, keeps the upad khata, and sends the salary slip on WhatsApp, in Hindi (मजदूर खाता), Gujarati (મજૂર ખાતું) or English.</p>",
+        "body": """<h2>Hajri, pagar, upad, all three in one place</h2>
 <table><thead><tr><th>You do</th><th>Shramlekha does</th></tr></thead><tbody>
 <tr><td>Mark hajri: haazir, aadha din, gairhaazir</td><td>Keeps a calendar for every majdoor</td></tr>
 <tr><td>Add overtime hours</td><td>Adds overtime to the pagar</td></tr>
@@ -140,7 +140,7 @@ LANDINGS = [
 <h2>Bina internet, apni bhasha mein</h2>
 <p>Shramlekha works without internet at the site or farm. Use it in हिन्दी, ગુજરાતી or English, and send slips in the worker's own language.</p>
 <h2>For every kind of majdoor</h2>
-<p>Construction labour and mistri, factory and loom workers, khet majdoor, loading and transport helpers, catering staff — paid by the day, the month, the piece or the contract.</p>
+<p>Construction labour and mistri, factory and loom workers, khet majdoor, loading and transport helpers, catering staff, paid by the day, the month, the piece or the contract.</p>
 <p lang="hi-IN">हिन्दी में पढ़ें: <a href="/ShramlekhaApp/hi/">मजदूर खाता: हाजिरी व पगार ऐप</a> · <span lang="gu-IN">ગુજરાતીમાં વાંચો: <a href="/ShramlekhaApp/gu/">મજૂર ખાતું: હાજરી અને પગાર એપ</a></span></p>""",
         "faq": [
             ("What is the best app for mazdoor hajri?", "Pick an app that works offline, speaks your language, handles half days, overtime and upad, and sends slips on WhatsApp. Shramlekha does all of these and is free for up to 2 sites and 10 workers each."),
@@ -155,7 +155,7 @@ LANDINGS = [
         "title": "Overtime Calculator for Labour & Staff (India) | Shramlekha",
         "desc": "Free overtime calculator for India: enter a daily or monthly wage, normal hours and overtime hours to get overtime pay at 1×, 1.5× or 2×.",
         "kicker": "Free tool", "h1": "Overtime Calculator for Labour & Staff",
-        "lead": "Work out overtime pay in seconds — from a daily wage or a monthly salary.",
+        "lead": "Work out overtime pay in seconds, from a daily wage or a monthly salary.",
         "answer": """<p><strong>Overtime pay = (daily wage ÷ normal hours per day) × overtime rate × overtime hours.</strong> For a monthly salary, first get the daily wage by dividing by the working days in the month (often 26). Under India's factory law, overtime is paid at twice the ordinary rate.</p>""",
         "body": """<form class="calc" id="otcalc" onsubmit="return false" aria-label="Overtime calculator">
 <div class="fields">
@@ -182,7 +182,7 @@ LANDINGS = [
 <tr class="total"><td>Overtime pay for 10 hours</td><td class="num">₹1,750</td></tr>
 </tbody></table>
 <h2>Let Shramlekha do it every day</h2>
-<p>In Shramlekha you just enter the overtime hours (or the shift length) on the day. The overtime is added to the worker's pay automatically, together with half days, double shifts and extra machines — and shows up on the salary slip.</p>
+<p>In Shramlekha you just enter the overtime hours (or the shift length) on the day. The overtime is added to the worker's pay automatically, together with half days, double shifts and extra machines, and shows up on the salary slip.</p>
 <p>Want the rules behind the numbers? Read <a href="/ShramlekhaApp/guides/overtime-calculation-factory-workers-india/">overtime calculation for factory workers in India</a>.</p>""" + LAW_NOTE,
         "faq": [
             ("How is overtime calculated for daily wage workers?", "Divide the daily wage by the normal hours to get the hourly rate, multiply by the overtime rate (2× under factory law) and by the overtime hours."),
@@ -201,8 +201,8 @@ LANDINGS = [
         "answer": f"<p><strong>{APP} is a payroll app for labour contractors.</strong> Make a project for each site; mark hajri, overtime and piece work per site; note upad and payments; record what the client paid and what you spent; and see each site's real profit, with monthly reports and Excel export.</p>",
         "body": """<h2>Run every site from one app</h2>
 <ul>
-<li><strong>A project per site</strong> with its own workers, khata and reports — or move a worker between sites.</li>
-<li><strong>Daily, piece-rate and contract pay</strong> — for example tile or plaster work per square foot.</li>
+<li><strong>A project per site</strong> with its own workers, khata and reports, or move a worker between sites.</li>
+<li><strong>Daily, piece-rate and contract pay</strong>: for example tile or plaster work per square foot.</li>
 <li><strong>Client payments and site expenses</strong>, so you see the real profit of each site.</li>
 <li><strong>Monthly and site-wise reports</strong> with Excel export for your accountant.</li>
 <li><strong>Supervisors</strong> (Business plan) who mark attendance only for their own site, with your approval.</li>
@@ -227,12 +227,12 @@ LANDINGS = [
         "title": "Payroll & Attendance App for Surat Textile Units | Shramlekha",
         "desc": "Payroll for Surat textile, powerloom, embroidery and diamond units: 12-hour shifts, overtime, extra machines, piece rate and Gujarati salary slips.",
         "kicker": "Surat · સુરત", "h1": "Payroll & Labour Attendance App for Surat Textile Units",
-        "lead": "Shifts, looms, machines, piece rate and upad — the way Surat's units actually pay.",
-        "answer": f"<p><strong>{APP} is built for Surat's textile, powerloom, embroidery and diamond units.</strong> It handles day and night shifts of any length, overtime, extra machines run by one worker, piece rate, and upad, and makes salary slips in Gujarati, Hindi or English — so karigar from Gujarat, Odisha, UP or Bihar can all read theirs.</p>",
+        "lead": "Shifts, looms, machines, piece rate and upad, the way Surat's units actually pay.",
+        "answer": f"<p><strong>{APP} is built for Surat's textile, powerloom, embroidery and diamond units.</strong> It handles day and night shifts of any length, overtime, extra machines run by one worker, piece rate, and upad, and makes salary slips in Gujarati, Hindi or English, so karigar from Gujarat, Odisha, UP or Bihar can all read theirs.</p>",
         "body": """<h2>What makes Surat payroll different</h2>
 <ul>
 <li><strong>12-hour shifts</strong>, day and night, and double shifts.</li>
-<li><strong>One worker, several machines</strong> — extra machines are paid extra.</li>
+<li><strong>One worker, several machines</strong>: extra machines are paid extra.</li>
 <li><strong>Piece rate</strong> for embroidery, folding, checking and diamond work.</li>
 <li><strong>Upad every week</strong> and settlement at month end.</li>
 <li><strong>Workers from many states</strong>, so slips are needed in more than one language.</li>
@@ -246,7 +246,7 @@ LANDINGS = [
 <tr><td>Attendance cards for 100+ workers</td><td>Scan them with AI (Business plan) and check each card</td></tr>
 </tbody></table>
 <h2>Month-end in minutes</h2>
-<p>Factory projects (Pro) include a monthly pay sheet — days, overtime hours, machines, rate, upad and balance for every worker — with Excel export and Excel register import.</p>
+<p>Factory projects (Pro) include a monthly pay sheet, days, overtime hours, machines, rate, upad and balance for every worker, with Excel export and Excel register import.</p>
 <p lang="gu-IN">ગુજરાતીમાં: <a href="/ShramlekhaApp/gu/">મજૂર ખાતું: હાજરી અને પગાર એપ</a></p>""",
         "faq": [
             ("Does it support 12-hour shifts?", "Yes. Set the shift length to 12 hours (or any length) and overtime is counted beyond it."),
@@ -261,11 +261,11 @@ LANDINGS = [
         "title": "Farm Labour Attendance & Wages App for Farmers | Shramlekha",
         "desc": "Khet majdoor hajri and pagar app: daily farm labour attendance, harvest piece rate, upad and payments. Works offline in Hindi and Gujarati. Free.",
         "kicker": "For farmers · किसान · ખેડૂત", "h1": "Farm Labour Attendance & Wages App for Farmers",
-        "lead": "Khet majdoor ki hajri, kataai ka hisaab aur upad — bina internet, apne phone mein.",
+        "lead": "Khet majdoor ki hajri, kataai ka hisaab aur upad, bina internet, apne phone mein.",
         "answer": f"<p><strong>{APP} helps farmers keep farm labour accounts.</strong> Mark daily attendance of khet majdoor, pay by the day or by the piece (per bag, quintal, row or acre), note upad, and see each worker's balance. It works without internet in the field, in Hindi, Gujarati and English.</p>",
         "body": """<h2>Farm labour, the way it really works</h2>
 <ul>
-<li><strong>Daily labour</strong> for sowing, weeding and spraying — full day or half day.</li>
+<li><strong>Daily labour</strong> for sowing, weeding and spraying, full day or half day.</li>
 <li><strong>Seasonal gangs</strong> at harvest, often through a mukadam (gang leader).</li>
 <li><strong>Piece work</strong> such as picking per kg, cutting per acre or loading per bag.</li>
 <li><strong>Advances</strong> given before the season, recovered at harvest.</li>
@@ -288,7 +288,7 @@ GUIDES_INDEX = {
     "title": "Labour Salary, Upad, Muster Roll & Payslip Guides | Shramlekha",
     "desc": "Free guides for Indian employers: labour salary format, upad khata, muster roll, overtime calculation, payslip format and Surat unit payroll.",
     "kicker": "Free guides", "h1": "Guides for paying workers the right way",
-    "lead": "Formats, formulas and examples for contractors, factories, shops and farmers — with free templates.",
+    "lead": "Formats, formulas and examples for contractors, factories, shops and farmers, with free templates.",
 }
 
 GUIDES = [
@@ -297,7 +297,7 @@ GUIDES = [
         "title": "Labour Salary Calculation Format (Excel + Example)",
         "desc": "Labour salary calculation format with formula and example: days, half days, overtime, piece work, upad deduction and net pay. Free Excel template.",
         "kicker": "Guide · Salary", "h1": "Labour Salary Calculation Format in Excel and App",
-        "lead": "The one formula behind every labour salary — with a worked example and a free template.",
+        "lead": "The one formula behind every labour salary, with a worked example and a free template.",
         "answer": """<p><strong>Net pay = (full days × daily rate) + (half days × daily rate ÷ 2) + overtime pay + piece-work pay − upad (advances) − payments already made.</strong> For a monthly salary, the daily rate is the monthly salary ÷ working days in the month.</p>""",
         "body": """<h2>The columns you need</h2>
 <table><thead><tr><th>Column</th><th>What goes in it</th></tr></thead><tbody>
@@ -329,7 +329,7 @@ GUIDES = [
 </ul>
 <p><a class="dl" href="/ShramlekhaApp/assets/templates/labour-salary-sheet.csv" download>⬇ Download the salary sheet template (opens in Excel)</a></p>
 <h2>The faster way</h2>
-<p>Excel still needs you to count the days from the register. In Shramlekha you mark hajri and upad as they happen, and the net pay is ready every day — with a WhatsApp slip for each worker.</p>""" + LAW_NOTE,
+<p>Excel still needs you to count the days from the register. In Shramlekha you mark hajri and upad as they happen, and the net pay is ready every day, with a WhatsApp slip for each worker.</p>""" + LAW_NOTE,
         "faq": [
             ("How do I calculate salary for half days?", "Pay half the daily rate for each half day. For monthly staff, first get the daily rate by dividing the monthly salary by the working days in the month."),
             ("Should upad be deducted before or after overtime?", "Work out the full gross pay first (days, half days, overtime and piece work), then take off upad and payments already made."),
@@ -356,12 +356,12 @@ GUIDES = [
 <table><thead><tr><th>Date</th><th>Worker</th><th class="num">Upad</th><th>Mode</th><th>Given by</th><th class="num">Advance balance</th></tr></thead><tbody>
 <tr><td>03-12</td><td>Ramesh</td><td class="num">₹1,000</td><td>Cash</td><td>Self</td><td class="num">₹1,000</td></tr>
 <tr><td>09-12</td><td>Ramesh</td><td class="num">₹1,500</td><td>UPI</td><td>Supervisor</td><td class="num">₹2,500</td></tr>
-<tr><td>31-12</td><td>Ramesh</td><td class="num">−₹2,500</td><td>Adjusted in salary</td><td>—</td><td class="num">₹0</td></tr>
+<tr><td>31-12</td><td>Ramesh</td><td class="num">−₹2,500</td><td>Adjusted in salary</td><td>-</td><td class="num">₹0</td></tr>
 </tbody></table>
 <h2>Big advances spread over months</h2>
 <p>For a large advance (for a wedding or a festival), agree with the worker how much to take off each month and write it down. Take only what you agreed, and keep the remaining balance visible.</p>
 <h2>Doing it in Shramlekha</h2>
-<p>Tap the worker, choose upad, enter the amount — or say “Ramesh upad 500”. The advance balance updates, is taken off the next payment, and appears on the salary slip. Every change is kept in the history.</p>""",
+<p>Tap the worker, choose upad, enter the amount, or say “Ramesh upad 500”. The advance balance updates, is taken off the next payment, and appears on the salary slip. Every change is kept in the history.</p>""",
         "faq": [
             ("What is the difference between upad and payment?", "Upad is money given before the wage is due. A payment settles wages already earned. Both reduce what you still owe."),
             ("Can a worker take more upad than he has earned?", "It happens, especially before festivals. The worker's balance then shows that the worker owes you, and it is recovered from later wages."),
@@ -408,7 +408,7 @@ GUIDES = [
         "title": "Overtime Calculation for Factory Workers in India",
         "desc": "How overtime is calculated for factory workers in India: when it starts, the 2× rule, the formula for daily and monthly wages, and an example.",
         "kicker": "Guide · Overtime", "h1": "Overtime Calculation for Factory Workers in India",
-        "lead": "When overtime starts, what rate to pay, and the exact formula — with an example.",
+        "lead": "When overtime starts, what rate to pay, and the exact formula, with an example.",
         "answer": """<p><strong>A factory worker who works more than 9 hours in a day or 48 hours in a week is paid overtime at twice the ordinary rate of wages.</strong> Overtime pay = (ordinary daily wage ÷ normal daily hours) × 2 × overtime hours. The ordinary rate includes basic wage and allowances, but not bonus or overtime.</p>""",
         "body": """<h2>When does overtime start?</h2>
 <p>India's Factories Act set the limits at 9 hours a day and 48 hours a week, with overtime at twice the ordinary rate for work beyond them. The new Occupational Safety, Health and Working Conditions Code keeps overtime at twice the normal rate. Your state may set its own details, so check the current rules.</p>
@@ -442,7 +442,7 @@ GUIDES = [
         "title": "Payslip Format for Labour & Daily-Wage Workers (Sample)",
         "desc": "Simple salary slip format for labour and daily-wage workers: what to include, a sample, Hindi and Gujarati terms, and sending it on WhatsApp.",
         "kicker": "Guide · Payslip", "h1": "Payslip Format for Labour and Daily-Wage Workers",
-        "lead": "A one-page slip the worker can read and check — and you can send on WhatsApp.",
+        "lead": "A one-page slip the worker can read and check, and you can send on WhatsApp.",
         "answer": """<p><strong>A labour payslip should show:</strong> employer and worker name, the period, days present and half days, overtime hours, rate, gross pay, every deduction (upad, payments already made), and the net amount paid, with the date and mode of payment.</p>""",
         "body": """<h2>Sample payslip</h2>
 <table><tbody>
@@ -481,8 +481,8 @@ GUIDES = [
         "title": "Payroll for Surat Textile & Diamond Units: Shifts & Piece Rate",
         "desc": "How to run payroll for Surat textile, powerloom, embroidery and diamond units: 12-hour shifts, overtime, extra machines, piece rate and upad.",
         "kicker": "Guide · Surat", "h1": "Payroll for Surat Textile and Diamond Units",
-        "lead": "Shifts, looms, heads, pieces and upad — a practical way to keep it all right.",
-        "answer": """<p><strong>Surat unit payroll usually combines four things:</strong> shift attendance (often 12-hour day and night shifts), overtime beyond the normal hours, extra pay for running more machines or heads, and piece rate — less weekly upad, settled at month end with a slip the worker can read.</p>""",
+        "lead": "Shifts, looms, heads, pieces and upad, a practical way to keep it all right.",
+        "answer": """<p><strong>Surat unit payroll usually combines four things:</strong> shift attendance (often 12-hour day and night shifts), overtime beyond the normal hours, extra pay for running more machines or heads, and piece rate, less weekly upad, settled at month end with a slip the worker can read.</p>""",
         "body": """<h2>Powerloom and embroidery units</h2>
 <ul>
 <li>Shift attendance, day and night, with double shifts marked separately.</li>
@@ -505,7 +505,7 @@ GUIDES = [
 <tr class="total"><td>Net pay</td><td class="num">₹13,780</td></tr>
 </tbody></table>
 <h2>Attendance cards for the whole unit</h2>
-<p>Many units still use printed attendance cards. On the Business plan, Shramlekha's AI reads them — present, half day, double shifts, extra machines and advances — and shows each card to check before saving. Factory projects (Pro) give you a monthly pay sheet with Excel export and Excel register import.</p>""" + LAW_NOTE,
+<p>Many units still use printed attendance cards. On the Business plan, Shramlekha's AI reads them, present, half day, double shifts, extra machines and advances, and shows each card to check before saving. Factory projects (Pro) give you a monthly pay sheet with Excel export and Excel register import.</p>""" + LAW_NOTE,
         "faq": [
             ("Can Shramlekha read attendance cards?", "Yes, on the Business plan. In a real test it read 20 workers' cards for a full month in 50 seconds; every card is shown for you to check."),
             ("Can slips be in Gujarati and Hindi?", "Yes. Each worker's slip can be in English, Hindi or Gujarati."),
@@ -520,13 +520,13 @@ SUPPORT = {
     "title": "Shramlekha Support – Help, Contact and Common Questions",
     "desc": "Get help with Shramlekha (Majdoor Khata): contact support by email, back up and restore, team invites, subscriptions and common questions.",
     "kicker": "Support", "h1": "How can we help?",
-    "lead": "Write to us any time — in English, Hindi or Gujarati.",
+    "lead": "Write to us any time, in English, Hindi or Gujarati.",
     "answer": """<p><strong>Email:</strong> <a href="mailto:abhaykorat@zohomail.in?subject=Shramlekha%20support">abhaykorat@zohomail.in</a><br>
 Tell us your phone model, the app version (shown in Settings) and what happened. Please do not send passwords or backup files.</p>""",
     "body": """<h2>Backups and moving to a new phone</h2>
 <p>Shramlekha keeps your records on your phone, encrypted. Make a backup from Settings › Backup and keep it on your phone or wherever you choose (for example iCloud Drive, Google Drive or your computer). On the new phone, install Shramlekha and restore that backup. We never store your backups on our servers, so we cannot recover data you have not backed up.</p>
 <h2>Team invites</h2>
-<p>Got an invite link? Open it on your phone. If the app is not installed, install it first and tap the link again — or open Settings › Team › Join a team and enter the code.</p>
+<p>Got an invite link? Open it on your phone. If the app is not installed, install it first and tap the link again, or open Settings › Team › Join a team and enter the code.</p>
 <h2>Subscriptions</h2>
 <p>Pro and Business are in-app subscriptions. To cancel or change, use your App Store account settings (iPhone) or Google Play › Subscriptions (Android). Cancel at least 24 hours before the period ends to avoid the next charge.</p>
 <h2>Common questions</h2>""",
