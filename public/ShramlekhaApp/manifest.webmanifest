@@ -1,0 +1,20 @@
+{
+ "name": "Shramlekha – Majdoor Khata",
+ "short_name": "Shramlekha",
+ "start_url": "/ShramlekhaApp/",
+ "display": "browser",
+ "background_color": "#F7F6FD",
+ "theme_color": "#5B3DF5",
+ "icons": [
+  {
+   "src": "/ShramlekhaApp/assets/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/ShramlekhaApp/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

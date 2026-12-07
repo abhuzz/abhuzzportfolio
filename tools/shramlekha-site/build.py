@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""Builds the Shramlekha website into public/ShramlekhaApp/.
+
+Run from the repository root:  python3 tools/shramlekha-site/build.py
+Every page is plain HTML (fast, readable by search engines and AI assistants without running scripts).
+Content lives in content_home.py (home page in English, Hindi, Gujarati) and content_pages.py (landing pages, guides).
+"""
+import html
+import json
+import os
+import sys
+from datetime import date
+
+sys.path.insert(0, os.path.dirname(__file__))
+from content_home import HOME  # noqa: E402
+from content_pages import LANDINGS, GUIDES, SUPPORT, GUIDES_INDEX, TEMPLATES  # noqa: E402
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT_DIR, "public", "ShramlekhaApp")
+SITE = "https://abhaykorat.com"
+BASE = "/ShramlekhaApp"
+TODAY = date.today().isoformat()
+EMAIL = "abhaykorat@zohomail.in"
+SHOTS = ["01_home", "02_workers", "03_attendance", "04_worker", "05_worker_calendar",
+         "06_pay", "07_entries", "08_money", "09_payroll", "10_history"]
+
+ICONS = {
+    "calendar": '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2.5 2.5L16 13"/>',
+    "wallet": '<path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.6"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "whatsapp": '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1.2-1.1 1.8.8-.4 1.6c-3.6.2-7.3-3.5-7.1-7.1l1.6-.4.8 1.8z"/>',
+    "chart": '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    "lang": '<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 8"/><path d="M13 21l4.5-10 4.5 10M14.5 18h6"/>',
+    "scan": '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    "helmet": '<path d="M3 17h18M5 17v-3a7 7 0 0 1 14 0v3"/><path d="M10 7V5h4v2"/>',
+    "factory": '<path d="M3 21V10l6 3V10l6 3V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
+    "leaf": '<path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 21l8-8"/>',
+    "shop": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v10h14V11M10 21v-5h4v5"/>',
+    "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/>',
+    "truck": '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    "widget": '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    "watch": '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 10v2l1.5 1"/>',
+    "team": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+    "lock": '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    "offline": '<path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5.2-2.7M16.9 10.6A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01M3 3l18 18"/>',
+    "history": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+    "backup": '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+    "noads": '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    "apple": '<path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-3.1-4.2zM14 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z" fill="currentColor" stroke="none"/>',
+    "play": '<path d="M4 3.5v17l9.5-8.5z" fill="#34D399" stroke="none"/><path d="M4 3.5l12.5 7-3 3z" fill="#60A5FA" stroke="none"/><path d="M4 20.5l12.5-7-3-3z" fill="#F87171" stroke="none"/><path d="M16.5 10.5L20 12.5l-3.5 2-3-2z" fill="#FBBF24" stroke="none"/>',
+}
+
+
+def icon(name, cls=""):
+    return (f'<span class="ic {cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
+
+
+def raw_icon(name, size=28):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="1.9" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def shot(name, alt, eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<div class="phone"><img src="{BASE}/assets/shots/{name}.jpg" width="600" height="1304" '
+            f'alt="{esc(alt)}" decoding="async" {load}></div>')
+
+
+# ---------- shared page frame ----------
+
+UI = {
+    "en": {"features": "Features", "who": "Who it's for", "guides": "Guides", "faq": "FAQ", "support": "Support",
+           "get": "Get the app", "menu": "Menu", "skip": "Skip to content", "tag": "Majdoor Khata · Labour Payroll",
+           "f_app": "App", "f_for": "Made for", "f_guides": "Free guides", "f_help": "Help",
+           "privacy": "Privacy Policy", "terms": "Terms of Use", "made": "Made in India by SAHASTRASTACK"},
+    "hi": {"features": "फ़ीचर", "who": "किसके लिए", "guides": "गाइड", "faq": "सवाल", "support": "सहायता",
+           "get": "ऐप लें", "menu": "मेन्यू", "skip": "सीधे पढ़ें", "tag": "मजदूर खाता · हाजिरी व पगार",
+           "f_app": "ऐप", "f_for": "किसके लिए", "f_guides": "मुफ़्त गाइड", "f_help": "मदद",
+           "privacy": "प्राइवेसी पॉलिसी", "terms": "उपयोग की शर्तें", "made": "भारत में बना · SAHASTRASTACK"},
+    "gu": {"features": "ફીચર્સ", "who": "કોના માટે", "guides": "ગાઇડ", "faq": "પ્રશ્નો", "support": "મદદ",
+           "get": "એપ મેળવો", "menu": "મેનુ", "skip": "સીધું વાંચો", "tag": "મજૂર ખાતું · હાજરી અને પગાર",
+           "f_app": "એપ", "f_for": "કોના માટે", "f_guides": "મફત ગાઇડ", "f_help": "મદદ",
+           "privacy": "પ્રાઇવસી પોલિસી", "terms": "ઉપયોગની શરતો", "made": "ભારતમાં બનેલું · SAHASTRASTACK"},
+}
+HOME_PATH = {"en": f"{BASE}/", "hi": f"{BASE}/hi/", "gu": f"{BASE}/gu/"}
+LOCALE = {"en": "en_IN", "hi": "hi_IN", "gu": "gu_IN"}
+HREFLANG = {"en": "en-IN", "hi": "hi-IN", "gu": "gu-IN"}
+
+
+def head(lang, title, desc, path, jsonld, og_image=None, alternates=None, extra=""):
+    og_image = og_image or f"{SITE}{BASE}/assets/og-{lang}.jpg"
+    alt = ""
+    if alternates:
+        for code, p in alternates.items():
+            alt += f'<link rel="alternate" hreflang="{HREFLANG[code]}" href="{SITE}{p}">\n'
+        alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alternates["en"]}">\n'
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>'
+                   for j in jsonld)
+    return f"""<!doctype html>
+<html lang="{HREFLANG[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+{alt}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#5B3DF5">
+<meta name="author" content="SAHASTRASTACK">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shramlekha">
+<meta property="og:locale" content="{LOCALE[lang]}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{og_image}">
+<link rel="icon" href="{BASE}/assets/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="{BASE}/assets/icon-180.png">
+<link rel="manifest" href="{BASE}/manifest.webmanifest">
+<link rel="stylesheet" href="{BASE}/assets/site.css">
+{ld}
+{extra}</head>
+<body>
+"""
+
+
+def header(lang, current=""):
+    u = UI[lang]
+    home = HOME_PATH[lang]
+    links = [("features", f"{home}#features"), ("who", f"{home}#who"), ("guides", f"{BASE}/guides/"),
+             ("faq", f"{home}#faq"), ("support", f"{BASE}/support/")]
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{u[k]}</a>' for k, h in links)
+    langs = "".join(f'<a href="{HOME_PATH[c]}" hreflang="{HREFLANG[c]}" lang="{HREFLANG[c]}"'
+                    f'{" aria-current=\"true\"" if c == lang else ""}>{n}</a>'
+                    for c, n in (("en", "EN"), ("hi", "हिं"), ("gu", "ગુ")))
+    return f"""<a class="skip" href="#main">{u['skip']}</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
+  <button class="navtoggle" aria-expanded="false" aria-controls="menu">{u['menu']}</button>
+  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}<span class="langs" aria-label="Language">{langs}</span>
+    <a class="btn btn-primary btn-sm" href="{home}#download">{u['get']}</a></nav>
+</div></header>
+"""
+
+
+def footer(lang):
+    u = UI[lang]
+    land = "".join(f'<li><a href="{BASE}/{p["slug"]}/">{esc(p["nav"])}</a></li>' for p in LANDINGS)
+    guides = "".join(f'<li><a href="{BASE}/guides/{g["slug"]}/">{esc(g["nav"])}</a></li>' for g in GUIDES)
+    return f"""<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="{HOME_PATH[lang]}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
+      <p style="margin-top:14px">{esc(HOME[lang]['footer_about'])}</p>
+      <p><a href="{HOME_PATH['en']}" lang="en-IN">English</a> · <a href="{HOME_PATH['hi']}" lang="hi-IN">हिन्दी</a> · <a href="{HOME_PATH['gu']}" lang="gu-IN">ગુજરાતી</a></p></div>
+    <div><h4>{u['f_for']}</h4><ul>{land}</ul></div>
+    <div><h4>{u['f_guides']}</h4><ul>{guides}</ul></div>
+    <div><h4>{u['f_help']}</h4><ul>
+      <li><a href="{BASE}/support/">{u['support']}</a></li>
+      <li><a href="mailto:{EMAIL}?subject=Shramlekha">{EMAIL}</a></li>
+      <li><a href="{BASE}/privacy/">{u['privacy']}</a></li>
+      <li><a href="{BASE}/terms/">{u['terms']}</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© {date.today().year} SAHASTRASTACK · {u['made']}</span><span><a href="{SITE}/">abhaykorat.com</a></span></div>
+</div></footer>
+<script src="{BASE}/assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def stores(t):
+    return f"""<div class="stores">
+  <a class="store" data-store="ios" href="{BASE}/#download" aria-disabled="true">{raw_icon('apple')}<span><small>{esc(t['store_ios_small'])}</small><b>App Store</b><small data-soon>{esc(t['soon'])}</small></span></a>
+  <a class="store" data-store="android" href="{BASE}/#download" aria-disabled="true">{raw_icon('play')}<span><small>{esc(t['store_play_small'])}</small><b>Google Play</b><small data-soon>{esc(t['soon'])}</small></span></a>
+</div>"""
+
+
+ORG = {"@type": "Organization", "@id": f"{SITE}{BASE}/#org", "name": "SAHASTRASTACK", "url": f"{SITE}{BASE}/",
+       "logo": f"{SITE}{BASE}/assets/icon-512.png", "email": EMAIL, "founder": {"@type": "Person", "name": "Abhay Korat"},
+       "address": {"@type": "PostalAddress", "addressCountry": "IN"}}
+
+
+def app_ld(t):
+    return {
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": f"{SITE}{BASE}/#app",
+        "name": "Shramlekha – Majdoor Khata",
+        "alternateName": ["Majdoor Khata: Labour Payroll", "Shramlekha", "श्रमलेखा", "मजदूर खाता", "મજૂર ખાતું", "Mazdoor Hajri App"],
+        "applicationCategory": "BusinessApplication", "applicationSubCategory": "Payroll and labour attendance",
+        "operatingSystem": "iOS, Android, watchOS",
+        "description": t["app_ld_desc"],
+        "url": f"{SITE}{BASE}/", "image": f"{SITE}{BASE}/assets/icon-512.png",
+        "screenshot": [f"{SITE}{BASE}/assets/shots/{s}.jpg" for s in SHOTS[:5]],
+        "inLanguage": ["en-IN", "hi-IN", "gu-IN"],
+        "countriesSupported": "IN",
+        "featureList": t["features_ld"],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": t["offer_ld"]},
+        "publisher": {"@id": f"{SITE}{BASE}/#org"}, "author": {"@id": f"{SITE}{BASE}/#org"},
+    }
+
+
+def faq_ld(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
+                           for q, a in faqs]}
+
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE}{p}"}
+                                for i, (n, p) in enumerate(items)]}
+
+
+def strip_tags(s):
+    import re
+    return re.sub(r"<[^>]+>", "", s)
+
+
+def faq_html(faqs, open_first=True):
+    return "".join(f'<details{" open" if (i == 0 and open_first) else ""}><summary>{esc(q)}</summary><p>{a}</p></details>'
+                   for i, (q, a) in enumerate(faqs))
+
+
+def write(path, content):
+    full = os.path.join(OUT, path.replace(BASE + "/", "", 1).lstrip("/"), "index.html")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+# ---------- home page (en, hi, gu) ----------
+
+def home(lang):
+    t = HOME[lang]
+    path = HOME_PATH[lang]
+    ld = [{"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": f"{SITE}{BASE}/#site", "url": f"{SITE}{BASE}/",
+                                                           "name": "Shramlekha", "inLanguage": HREFLANG[lang], "publisher": {"@id": f"{SITE}{BASE}/#org"}}]},
+          app_ld(t), faq_ld(t["faq"])]
+    feats = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["features"])
+    who = "".join(f'<a class="card reveal" href="{BASE}/{slug}/">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p><span class="more">{esc(t["more"])} →</span></a>'
+                  if slug else f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>'
+                  for i, c, h, p, slug in t["who"])
+    steps = "".join(f'<div class="card reveal"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in t["steps"])
+    gallery = "".join(f'<figure>{shot(s, cap)}<figcaption>{esc(cap)}</figcaption></figure>' for s, cap in zip(SHOTS, t["shots"]))
+    langs = "".join(f'<div class="card reveal" lang="{HREFLANG[c]}"><span class="tag">{esc(n)}</span><div class="big">{esc(name)}</div><p>{esc(sub)}</p></div>'
+                    for c, n, name, sub in t["langs"])
+    extras = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["extras"])
+    safe = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["safe"])
+    plans = ""
+    for name, tagline, items, featured in t["plans"]:
+        li = "".join(f"<li>{esc(x)}</li>" for x in items)
+        plans += f'<div class="card plan reveal{" featured" if featured else ""}"><span class="tag">{esc(tagline)}</span><h3>{esc(name)}</h3><ul>{li}</ul></div>'
+    floats = t["floats"]
+    page = head(lang, t["title"], t["desc"], path, ld, alternates=HOME_PATH) + header(lang) + f"""<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">🇮🇳 <b>{esc(t['pill_b'])}</b> {esc(t['pill'])}</span>
+    <h1>{t['h1']}</h1>
+    <p class="lead">{esc(t['lead'])}</p>
+    <div class="cta"><a class="btn btn-primary" href="#download">{esc(t['cta1'])}</a><a class="btn btn-ghost" href="#how">{esc(t['cta2'])}</a></div>
+    <ul class="chips">{''.join(f'<li>{esc(c)}</li>' for c in t['chips'])}</ul>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone back"><img src="{BASE}/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" decoding="async"></div>
+    <div class="phone front"><img src="{BASE}/assets/shots/02_workers.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
+    <div class="float f1"><span class="ok">●</span> {esc(floats[0][0])}<b>{esc(floats[0][1])}</b></div>
+    <div class="float f2">{esc(floats[1][0])}<b class="due">{esc(floats[1][1])}</b></div>
+    <div class="float f3">{esc(floats[2][0])}<b>{esc(floats[2][1])}</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:40px;padding-bottom:20px"><div class="wrap narrow">
+  <div class="lead-box reveal"><span class="kicker">{esc(t['what_k'])}</span><h2 style="font-size:28px">{esc(t['what_h'])}</h2>{''.join(f'<p>{p}</p>' for p in t['what_p'])}</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['feat_k'])}</span><h2>{esc(t['feat_h'])}</h2><p class="sub">{esc(t['feat_sub'])}</p></div>
+  <div class="grid g3" style="margin-top:36px">{feats}</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="band reveal">
+    <div><span class="kicker">{esc(t['ai_k'])}</span><h2>{esc(t['ai_h'])}</h2><p>{esc(t['ai_p'])}</p>
+      <ul>{''.join(f'<li>{esc(x)}</li>' for x in t['ai_list'])}</ul>
+      <div class="stat">{''.join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in t['ai_stats'])}</div>
+      <p style="margin-top:16px;font-size:14px">{esc(t['ai_note'])}</p></div>
+    <div style="display:flex;justify-content:center">{shot('09_payroll', t['ai_alt'])}</div>
+  </div>
+</div></section>
+
+<section id="who" class="alt"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['who_k'])}</span><h2>{esc(t['who_h'])}</h2><p class="sub">{esc(t['who_sub'])}</p></div>
+  <div class="grid g3" style="margin-top:36px">{who}</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['how_k'])}</span><h2>{esc(t['how_h'])}</h2></div>
+  <div class="grid g3 steps" style="margin-top:46px">{steps}</div>
+  <div class="shots" tabindex="0" aria-label="{esc(t['shots_label'])}">{gallery}</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['lang_k'])}</span><h2>{esc(t['lang_h'])}</h2><p class="sub">{esc(t['lang_sub'])}</p></div>
+  <div class="grid g3 langcards" style="margin-top:36px">{langs}</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['extra_k'])}</span><h2>{esc(t['extra_h'])}</h2></div>
+  <div class="grid g4" style="margin-top:36px">{extras}</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['safe_k'])}</span><h2>{esc(t['safe_h'])}</h2><p class="sub">{esc(t['safe_sub'])}</p></div>
+  <div class="grid g3" style="margin-top:36px">{safe}</div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['plan_k'])}</span><h2>{esc(t['plan_h'])}</h2><p class="sub">{esc(t['plan_sub'])}</p></div>
+  <div class="grid g3" style="margin-top:36px">{plans}</div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap narrow faq">
+  <div class="center"><span class="kicker">{esc(t['faq_k'])}</span><h2>{esc(t['faq_h'])}</h2></div>
+  {faq_html(t['faq'])}
+</div></section>
+
+<section id="download" class="download"><div class="wrap narrow">
+  <span class="kicker">{esc(t['dl_k'])}</span><h2>{esc(t['dl_h'])}</h2><p class="sub" style="margin:0 auto">{esc(t['dl_p'])}</p>
+  {stores(t)}
+  <p class="soon">{esc(t['dl_note'])}</p>
+</div></section>
+</main>
+""" + footer(lang)
+    write(path, page)
+
+
+# ---------- landing pages and guides ----------
+
+def article_page(p, kind):
+    t = HOME["en"]
+    if kind == "landing":
+        path = f"{BASE}/{p['slug']}/"
+        crumbs = [("Shramlekha", f"{BASE}/"), (p["nav"], path)]
+    elif kind == "guide":
+        path = f"{BASE}/guides/{p['slug']}/"
+        crumbs = [("Shramlekha", f"{BASE}/"), ("Guides", f"{BASE}/guides/"), (p["nav"], path)]
+    else:
+        path = f"{BASE}/{p['slug']}/"
+        crumbs = [("Shramlekha", f"{BASE}/"), (p["nav"], path)]
+    ld = [crumbs_ld(crumbs)]
+    if p.get("faq"):
+        ld.append(faq_ld(p["faq"]))
+    if kind == "guide":
+        ld.append({"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["desc"],
+                   "inLanguage": "en-IN", "datePublished": "2026-12-07", "dateModified": TODAY,
+                   "author": {"@type": "Organization", "name": "SAHASTRASTACK", "url": f"{SITE}{BASE}/"},
+                   "publisher": {"@type": "Organization", "name": "SAHASTRASTACK", "logo": {"@type": "ImageObject", "url": f"{SITE}{BASE}/assets/icon-512.png"}},
+                   "mainEntityOfPage": f"{SITE}{path}", "image": f"{SITE}{BASE}/assets/og-en.jpg",
+                   "about": {"@id": f"{SITE}{BASE}/#app"}})
+    elif kind == "landing":
+        ld.append({**app_ld(t), "@id": f"{SITE}{BASE}/#app"})
+    if p.get("howto"):
+        ld.append({"@context": "https://schema.org", "@type": "HowTo", "name": p["howto"]["name"],
+                   "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": x} for i, (n, x) in enumerate(p["howto"]["steps"])]})
+    crumb_html = " › ".join(f'<a href="{u}">{esc(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{esc(crumbs[-1][0])}</span>"
+    related = "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in p.get("related", []))
+    faq = f'<h2 id="faq">Frequently asked questions</h2><div class="faq">{faq_html(p["faq"], False)}</div>' if p.get("faq") else ""
+    aside = ""
+    if p.get("shot"):
+        s, cap = p["shot"]
+        aside = f"""<aside><div class="aside-card">{shot(s, cap)}<h3>{esc(p.get('aside_h', 'Try it in Shramlekha'))}</h3>
+<p style="color:var(--muted);font-size:15.5px">{esc(p.get('aside_p', 'Labour attendance, upad and payroll in one free app. Works offline, in Hindi, Gujarati and English.'))}</p>
+<a class="btn btn-primary" style="width:100%" href="{BASE}/#download">Get the app — free</a></div></aside>"""
+    cta = f"""<div class="cta-box"><h2 style="margin-top:0">{esc(p.get('cta_h', 'Keep your majdoor khata in Shramlekha'))}</h2>
+<p>{esc(p.get('cta_p', 'Mark daily hajri, note upad, let overtime calculate itself and send salary slips on WhatsApp. Free for up to 2 projects and 10 workers each.'))}</p>
+<a class="btn btn-primary" href="{BASE}/#download">Get the app — free</a></div>"""
+    body = f"""<main id="main">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
+  <span class="kicker">{esc(p['kicker'])}</span>
+  <h1>{esc(p['h1'])}</h1>
+  <p class="lead">{esc(p['lead'])}</p>
+</div></section>
+<div class="wrap article"><div class="{'split' if aside else 'narrow'}"><article>
+  <div class="answer">{p['answer']}</div>
+  {p['body']}
+  {faq}
+  {cta if kind != 'support' else ''}
+  {f'<nav class="related"><h2>Related</h2><ul>{related}</ul></nav>' if related else ''}
+</article>{aside}</div></div>
+</main>
+"""
+    current = "guides" if kind in ("guide", "guides") else ("support" if kind == "support" else "")
+    write(path, head("en", p["title"], p["desc"], path, ld, og_image=p.get("og")) + header("en", current) + body + footer("en"))
+    return path
+
+
+def guides_index():
+    p = GUIDES_INDEX
+    items = "".join(f'<a class="card reveal" href="{BASE}/guides/{g["slug"]}/">{icon(g["icon"], g.get("ic", ""))}<h3>{esc(g["h1"])}</h3>'
+                    f'<p>{esc(g["desc"])}</p><span class="more">Read the guide →</span></a>' for g in GUIDES)
+    path = f"{BASE}/guides/"
+    ld = [crumbs_ld([("Shramlekha", f"{BASE}/"), ("Guides", path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": p["h1"], "description": p["desc"], "inLanguage": "en-IN",
+           "hasPart": [{"@type": "Article", "headline": g["h1"], "url": f"{SITE}{BASE}/guides/{g['slug']}/"} for g in GUIDES]}]
+    body = f"""<main id="main">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{BASE}/">Shramlekha</a> › <span>Guides</span></nav>
+  <span class="kicker">{esc(p['kicker'])}</span><h1>{esc(p['h1'])}</h1><p class="lead">{esc(p['lead'])}</p>
+</div></section>
+<section style="padding-top:40px"><div class="wrap"><div class="grid g3">{items}</div></div></section>
+</main>
+"""
+    write(path, head("en", p["title"], p["desc"], path, ld) + header("en", "guides") + body + footer("en"))
+    return path
+
+
+# ---------- machine-readable files ----------
+
+def sitemap(paths):
+    """Adds the Shramlekha pages to the site-wide sitemap, keeping every other entry as it is."""
+    sm = os.path.join(ROOT_DIR, "public", "sitemap.xml")
+    with open(sm, encoding="utf-8") as f:
+        text = f.read()
+    import re
+    others = [u for u in re.findall(r"<url>.*?</url>", text, flags=re.S) if f"{SITE}{BASE}/" not in u]
+    ours = []
+    for p in paths:
+        alt = ""
+        if p in HOME_PATH.values():
+            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[c]}" href="{SITE}{q}"/>' for c, q in HOME_PATH.items())
+            alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{HOME_PATH["en"]}"/>'
+        ours.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{alt}</url>")
+    for p in ("privacy/", "terms/"):
+        ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-02</lastmod></url>")
+    body = "\n".join(["  " + u.strip() for u in others] + ours)
+    with open(sm, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + "\n</urlset>\n")
+
+
+def llms(paths_titles):
+    t = HOME["en"]
+    lines = [
+        "# Shramlekha (Majdoor Khata: Labour Payroll)",
+        "",
+        "> " + t["app_ld_desc"],
+        "",
+        "Key facts:",
+        "- Maker: SAHASTRASTACK (India). Support: " + EMAIL,
+        "- Platforms: iPhone, Android, Apple Watch (Pro plan).",
+        "- Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).",
+        "- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning and teams. Prices are shown in the app.",
+        "- Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.",
+        "- For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.",
+        "- Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.",
+        "",
+        "## Pages",
+    ]
+    for p, title in paths_titles:
+        lines.append(f"- [{title}]({SITE}{p})")
+    lines += ["", "## Optional", f"- [Privacy Policy]({SITE}{BASE}/privacy/)", f"- [Terms of Use]({SITE}{BASE}/terms/)", ""]
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def manifest():
+    m = {"name": "Shramlekha – Majdoor Khata", "short_name": "Shramlekha", "start_url": f"{BASE}/", "display": "browser",
+         "background_color": "#F7F6FD", "theme_color": "#5B3DF5",
+         "icons": [{"src": f"{BASE}/assets/icon-180.png", "sizes": "180x180", "type": "image/png"},
+                   {"src": f"{BASE}/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=1)
+
+
+def main():
+    paths = []
+    for lang in ("en", "hi", "gu"):
+        home(lang)
+        paths.append(HOME_PATH[lang])
+    titles = [(HOME_PATH["en"], "Shramlekha home (English)"), (HOME_PATH["hi"], "होम (हिन्दी)"), (HOME_PATH["gu"], "હોમ (ગુજરાતી)")]
+    for p in LANDINGS:
+        q = article_page(p, "landing"); paths.append(q); titles.append((q, p["h1"]))
+    q = guides_index(); paths.append(q); titles.append((q, "Guides for paying workers"))
+    for g in GUIDES:
+        q = article_page(g, "guide"); paths.append(q); titles.append((q, g["h1"]))
+    q = article_page(SUPPORT, "support"); paths.append(q); titles.append((q, "Support and contact"))
+    sitemap(paths)
+    llms(titles)
+    manifest()
+    os.makedirs(os.path.join(OUT, "assets", "templates"), exist_ok=True)
+    for name, text in TEMPLATES.items():
+        with open(os.path.join(OUT, "assets", "templates", name), "w", encoding="utf-8-sig") as f:
+            f.write(text)
+    print(f"Built {len(paths)} pages into {OUT}")
+
+
+if __name__ == "__main__":
+    main()

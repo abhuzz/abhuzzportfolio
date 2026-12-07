@@ -1,0 +1,37 @@
+# Shramlekha (Majdoor Khata: Labour Payroll)
+
+> Shramlekha (Majdoor Khata) is a labour attendance and payroll app for Indian small businesses, contractors, factories and farmers. It records daily attendance (hajri), overtime, advances (upad) and payments, works out every worker's balance, and shares PDF salary slips on WhatsApp in English, Hindi or Gujarati. It works offline.
+
+Key facts:
+- Maker: SAHASTRASTACK (India). Support: abhaykorat@zohomail.in
+- Platforms: iPhone, Android, Apple Watch (Pro plan).
+- Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).
+- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning and teams. Prices are shown in the app.
+- Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.
+- For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.
+- Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.
+
+## Pages
+- [Shramlekha home (English)](https://abhaykorat.com/ShramlekhaApp/)
+- [होम (हिन्दी)](https://abhaykorat.com/ShramlekhaApp/hi/)
+- [હોમ (ગુજરાતી)](https://abhaykorat.com/ShramlekhaApp/gu/)
+- [Labour Attendance App for Contractors & Factories](https://abhaykorat.com/ShramlekhaApp/labour-attendance-app/)
+- [Labour Payroll & Salary Software with WhatsApp Payslip](https://abhaykorat.com/ShramlekhaApp/labour-payroll-app/)
+- [Upad & Advance Khata App for Workers](https://abhaykorat.com/ShramlekhaApp/upad-advance-khata/)
+- [Mazdoor Hajri & Pagar App](https://abhaykorat.com/ShramlekhaApp/mazdoor-hajri-pagar-app/)
+- [Overtime Calculator for Labour & Staff](https://abhaykorat.com/ShramlekhaApp/overtime-calculator/)
+- [Payroll App for Labour Contractors](https://abhaykorat.com/ShramlekhaApp/labour-contractor-payroll/)
+- [Payroll & Labour Attendance App for Surat Textile Units](https://abhaykorat.com/ShramlekhaApp/surat-textile-payroll/)
+- [Farm Labour Attendance & Wages App for Farmers](https://abhaykorat.com/ShramlekhaApp/farm-labour-attendance/)
+- [Guides for paying workers](https://abhaykorat.com/ShramlekhaApp/guides/)
+- [Labour Salary Calculation Format in Excel and App](https://abhaykorat.com/ShramlekhaApp/guides/labour-salary-calculation-format/)
+- [How to Maintain an Upad / Advance Khata for Workers](https://abhaykorat.com/ShramlekhaApp/guides/upad-advance-khata-for-workers/)
+- [Labour Muster Roll Format for Contractors](https://abhaykorat.com/ShramlekhaApp/guides/labour-muster-roll-format/)
+- [Overtime Calculation for Factory Workers in India](https://abhaykorat.com/ShramlekhaApp/guides/overtime-calculation-factory-workers-india/)
+- [Payslip Format for Labour and Daily-Wage Workers](https://abhaykorat.com/ShramlekhaApp/guides/labour-payslip-format/)
+- [Payroll for Surat Textile and Diamond Units](https://abhaykorat.com/ShramlekhaApp/guides/surat-textile-diamond-payroll/)
+- [Support and contact](https://abhaykorat.com/ShramlekhaApp/support/)
+
+## Optional
+- [Privacy Policy](https://abhaykorat.com/ShramlekhaApp/privacy/)
+- [Terms of Use](https://abhaykorat.com/ShramlekhaApp/terms/)
