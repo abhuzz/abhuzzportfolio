@@ -6,7 +6,7 @@ Key facts:
 - Maker: SAHASTRASTACK (India). Support: abhaykorat@zohomail.in
 - Platforms: iPhone, Android, Apple Watch (Pro plan).
 - Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).
-- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning and teams. Prices are shown in the app.
+- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (100 AI credits to start, more in packs bought in the app) and teams. Prices are shown in the app.
 - Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.
 - For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.
 - Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.

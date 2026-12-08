@@ -538,7 +538,7 @@ def sitemap(paths):
             alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{HOME_PATH["en"]}"/>'
         ours.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{alt}</url>")
     for p in ("privacy/", "terms/"):
-        ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-02</lastmod></url>")
+        ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-08</lastmod></url>")
     body = "\n".join(["  " + u.strip() for u in others] + ours)
     with open(sm, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -556,7 +556,7 @@ def llms(paths_titles):
         "- Maker: SAHASTRASTACK (India). Support: " + EMAIL,
         "- Platforms: iPhone, Android, Apple Watch (Pro plan).",
         "- Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).",
-        "- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning and teams. Prices are shown in the app.",
+        "- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (100 AI credits to start, more in packs bought in the app) and teams. Prices are shown in the app.",
         "- Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.",
         "- For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.",
         "- Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.",
