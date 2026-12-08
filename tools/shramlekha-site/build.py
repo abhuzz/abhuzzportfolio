@@ -14,6 +14,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(__file__))
 from content_home import HOME  # noqa: E402
 from content_pages import LANDINGS, GUIDES, SUPPORT, GUIDES_INDEX, TEMPLATES  # noqa: E402
+from content_motion import MOTION  # noqa: E402
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT_DIR, "public", "ShramlekhaApp")
@@ -55,6 +56,11 @@ ICONS = {
 def icon(name, cls=""):
     return (f'<span class="ic {cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
+
+
+def raw_icon_svg(paths, size=28):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
 
 
 def raw_icon(name, size=28):
@@ -150,7 +156,7 @@ def header(lang, current=""):
   <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
   <button class="navtoggle" aria-expanded="false" aria-controls="menu">{u['menu']}</button>
   <nav class="menu" id="menu" aria-label="Shramlekha">{nav}<span class="langs" aria-label="Language">{langs}</span>
-    <a class="btn btn-primary btn-sm" href="{home}#download">{u['get']}</a></nav>
+    <a class="btn btn-primary btn-sm" data-cta="header" href="{home}#download">{u['get']}</a></nav>
 </div></header>
 """
 
@@ -174,6 +180,10 @@ def footer(lang):
   </div>
   <div class="legal"><span>© {date.today().year} SAHASTRASTACK · {u['made']}</span><span><a href="{SITE}/">abhaykorat.com</a></span></div>
 </div></footer>
+<div class="installbar" data-installbar hidden>
+  <img src="{BASE}/assets/icon-180.png" alt="" width="40" height="40"><span><b>Shramlekha</b><small>{esc(MOTION[lang]['bar_s'])}</small></span>
+  <a class="btn btn-primary btn-sm" data-install data-cta="bar" href="{HOME_PATH[lang]}#download">{u['get']}</a>
+</div>
 <script src="{BASE}/assets/site.js" defer></script>
 </body>
 </html>
@@ -182,8 +192,8 @@ def footer(lang):
 
 def stores(t):
     return f"""<div class="stores">
-  <a class="store" data-store="ios" href="{BASE}/#download" aria-disabled="true">{raw_icon('apple')}<span><small>{esc(t['store_ios_small'])}</small><b>App Store</b><small data-soon>{esc(t['soon'])}</small></span></a>
-  <a class="store" data-store="android" href="{BASE}/#download" aria-disabled="true">{raw_icon('play')}<span><small>{esc(t['store_play_small'])}</small><b>Google Play</b><small data-soon>{esc(t['soon'])}</small></span></a>
+  <a class="store" data-store="ios" data-cta="download" href="{BASE}/#download" aria-disabled="true">{raw_icon('apple')}<span><small>{esc(t['store_ios_small'])}</small><b>App Store</b><small data-soon>{esc(t['soon'])}</small></span></a>
+  <a class="store" data-store="android" data-cta="download" href="{BASE}/#download" aria-disabled="true">{raw_icon('play')}<span><small>{esc(t['store_play_small'])}</small><b>Google Play</b><small data-soon>{esc(t['soon'])}</small></span></a>
 </div>"""
 
 
@@ -241,12 +251,95 @@ def write(path, content):
 
 # ---------- home page (en, hi, gu) ----------
 
+MIC = '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'
+
+
+def demo_files(lang):
+    """The demo video is shown only once assets/demo/demo.mp4 exists (see README)."""
+    d = os.path.join(OUT, "assets", "demo")
+    if not os.path.exists(os.path.join(d, "demo.mp4")):
+        return None
+    vtt = next((f for f in (f"demo-{lang}.vtt", "demo-en.vtt") if os.path.exists(os.path.join(d, f))), None)
+    return {"mp4": f"{BASE}/assets/demo/demo.mp4", "poster": f"{BASE}/assets/demo/demo.jpg" if os.path.exists(os.path.join(d, "demo.jpg")) else "",
+            "vtt": f"{BASE}/assets/demo/{vtt}" if vtt else "", "vtt_lang": (vtt or "demo-en")[5:7]}
+
+
+def voice_phone(m):
+    name, kind, amt = m["row"]
+    bars = "".join(f'<i style="--d:{(i * 7) % 11 / 10}s"></i>' for i in range(13))
+    return f"""<div class="phone front vphone" data-voice>
+      <div class="vscreen">
+        <div class="vtop"><span>{esc(m['voice_title'])}</span><span class="pro">{esc(m['pro'])}</span></div>
+        <div class="vmic"><span class="ring"></span><span class="ring r2"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">{MIC}</svg></div>
+        <div class="vwave">{bars}</div>
+        <div class="vstatus">{esc(m['listening'])}</div>
+        <div class="vsaid" data-said="{esc(m['said'])}">“{esc(m['said'])}”</div>
+        <div class="vrow"><span class="av">{esc(name[:1])}</span><span class="nm">{esc(name)}<small>{esc(kind)}</small></span><b>{esc(amt)}</b><span class="tick">✓</span></div>
+        <div class="vsaved">✓ {esc(m['saved'])}</div>
+      </div>
+    </div>"""
+
+
+def problem_section(m):
+    pts = "".join(f"<li>{esc(x)}</li>" for x in m["prob_pts"])
+    diary = "".join(f'<div class="pr"><span>{esc(a)}</span><span>{esc(b)}{f" <s>{esc(c)}</s>" if c else ""}</span></div>' for a, b, c in m["diary"])
+    app = "".join(f'<div class="ar"><span class="av">{esc(a[:1])}</span><span class="nm">{esc(a)}<small>{esc(b)}</small></span><b>{esc(c)}</b></div>' for a, b, c in m["app"])
+    return f"""<section id="problem" class="alt"><div class="wrap split2">
+  <div class="reveal"><span class="kicker">{esc(m['prob_k'])}</span><h2>{esc(m['prob_h'])}</h2><p class="sub">{esc(m['prob_p'])}</p>
+    <ul class="xlist">{pts}</ul><p class="after">{esc(m['prob_after'])}</p></div>
+  <div class="swap reveal" aria-hidden="true">
+    <div class="paper">{diary}<div class="scribble"></div><div class="bubble">{esc(m['bubble'])}</div></div>
+    <div class="appc"><div class="ah"><img src="{BASE}/assets/icon-64.png" alt="" width="22" height="22"> Shramlekha</div>{app}
+      <div class="at"><span>{esc(m['app_total'][0])}</span><b>{esc(m['app_total'][1])}</b></div></div>
+  </div>
+</div></section>
+"""
+
+
+def offline_visual(m):
+    return f"""<div class="offline reveal">
+    <svg class="offsvg" viewBox="0 0 200 160" aria-hidden="true">
+      <path class="shield" d="M100 8 L150 26 V78 C150 112 128 136 100 152 C72 136 50 112 50 78 V26 Z"/>
+      <rect class="ph" x="76" y="38" width="48" height="84" rx="10"/>
+      <g class="lock"><path class="shackle" d="M92 78v-8a8 8 0 0 1 16 0v8"/><rect x="88" y="78" width="24" height="18" rx="4"/></g>
+      <g class="wifi"><path d="M160 46a18 18 0 0 1 24 0M164 52a11 11 0 0 1 16 0"/><circle cx="172" cy="58" r="2.4"/><path class="cut" d="M158 32 L188 64"/></g>
+    </svg>
+    <div><p class="offline-line">{esc(m['off_line'])}</p><p>{esc(m['off_sub'])}</p></div>
+  </div>"""
+
+
+def mid_cta(m):
+    return f"""<section class="midcta"><div class="wrap"><div class="midbox reveal">
+  <div><h2>{esc(m['mid_h'])}</h2><p>{esc(m['mid_p'])}</p></div>
+  <div class="cta"><a class="btn btn-primary" data-install data-cta="mid" href="#download">{esc(m['mid_btn'])}</a><a class="btn btn-ghost" href="#plans">{esc(m['mid_btn2'])}</a></div>
+</div></div></section>
+"""
+
+
+def demo_section(m, d, lang):
+    track = f'<track kind="captions" src="{d["vtt"]}" srclang="{d["vtt_lang"]}" label="Captions" default>' if d["vtt"] else ""
+    poster = f' poster="{d["poster"]}"' if d["poster"] else ""
+    return f"""<section id="demo"><div class="wrap narrow center">
+  <span class="kicker">{esc(m['demo_k'])}</span><h2>{esc(m['demo_h'])}</h2><p class="sub" style="margin:0 auto">{esc(m['demo_p'])}</p>
+  <div class="video reveal"><video data-demo controls playsinline muted preload="none"{poster} width="720" height="1280"><source src="{d['mp4']}" type="video/mp4">{track}</video></div>
+</div></section>
+"""
+
+
 def home(lang):
     t = HOME[lang]
+    m = MOTION[lang]
+    demo = demo_files(lang)
     path = HOME_PATH[lang]
     ld = [{"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": f"{SITE}{BASE}/#site", "url": f"{SITE}{BASE}/",
                                                            "name": "Shramlekha", "inLanguage": HREFLANG[lang], "publisher": {"@id": f"{SITE}{BASE}/#org"}}]},
           app_ld(t), faq_ld(t["faq"])]
+    if demo:
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": m["demo_h"], "description": t["desc"],
+                   "thumbnailUrl": f"{SITE}{demo['poster'] or BASE + '/assets/og-' + lang + '.jpg'}", "uploadDate": TODAY,
+                   "contentUrl": f"{SITE}{demo['mp4']}", "inLanguage": HREFLANG[lang]})
+    cta2 = (f'<a class="btn btn-ghost" href="#demo">▶ {esc(m["demo_cta"])}</a>' if demo
+            else f'<a class="btn btn-ghost" href="#how">{esc(t["cta2"])}</a>')
     feats = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["features"])
     who = "".join(f'<a class="card reveal" href="{BASE}/{slug}/">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p><span class="more">{esc(t["more"])} →</span></a>'
                   if slug else f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>'
@@ -268,13 +361,13 @@ def home(lang):
     <span class="pill">🇮🇳 <b>{esc(t['pill_b'])}</b> {esc(t['pill'])}</span>
     <h1>{t['h1']}</h1>
     <p class="lead">{esc(t['lead'])}</p>
-    <div class="cta"><a class="btn btn-primary" href="#download">{esc(t['cta1'])}</a><a class="btn btn-ghost" href="#how">{esc(t['cta2'])}</a></div>
+    <div class="cta"><a class="btn btn-primary" data-install data-cta="hero" href="#download">{esc(t['cta1'])}</a>{cta2}</div>
     <ul class="chips">{''.join(f'<li>{esc(c)}</li>' for c in t['chips'])}</ul>
   </div>
-  <div class="stage" aria-hidden="true">
-    <div class="phone back"><img src="{BASE}/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" decoding="async"></div>
-    <div class="phone front"><img src="{BASE}/assets/shots/02_workers.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
-    <div class="float f1"><span class="ok">●</span> {esc(floats[0][0])}<b>{esc(floats[0][1])}</b></div>
+  <div class="stage" role="img" aria-label="{esc(m['voice_alt'])}">
+    <div class="phone back"><img src="{BASE}/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
+    {voice_phone(m)}
+    <div class="float fv"><span class="mic">{raw_icon_svg(MIC, 18)}</span><b>{esc(m['voice_cap'])}</b></div>
     <div class="float f2">{esc(floats[1][0])}<b class="due">{esc(floats[1][1])}</b></div>
     <div class="float f3">{esc(floats[2][0])}<b>{esc(floats[2][1])}</b></div>
   </div>
@@ -284,11 +377,12 @@ def home(lang):
   <div class="lead-box reveal"><span class="kicker">{esc(t['what_k'])}</span><h2 style="font-size:28px">{esc(t['what_h'])}</h2>{''.join(f'<p>{p}</p>' for p in t['what_p'])}</div>
 </div></section>
 
+""" + problem_section(m) + f"""
 <section id="features"><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['feat_k'])}</span><h2>{esc(t['feat_h'])}</h2><p class="sub">{esc(t['feat_sub'])}</p></div>
   <div class="grid g3" style="margin-top:36px">{feats}</div>
 </div></section>
-
+""" + mid_cta(m) + f"""
 <section style="padding-top:20px"><div class="wrap">
   <div class="band reveal">
     <div><span class="kicker">{esc(t['ai_k'])}</span><h2>{esc(t['ai_h'])}</h2><p>{esc(t['ai_p'])}</p>
@@ -309,7 +403,7 @@ def home(lang):
   <div class="grid g3 steps" style="margin-top:46px">{steps}</div>
   <div class="shots" tabindex="0" aria-label="{esc(t['shots_label'])}">{gallery}</div>
 </div></section>
-
+""" + (demo_section(m, demo, lang) if demo else "") + f"""
 <section class="alt"><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['lang_k'])}</span><h2>{esc(t['lang_h'])}</h2><p class="sub">{esc(t['lang_sub'])}</p></div>
   <div class="grid g3 langcards" style="margin-top:36px">{langs}</div>
@@ -322,6 +416,7 @@ def home(lang):
 
 <section class="alt"><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['safe_k'])}</span><h2>{esc(t['safe_h'])}</h2><p class="sub">{esc(t['safe_sub'])}</p></div>
+  {offline_visual(m)}
   <div class="grid g3" style="margin-top:36px">{safe}</div>
 </div></section>
 
@@ -337,7 +432,7 @@ def home(lang):
 
 <section id="download" class="download"><div class="wrap narrow">
   <span class="kicker">{esc(t['dl_k'])}</span><h2>{esc(t['dl_h'])}</h2><p class="sub" style="margin:0 auto">{esc(t['dl_p'])}</p>
-  {stores(t)}
+  <div class="dlrow">{stores(t)}<div class="qr"><img src="{BASE}/assets/qr-get.svg" width="132" height="132" alt="QR code: {esc(m['qr'])}" loading="lazy"><span>{esc(m['qr'])}</span></div></div>
   <p class="soon">{esc(t['dl_note'])}</p>
 </div></section>
 </main>
@@ -484,7 +579,22 @@ def manifest():
         json.dump(m, f, ensure_ascii=False, indent=1)
 
 
+def get_page():
+    """/get/ sends a phone to its store (links set in site.js), or to the download section until the app is live."""
+    write(f"{BASE}/get/", f"""<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Shramlekha</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{SITE}{BASE}/">
+<link rel="icon" href="{BASE}/assets/icon-64.png"><link rel="stylesheet" href="{BASE}/assets/site.css"></head>
+<body data-get><main id="main" class="download" style="min-height:100vh;padding:80px 20px">
+<div class="wrap narrow center"><img src="{BASE}/assets/icon-180.png" alt="" width="72" height="72" style="border-radius:18px">
+<h1 style="font-size:28px">Shramlekha</h1><p>Opening your app store…</p>
+<p><a href="{BASE}/#download">Shramlekha download</a> · <a href="{BASE}/hi/#download" lang="hi-IN">हिन्दी</a> · <a href="{BASE}/gu/#download" lang="gu-IN">ગુજરાતી</a></p></div>
+</main><script src="{BASE}/assets/site.js"></script></body></html>
+""")
+
+
 def main():
+    get_page()
     paths = []
     for lang in ("en", "hi", "gu"):
         home(lang)

@@ -40,7 +40,7 @@
   <a class="brand" href="/ShramlekhaApp/"><img src="/ShramlekhaApp/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>Majdoor Khata · Labour Payroll</small></span></a>
   <button class="navtoggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Shramlekha"><a href="/ShramlekhaApp/#features">Features</a><a href="/ShramlekhaApp/#who">Who it's for</a><a href="/ShramlekhaApp/guides/">Guides</a><a href="/ShramlekhaApp/#faq">FAQ</a><a href="/ShramlekhaApp/support/">Support</a><span class="langs" aria-label="Language"><a href="/ShramlekhaApp/" hreflang="en-IN" lang="en-IN" aria-current="true">EN</a><a href="/ShramlekhaApp/hi/" hreflang="hi-IN" lang="hi-IN">हिं</a><a href="/ShramlekhaApp/gu/" hreflang="gu-IN" lang="gu-IN">ગુ</a></span>
-    <a class="btn btn-primary btn-sm" href="/ShramlekhaApp/#download">Get the app</a></nav>
+    <a class="btn btn-primary btn-sm" data-cta="header" href="/ShramlekhaApp/#download">Get the app</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -48,13 +48,23 @@
     <span class="pill">🇮🇳 <b>Made in India</b> for contractors, factories, shops and farms</span>
     <h1>Majdoor khata, hajri and pagar, <em>done in seconds</em></h1>
     <p class="lead">Shramlekha is the labour attendance and payroll app for Indian contractors, factory and shop owners, and farmers. Mark daily hajri, note every upad, let overtime calculate itself and send salary slips on WhatsApp.</p>
-    <div class="cta"><a class="btn btn-primary" href="#download">Get the app free</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+    <div class="cta"><a class="btn btn-primary" data-install data-cta="hero" href="#download">Get the app free</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
     <ul class="chips"><li>Free to start</li><li>Works without internet</li><li>No ads</li><li>Hindi · ગુજરાતી · English</li></ul>
   </div>
-  <div class="stage" aria-hidden="true">
-    <div class="phone back"><img src="/ShramlekhaApp/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" decoding="async"></div>
-    <div class="phone front"><img src="/ShramlekhaApp/assets/shots/02_workers.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
-    <div class="float f1"><span class="ok">●</span> Today&#x27;s hajri<b>8 present · 1 half day</b></div>
+  <div class="stage" role="img" aria-label="Animation: the owner says “Ramesh upad 500” and Shramlekha saves an advance of ₹500 for Ramesh.">
+    <div class="phone back"><img src="/ShramlekhaApp/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
+    <div class="phone front vphone" data-voice>
+      <div class="vscreen">
+        <div class="vtop"><span>Voice entry</span><span class="pro">Pro</span></div>
+        <div class="vmic"><span class="ring"></span><span class="ring r2"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <div class="vwave"><i style="--d:0.0s"></i><i style="--d:0.7s"></i><i style="--d:0.3s"></i><i style="--d:1.0s"></i><i style="--d:0.6s"></i><i style="--d:0.2s"></i><i style="--d:0.9s"></i><i style="--d:0.5s"></i><i style="--d:0.1s"></i><i style="--d:0.8s"></i><i style="--d:0.4s"></i><i style="--d:0.0s"></i><i style="--d:0.7s"></i></div>
+        <div class="vstatus">Listening…</div>
+        <div class="vsaid" data-said="Ramesh upad 500">“Ramesh upad 500”</div>
+        <div class="vrow"><span class="av">R</span><span class="nm">Ramesh<small>Upad</small></span><b>₹500</b><span class="tick">✓</span></div>
+        <div class="vsaved">✓ Saved</div>
+      </div>
+    </div>
+    <div class="float fv"><span class="mic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>Say it. The hisaab is written.</b></div>
     <div class="float f2">Geeta Devi · to pay<b class="due">₹18,800</b></div>
     <div class="float f3">Salary slip<b>Sent on WhatsApp ✓</b></div>
   </div>
@@ -64,10 +74,24 @@
   <div class="lead-box reveal"><span class="kicker">In one line</span><h2 style="font-size:28px">What is Shramlekha (Majdoor Khata)?</h2><p><strong>Shramlekha</strong> is a mobile app that keeps the daily attendance (hajri), wages (pagar), advances (upad) and payments of workers for small Indian businesses. It works out each worker's balance on its own, including overtime, half days, shifts and piece rate, and makes a PDF salary slip you can share on WhatsApp.</p><p>It is made for labour contractors, construction sites, factories and textile units, shops and offices, farmers and anyone who pays people by the day, the month or the piece. It works offline, in English, Hindi and Gujarati, and is free for up to 2 projects and 10 workers per project.</p></div>
 </div></section>
 
+<section id="problem" class="alt"><div class="wrap split2">
+  <div class="reveal"><span class="kicker">Diary ni jhanjhat</span><h2>The diary trouble, every payday</h2><p class="sub">Pages get lost, totals are added at night, and when a worker says “I took only ₹200!” there is no proof.</p>
+    <ul class="xlist"><li>Lost and torn pages</li><li>Totals added by hand</li><li>Wage disputes with no proof</li></ul><p class="after">Shramlekha keeps every entry with its date, adds the totals itself and shows the proof on the slip.</p></div>
+  <div class="swap reveal" aria-hidden="true">
+    <div class="paper"><div class="pr"><span>Ramesh</span><span>upad 500 <s>400</s></span></div><div class="pr"><span>Suresh</span><span>hajri 22?</span></div><div class="pr"><span>Geeta</span><span>upad 300 <s>200??</s></span></div><div class="scribble"></div><div class="bubble">I took only ₹200!</div></div>
+    <div class="appc"><div class="ah"><img src="/ShramlekhaApp/assets/icon-64.png" alt="" width="22" height="22"> Shramlekha</div><div class="ar"><span class="av">R</span><span class="nm">Ramesh<small>Upad</small></span><b>₹500</b></div><div class="ar"><span class="av">S</span><span class="nm">Suresh<small>Present 22 days</small></span><b>₹13,200</b></div><div class="ar"><span class="av">G</span><span class="nm">Geeta<small>Upad 12 Nov</small></span><b>₹300</b></div>
+      <div class="at"><span>Upad this month</span><b>₹800</b></div></div>
+  </div>
+</div></section>
+
 <section id="features"><div class="wrap">
   <div class="center"><span class="kicker">Everything in one khata</span><h2>Stop doing labour hisaab in a diary</h2><p class="sub">The six jobs that eat your evenings, done for you, correctly, every month.</p></div>
   <div class="grid g3" style="margin-top:36px"><div class="card reveal"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><h3>Daily hajri in seconds</h3><p>Mark present, half day or absent for the whole team in a few taps, and see every worker&#x27;s month on a calendar.</p></div><div class="card reveal"><span class="ic s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.6"/></svg></span><h3>Upad / advance khata</h3><p>Every advance is saved with date and amount and taken off the next payment automatically. No more lost diary pages.</p></div><div class="card reveal"><span class="ic c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Auto overtime calculation</h3><p>Enter overtime hours or the shift length, 8 h, 12 h or any. Overtime, shifts and extra machines are added to the wage on their own.</p></div><div class="card reveal"><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1.2-1.1 1.8.8-.4 1.6c-3.6.2-7.3-3.5-7.1-7.1l1.6-.4.8 1.8z"/></svg></span><h3>Salary slip on WhatsApp</h3><p>A neat PDF payslip with days, overtime, upad and balance, in the worker&#x27;s language, shared on WhatsApp in one tap.</p></div><div class="card reveal"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Contractor and multi-site reports</h3><p>A separate project for every site, factory or farm. Monthly reports, client payments, expenses, real profit and Excel export.</p></div><div class="card reveal"><span class="ic s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 8"/><path d="M13 21l4.5-10 4.5 10M14.5 18h6"/></svg></span><h3>Gujarati, Hindi and English</h3><p>The whole app, every slip and every report in the language your team reads. Switch any time.</p></div></div>
 </div></section>
+<section class="midcta"><div class="wrap"><div class="midbox reveal">
+  <div><h2>Try it before your next payday</h2><p>Add your workers in 2 minutes. Free for 2 projects and 10 workers each.</p></div>
+  <div class="cta"><a class="btn btn-primary" data-install data-cta="mid" href="#download">Get the app free</a><a class="btn btn-ghost" href="#plans">See plans</a></div>
+</div></div></section>
 
 <section style="padding-top:20px"><div class="wrap">
   <div class="band reveal">
@@ -102,6 +126,15 @@
 
 <section class="alt"><div class="wrap">
   <div class="center"><span class="kicker">Your data stays yours</span><h2>Private by design</h2><p class="sub">Wages and advances are your business. Shramlekha keeps them on your phone, not on ours.</p></div>
+  <div class="offline reveal">
+    <svg class="offsvg" viewBox="0 0 200 160" aria-hidden="true">
+      <path class="shield" d="M100 8 L150 26 V78 C150 112 128 136 100 152 C72 136 50 112 50 78 V26 Z"/>
+      <rect class="ph" x="76" y="38" width="48" height="84" rx="10"/>
+      <g class="lock"><path class="shackle" d="M92 78v-8a8 8 0 0 1 16 0v8"/><rect x="88" y="78" width="24" height="18" rx="4"/></g>
+      <g class="wifi"><path d="M160 46a18 18 0 0 1 24 0M164 52a11 11 0 0 1 16 0"/><circle cx="172" cy="58" r="2.4"/><path class="cut" d="M158 32 L188 64"/></g>
+    </svg>
+    <div><p class="offline-line">Works without internet. Your voice never leaves your phone.</p><p>Speech is turned into text on the phone itself. No recording is uploaded, and your khata stays on your phone.</p></div>
+  </div>
   <div class="grid g3" style="margin-top:36px"><div class="card reveal"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5.2-2.7M16.9 10.6A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01M3 3l18 18"/></svg></span><h3>Works offline</h3><p>No internet at the site? No problem. Everything works without a network.</p></div><div class="card reveal"><span class="ic s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Encrypted &amp; locked</h3><p>Records are encrypted on your phone. App Lock with Face ID, fingerprint or PIN.</p></div><div class="card reveal"><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Backups you control</h3><p>Backups stay on your phone or wherever you choose, never on our servers.</p></div><div class="card reveal"><span class="ic c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><h3>Every change kept</h3><p>A history of every edit, so nobody can quietly change an entry.</p></div><div class="card reveal"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>No ads, ever</h3><p>No ads and no selling of data. You pay for the app, not with your data.</p></div><div class="card reveal"><span class="ic s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><h3>End-to-end encrypted teams</h3><p>Team sync is end-to-end encrypted, so only your team can read it.</p></div></div>
 </div></section>
 
@@ -117,10 +150,10 @@
 
 <section id="download" class="download"><div class="wrap narrow">
   <span class="kicker">Get Shramlekha</span><h2>Start your majdoor khata today</h2><p class="sub" style="margin:0 auto">Free for up to 2 projects and 10 workers each. No credit card, no ads.</p>
-  <div class="stores">
-  <a class="store" data-store="ios" href="/ShramlekhaApp/#download" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-3.1-4.2zM14 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b><small data-soon>Coming soon</small></span></a>
-  <a class="store" data-store="android" href="/ShramlekhaApp/#download" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5v17l9.5-8.5z" fill="#34D399" stroke="none"/><path d="M4 3.5l12.5 7-3 3z" fill="#60A5FA" stroke="none"/><path d="M4 20.5l12.5-7-3-3z" fill="#F87171" stroke="none"/><path d="M16.5 10.5L20 12.5l-3.5 2-3-2z" fill="#FBBF24" stroke="none"/></svg><span><small>Get it on</small><b>Google Play</b><small data-soon>Coming soon</small></span></a>
-</div>
+  <div class="dlrow"><div class="stores">
+  <a class="store" data-store="ios" data-cta="download" href="/ShramlekhaApp/#download" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-3.1-4.2zM14 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b><small data-soon>Coming soon</small></span></a>
+  <a class="store" data-store="android" data-cta="download" href="/ShramlekhaApp/#download" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5v17l9.5-8.5z" fill="#34D399" stroke="none"/><path d="M4 3.5l12.5 7-3 3z" fill="#60A5FA" stroke="none"/><path d="M4 20.5l12.5-7-3-3z" fill="#F87171" stroke="none"/><path d="M16.5 10.5L20 12.5l-3.5 2-3-2z" fill="#FBBF24" stroke="none"/></svg><span><small>Get it on</small><b>Google Play</b><small data-soon>Coming soon</small></span></a>
+</div><div class="qr"><img src="/ShramlekhaApp/assets/qr-get.svg" width="132" height="132" alt="QR code: Scan to install on your phone" loading="lazy"><span>Scan to install on your phone</span></div></div>
   <p class="soon">Search “Majdoor Khata”, “मजदूर खाता” or “મજૂર ખાતું” in your app store.</p>
 </div></section>
 </main>
@@ -139,6 +172,10 @@
   </div>
   <div class="legal"><span>© 2026 SAHASTRASTACK · Made in India by SAHASTRASTACK</span><span><a href="https://abhaykorat.com/">abhaykorat.com</a></span></div>
 </div></footer>
+<div class="installbar" data-installbar hidden>
+  <img src="/ShramlekhaApp/assets/icon-180.png" alt="" width="40" height="40"><span><b>Shramlekha</b><small>Free labour khata app</small></span>
+  <a class="btn btn-primary btn-sm" data-install data-cta="bar" href="/ShramlekhaApp/#download">Get the app</a>
+</div>
 <script src="/ShramlekhaApp/assets/site.js" defer></script>
 </body>
 </html>
