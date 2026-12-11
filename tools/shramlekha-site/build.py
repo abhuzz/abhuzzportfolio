@@ -772,8 +772,8 @@ def sitemap(paths):
     for p in paths:
         alt = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{q}"/>' for c, q in ALTERNATES.get(p, {}).items())
         ours.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{alt}</url>")
-    for p in ("privacy/", "terms/"):
-        ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-08</lastmod></url>")
+    for p in ("privacy/", "terms/"):  # hand-written pages
+        ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-11</lastmod></url>")
     body = "\n".join(["  " + u.strip() for u in others] + ours)
     with open(sm, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
