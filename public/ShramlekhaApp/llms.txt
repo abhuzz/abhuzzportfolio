@@ -4,9 +4,11 @@
 
 Key facts:
 - Maker: SAHASTRASTACK (India). Support: abhaykorat@zohomail.in
-- Platforms: iPhone, Android, Apple Watch (Pro plan).
+- Platforms: iPhone and Apple Watch (Pro plan), coming soon to the App Store; Android later.
+- Markets: India (English, Hindi, Gujarati), United States and United Kingdom pages.
 - Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).
-- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (100 AI credits to start, more in packs bought in the app) and teams. Prices are shown in the app.
+- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (50 AI credits every calendar month; extra packs of 30, 90 or 270 credits at INR 299, 899, 2599) and teams. India monthly prices: Pro INR 699, Business INR 999. Other countries: shown in the App Store.
+- Not a statutory payroll, tax, HR compliance or clock-in system.
 - Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.
 - For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.
 - Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.
@@ -23,6 +25,11 @@ Key facts:
 - [Payroll App for Labour Contractors](https://abhaykorat.com/ShramlekhaApp/labour-contractor-payroll/)
 - [Payroll & Labour Attendance App for Surat Textile Units](https://abhaykorat.com/ShramlekhaApp/surat-textile-payroll/)
 - [Farm Labour Attendance & Wages App for Farmers](https://abhaykorat.com/ShramlekhaApp/farm-labour-attendance/)
+- [Majdoor Khata App: one account for every worker](https://abhaykorat.com/ShramlekhaApp/majdoor-khata-app/)
+- [Daily Wage (Dihadi) Calculator](https://abhaykorat.com/ShramlekhaApp/daily-wage-calculator/)
+- [Factory Attendance Management](https://abhaykorat.com/ShramlekhaApp/factory-attendance-management/)
+- [Worker Salary Register for Shops and Small Businesses](https://abhaykorat.com/ShramlekhaApp/worker-salary-register/)
+- [Offline Worker Management App](https://abhaykorat.com/ShramlekhaApp/offline-worker-management/)
 - [Guides for paying workers](https://abhaykorat.com/ShramlekhaApp/guides/)
 - [Labour Salary Calculation Format in Excel and App](https://abhaykorat.com/ShramlekhaApp/guides/labour-salary-calculation-format/)
 - [How to Maintain an Upad / Advance Khata for Workers](https://abhaykorat.com/ShramlekhaApp/guides/upad-advance-khata-for-workers/)
@@ -30,7 +37,34 @@ Key facts:
 - [Overtime Calculation for Factory Workers in India](https://abhaykorat.com/ShramlekhaApp/guides/overtime-calculation-factory-workers-india/)
 - [Payslip Format for Labour and Daily-Wage Workers](https://abhaykorat.com/ShramlekhaApp/guides/labour-payslip-format/)
 - [Payroll for Surat Textile and Diamond Units](https://abhaykorat.com/ShramlekhaApp/guides/surat-textile-diamond-payroll/)
+- [मज़दूरों की हाज़िरी का हिसाब कैसे रखें?](https://abhaykorat.com/ShramlekhaApp/guides/majdoor-hajiri-kaise-rakhe/)
+- [दिहाड़ी मज़दूरी का हिसाब कैसे लगाएँ?](https://abhaykorat.com/ShramlekhaApp/guides/dihadi-ka-hisaab/)
+- [महीने की पगार कैसे निकालें?](https://abhaykorat.com/ShramlekhaApp/guides/mahine-ki-pagar/)
+- [मज़दूरों का एडवांस और बाकी भुगतान कैसे दर्ज करें?](https://abhaykorat.com/ShramlekhaApp/guides/advance-baki-bhugtan/)
 - [Support and contact](https://abhaykorat.com/ShramlekhaApp/support/)
+- [Shramlekha, United States](https://abhaykorat.com/ShramlekhaApp/en-us/)
+- [Shramlekha, United Kingdom](https://abhaykorat.com/ShramlekhaApp/en-gb/)
+- [Shramlekha, International](https://abhaykorat.com/ShramlekhaApp/en/)
+- [Daily Wage Calculator (United States)](https://abhaykorat.com/ShramlekhaApp/us/daily-wage-calculator/)
+- [Hourly Pay and Overtime Calculator (United States)](https://abhaykorat.com/ShramlekhaApp/us/hourly-pay-calculator/)
+- [Employee Attendance Tracker (United States)](https://abhaykorat.com/ShramlekhaApp/us/employee-attendance-tracker/)
+- [Timesheet Management for Small Crews (United States)](https://abhaykorat.com/ShramlekhaApp/us/timesheet-management/)
+- [Workforce Records for Contractors (United States)](https://abhaykorat.com/ShramlekhaApp/us/contractor-workforce-management/)
+- [Labor Cost Calculator and Tracking (United States)](https://abhaykorat.com/ShramlekhaApp/us/labor-cost-tracking/)
+- [Worker Records for a New Small Business (United States)](https://abhaykorat.com/ShramlekhaApp/us/small-business-worker-management/)
+- [How to Track Employee Hours in a Small Business (United States)](https://abhaykorat.com/ShramlekhaApp/us/guides/track-employee-hours/)
+- [First Hire: The Records to Keep (United States)](https://abhaykorat.com/ShramlekhaApp/us/guides/first-hire-records/)
+- [How to Record Cash Advances (United States)](https://abhaykorat.com/ShramlekhaApp/us/guides/cash-advance-records/)
+- [Day Rate Calculator (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/daily-wage-calculator/)
+- [Hourly Pay Calculator (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/hourly-pay-calculator/)
+- [Staff Attendance App (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/staff-attendance-app/)
+- [Timesheet Management (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/timesheet-management/)
+- [Contractor Timesheets and Day Records (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/contractor-timesheets/)
+- [Construction Labour and Site Records (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/construction-labour-management/)
+- [Labour Cost Calculator (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/labour-cost-calculator/)
+- [How to Record Staff Working Hours (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/guides/record-staff-hours/)
+- [Your First Employee: The Records to Keep (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/guides/first-employee-records/)
+- [How to Keep Track of Subs (United Kingdom)](https://abhaykorat.com/ShramlekhaApp/uk/guides/subs-and-advances/)
 
 ## Optional
 - [Privacy Policy](https://abhaykorat.com/ShramlekhaApp/privacy/)

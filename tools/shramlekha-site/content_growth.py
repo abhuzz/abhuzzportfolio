@@ -1,0 +1,97 @@
+# Home page sections for the Indian pages: the paper-register problems, the month-end pay example,
+# daily money and profit, and the closing call. Keep every claim true to the app.
+
+EN = {
+    "nav": {"how": "How it works", "who": "Who it's for", "features": "Features", "safety": "Data safety", "plans": "Plans", "faq": "FAQ"},
+    "pain_h": "Is your labour hisaab still in a register?",
+    "pain_p": "Daily attendance, leave and half days, overtime, advances and the month-end total: a lot to carry by hand.",
+    "pains": [
+        ("Writing it every day", "Who worked, who was absent and for how many hours is hard to remember later."),
+        ("Month-end confusion", "Adding a month of attendance, day wages, overtime and advances takes hours."),
+        ("Forgotten advances", "How much each worker took, and what is still due, has to be on record."),
+        ("Many places at once", "Factory, shop, godown and sites are hard to follow together."),
+        ("Paper gets lost", "A lost or damaged register takes the whole hisaab with it."),
+        ("Calculator again and again", "Working out every person's pay one by one costs time and effort."),
+    ],
+    "month_k": "Month-end pay", "month_h": "A month of labour hisaab, ready when you need it",
+    "month_p": "Record the day as it happens and the total is already worked out at month end.",
+    "month_flow": ["Mark daily attendance", "Note leave and half days", "Add overtime and extra work", "Record advances and payments", "See the month's total"],
+    "month_ex_h": "Example: one worker, one month",
+    "month_ex": [("Total earned", "₹20,000"), ("Advance given", "₹5,000"), ("Already paid", "₹5,000"), ("Still to pay", "₹10,000")],
+    "month_note": "The advance is counted once: earned, minus advance, minus payments, equals what is still to pay.",
+    "month_cta": "Start your majdoor khata",
+    "money_k": "Daily money, profit and loss", "money_h": "See where every day's money goes",
+    "money_p": "Wages are one part of the day. Note the small spending too, and know what each project really earns.",
+    "money": [
+        ("wallet", "", "Daily expenses in seconds", "Tea, transport, material or repairs: amount, category, save. Cash, UPI, bank or card."),
+        ("chart", "s", "Profit for each project", "Client payments minus costs and wages shows what a site or job has made so far."),
+        ("calendar", "c", "Month by month", "Money in and out by category, with the change from last month. Full history and Excel on Pro."),
+        ("clock", "g", "Budgets and repeats", "Set a monthly budget and let rent or other repeating entries add themselves."),
+    ],
+    "money_note": "A money record for running your business. It is not accounting, tax or GST software.",
+    "countries": "Country",
+}
+
+HI = {
+    "nav": {"how": "कैसे काम करता है", "who": "किसके लिए", "features": "फ़ीचर", "safety": "डेटा सुरक्षा", "plans": "प्लान", "faq": "सवाल-जवाब"},
+    "pain_h": "क्या आपका मज़दूरों का हिसाब आज भी रजिस्टर में चलता है?",
+    "pain_p": "रोज़ की हाज़िरी, छुट्टी और आधा दिन, ओवरटाइम, एडवांस और महीने के अंत में पगार: सब हाथ से संभालना आसान नहीं।",
+    "pains": [
+        ("रोज़ लिखने की परेशानी", "किसने काम किया, कौन गैरहाज़िर था और किसने कितने घंटे काम किया, बाद में याद रखना मुश्किल है।"),
+        ("महीने के अंत की उलझन", "पूरे महीने की हाज़िरी, दिहाड़ी, ओवरटाइम और एडवांस जोड़ने में घंटों लगते हैं।"),
+        ("एडवांस भूल जाना", "किस मज़दूर ने कितना लिया और कितना बाकी है, इसका रिकॉर्ड ज़रूरी है।"),
+        ("अलग-अलग जगह का हिसाब", "फ़ैक्टरी, दुकान, गोदाम और साइट का हिसाब एक साथ संभालना मुश्किल है।"),
+        ("कागज़ का जोखिम", "रजिस्टर खो जाए या भीग जाए तो पूरा हिसाब अटक जाता है।"),
+        ("बार-बार कैलकुलेटर", "हर कर्मचारी की पगार अलग-अलग निकालने में समय और मेहनत लगती है।"),
+    ],
+    "month_k": "महीने का हिसाब", "month_h": "एक महीने का मज़दूर हिसाब, ज़रूरत के समय तैयार",
+    "month_p": "रोज़ की एंट्री करते जाइए, महीने के अंत में जोड़ पहले से लगा मिलता है।",
+    "month_flow": ["रोज़ की हाज़िरी लगाएँ", "छुट्टी और आधा दिन दर्ज करें", "ओवरटाइम और अतिरिक्त काम जोड़ें", "एडवांस और भुगतान लिखें", "महीने का कुल हिसाब देखें"],
+    "month_ex_h": "उदाहरण: एक मज़दूर, एक महीना",
+    "month_ex": [("कुल कमाई", "₹20,000"), ("एडवांस", "₹5,000"), ("पहले किया भुगतान", "₹5,000"), ("बाकी भुगतान", "₹10,000")],
+    "month_note": "एडवांस एक ही बार घटता है: कमाई में से एडवांस और भुगतान घटाने पर जो बचे, वही बाकी है।",
+    "month_cta": "अपना मज़दूर खाता शुरू करें",
+    "money_k": "रोज़ का खर्च, नफ़ा-नुकसान", "money_h": "हर दिन का पैसा कहाँ गया, साफ़ देखें",
+    "money_p": "पगार के साथ छोटे-छोटे खर्च भी लिखिए और जानिए कि कौन सा काम कितना कमा रहा है।",
+    "money": [
+        ("wallet", "", "सेकंडों में खर्च की एंट्री", "चाय, भाड़ा, सामान या मरम्मत: रकम, कैटेगरी, सेव। नकद, UPI, बैंक या कार्ड।"),
+        ("chart", "s", "हर प्रोजेक्ट का मुनाफ़ा", "क्लाइंट से आए पैसे में से खर्च और पगार घटाकर साइट या काम का अब तक का मुनाफ़ा।"),
+        ("calendar", "c", "महीने-दर-महीने", "कैटेगरी के हिसाब से आया और गया पैसा, पिछले महीने से तुलना। पूरा इतिहास और Excel Pro में।"),
+        ("clock", "g", "बजट और दोहराने वाली एंट्री", "महीने का बजट तय करें; किराया जैसी एंट्री अपने-आप जुड़ती है।"),
+    ],
+    "money_note": "यह कारोबार का पैसा लिखने का रिकॉर्ड है, अकाउंटिंग, टैक्स या GST सॉफ़्टवेयर नहीं।",
+    "countries": "देश",
+}
+
+GU = {
+    "nav": {"how": "કેવી રીતે ચાલે છે", "who": "કોના માટે", "features": "ફીચર્સ", "safety": "ડેટા સુરક્ષા", "plans": "પ્લાન", "faq": "પ્રશ્નો"},
+    "pain_h": "શું તમારો મજૂરનો હિસાબ હજી રજિસ્ટરમાં ચાલે છે?",
+    "pain_p": "રોજની હાજરી, રજા અને અડધો દિવસ, ઓવરટાઈમ, એડવાન્સ અને મહિનાના અંતે પગાર: બધું હાથે સંભાળવું સહેલું નથી.",
+    "pains": [
+        ("રોજ લખવાની તકલીફ", "કોણે કામ કર્યું, કોણ ગેરહાજર હતું અને કેટલા કલાક, પછી યાદ રાખવું મુશ્કેલ છે."),
+        ("મહિનાના અંતની ગૂંચ", "આખા મહિનાની હાજરી, મજૂરી, ઓવરટાઈમ અને ઉપાડ જોડવામાં કલાકો જાય છે."),
+        ("ઉપાડ ભૂલાઈ જાય", "કયા મજૂરે કેટલું લીધું અને કેટલું બાકી છે, તેનો રેકોર્ડ જરૂરી છે."),
+        ("અલગ અલગ જગ્યાનો હિસાબ", "ફેક્ટરી, દુકાન, ગોડાઉન અને સાઇટનો હિસાબ સાથે રાખવો અઘરો છે."),
+        ("કાગળનું જોખમ", "રજિસ્ટર ખોવાય કે પલળે તો આખો હિસાબ અટકે."),
+        ("વારંવાર કેલ્ક્યુલેટર", "દરેક કર્મચારીનો પગાર અલગ કાઢવામાં સમય અને મહેનત જાય છે."),
+    ],
+    "month_k": "મહિનાનો હિસાબ", "month_h": "આખા મહિનાનો મજૂર હિસાબ, જોઈએ ત્યારે તૈયાર",
+    "month_p": "રોજની એન્ટ્રી કરતા રહો, મહિનાના અંતે સરવાળો તૈયાર મળે છે.",
+    "month_flow": ["રોજની હાજરી પૂરો", "રજા અને અડધો દિવસ નોંધો", "ઓવરટાઈમ અને વધારાનું કામ ઉમેરો", "ઉપાડ અને ચુકવણી લખો", "મહિનાનો કુલ હિસાબ જુઓ"],
+    "month_ex_h": "ઉદાહરણ: એક મજૂર, એક મહિનો",
+    "month_ex": [("કુલ કમાણી", "₹20,000"), ("એડવાન્સ", "₹5,000"), ("પહેલાં ચૂકવેલ", "₹5,000"), ("બાકી ચુકવણી", "₹10,000")],
+    "month_note": "ઉપાડ એક જ વાર બાદ થાય છે: કમાણીમાંથી ઉપાડ અને ચુકવણી બાદ કરતાં જે રહે તે બાકી.",
+    "month_cta": "તમારું મજૂર ખાતું શરૂ કરો",
+    "money_k": "રોજનો ખર્ચ, નફો-નુકસાન", "money_h": "દરેક દિવસના પૈસા ક્યાં ગયા તે જુઓ",
+    "money_p": "પગાર સાથે નાના ખર્ચ પણ લખો અને જાણો કે કયું કામ કેટલું કમાય છે.",
+    "money": [
+        ("wallet", "", "સેકંડમાં ખર્ચની એન્ટ્રી", "ચા, ભાડું, માલ કે રિપેરિંગ: રકમ, કેટેગરી, સેવ. રોકડ, UPI, બેંક કે કાર્ડ."),
+        ("chart", "s", "દરેક પ્રોજેક્ટનો નફો", "ક્લાયન્ટ પાસેથી આવેલા પૈસામાંથી ખર્ચ અને પગાર બાદ કરીને અત્યાર સુધીનો નફો."),
+        ("calendar", "c", "મહિને-મહિને", "કેટેગરી પ્રમાણે આવક-જાવક અને ગયા મહિના સાથે સરખામણી. પૂરો ઇતિહાસ અને Excel Pro માં."),
+        ("clock", "g", "બજેટ અને રિપીટ એન્ટ્રી", "મહિનાનું બજેટ રાખો; ભાડા જેવી એન્ટ્રી આપમેળે ઉમેરાય."),
+    ],
+    "money_note": "આ ધંધાના પૈસાનો રેકોર્ડ છે, એકાઉન્ટિંગ, ટેક્સ કે GST સોફ્ટવેર નથી.",
+    "countries": "દેશ",
+}
+
+GROWTH = {"en": EN, "hi": HI, "gu": GU}

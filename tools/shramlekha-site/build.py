@@ -15,6 +15,20 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content_home import HOME  # noqa: E402
 from content_pages import LANDINGS, GUIDES, SUPPORT, GUIDES_INDEX, TEMPLATES  # noqa: E402
 from content_motion import MOTION  # noqa: E402
+from content_growth import GROWTH  # noqa: E402
+from content_markets import US, GB, GLOBAL, TOPICS  # noqa: E402
+import content_india  # noqa: E402
+import content_us_uk  # noqa: E402
+
+HOME = {**HOME, **content_us_uk.HOME}
+MOTION = {**MOTION, **content_us_uk.MOTION}
+GROWTH = {**GROWTH, **content_us_uk.GROWTH}
+for region, guide in content_us_uk.GUIDES:
+    TOPICS[region].append(guide)
+
+LANDINGS = LANDINGS + content_india.LANDINGS
+GUIDES = GUIDES + content_india.GUIDES
+MARKETS = {"us": US, "uk": GB}
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT_DIR, "public", "ShramlekhaApp")
@@ -72,9 +86,9 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def shot(name, alt, eager=False):
+def shot(name, alt, eager=False, folder="shots"):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<div class="phone"><img src="{BASE}/assets/shots/{name}.jpg" width="600" height="1304" '
+    return (f'<div class="phone"><img src="{BASE}/assets/{folder}/{name}.jpg" width="600" height="1304" '
             f'alt="{esc(alt)}" decoding="async" {load}></div>')
 
 
@@ -95,17 +109,36 @@ UI = {
            "privacy": "પ્રાઇવસી પોલિસી", "terms": "ઉપયોગની શરતો", "made": "ભારતમાં બનેલું · SAHASTRASTACK"},
 }
 HOME_PATH = {"en": f"{BASE}/", "hi": f"{BASE}/hi/", "gu": f"{BASE}/gu/"}
-LOCALE = {"en": "en_IN", "hi": "hi_IN", "gu": "gu_IN"}
-HREFLANG = {"en": "en-IN", "hi": "hi-IN", "gu": "gu-IN"}
+LOCALE = {"en": "en_IN", "hi": "hi_IN", "gu": "gu_IN", "en-us": "en_US", "en-gb": "en_GB", "global": "en_US"}
+HREFLANG = {"en": "en-IN", "hi": "hi-IN", "gu": "gu-IN", "en-us": "en-US", "en-gb": "en-GB", "global": "en"}
+# Every home page in every market, so each one can point to all the others.
+HOME_CLUSTER = {"en-IN": f"{BASE}/", "hi-IN": f"{BASE}/hi/", "gu-IN": f"{BASE}/gu/", "en-US": f"{BASE}/en-us/",
+                "en-GB": f"{BASE}/en-gb/", "en": f"{BASE}/en/", "x-default": f"{BASE}/en/"}
+COUNTRIES = [("en-IN", "India", f"{BASE}/"), ("en-US", "United States", f"{BASE}/en-us/"),
+             ("en-GB", "United Kingdom", f"{BASE}/en-gb/"), ("en", "International", f"{BASE}/en/")]
+ALTERNATES = {}  # path -> {hreflang: path}, filled while building and reused by the sitemap
+
+
+def topic_cluster(pair):
+    """The same topic in the other markets, so search engines show each country its own page."""
+    c = {}
+    for p in content_india.LANDINGS:
+        if p.get("pair") == pair:
+            c["en-IN"] = f"{BASE}/{p['slug']}/"
+    for region, code in (("us", "en-US"), ("uk", "en-GB")):
+        for p in TOPICS[region]:
+            if p["pair"] == pair:
+                c[code] = f"{BASE}/{region}/{p['slug']}/"
+    return c if len(c) > 1 else {}
 
 
 def head(lang, title, desc, path, jsonld, og_image=None, alternates=None, extra=""):
-    og_image = og_image or f"{SITE}{BASE}/assets/og-{lang}.jpg"
+    og_image = og_image or f"{SITE}{BASE}/assets/og-{lang if lang in ('hi', 'gu') else 'en'}.jpg"
     alt = ""
     if alternates:
+        ALTERNATES[path] = alternates
         for code, p in alternates.items():
-            alt += f'<link rel="alternate" hreflang="{HREFLANG[code]}" href="{SITE}{p}">\n'
-        alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alternates["en"]}">\n'
+            alt += f'<link rel="alternate" hreflang="{code}" href="{SITE}{p}">\n'
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>'
                    for j in jsonld)
     return f"""<!doctype html>
@@ -145,12 +178,15 @@ def head(lang, title, desc, path, jsonld, og_image=None, alternates=None, extra=
 def header(lang, current=""):
     u = UI[lang]
     home = HOME_PATH[lang]
-    links = [("features", f"{home}#features"), ("who", f"{home}#who"), ("guides", f"{BASE}/guides/"),
-             ("faq", f"{home}#faq"), ("support", f"{BASE}/support/")]
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{u[k]}</a>' for k, h in links)
+    n = GROWTH[lang]["nav"]
+    links = [("how", f"{home}#how"), ("who", f"{home}#who"), ("features", f"{home}#features"), ("safety", f"{home}#safety"),
+             ("plans", f"{home}#plans"), ("faq", f"{home}#faq")]
+    nav = "".join(f'<a href="{h}">{n[k]}</a>' for k, h in links)
     langs = "".join(f'<a href="{HOME_PATH[c]}" hreflang="{HREFLANG[c]}" lang="{HREFLANG[c]}"'
                     f'{" aria-current=\"true\"" if c == lang else ""}>{n}</a>'
                     for c, n in (("en", "EN"), ("hi", "हिं"), ("gu", "ગુ")))
+    langs += (f'<a href="{BASE}/en-us/" hreflang="en-US" title="United States">US</a>'
+              f'<a href="{BASE}/en-gb/" hreflang="en-GB" title="United Kingdom">UK</a>')
     return f"""<a class="skip" href="#main">{u['skip']}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
@@ -161,6 +197,11 @@ def header(lang, current=""):
 """
 
 
+def country_links(current="en-IN"):
+    return " · ".join(f'<a href="{u}" hreflang="{c}" data-market="{c}"{" aria-current=\"true\"" if c == current else ""}>{n}</a>'
+                      for c, n, u in COUNTRIES)
+
+
 def footer(lang):
     u = UI[lang]
     land = "".join(f'<li><a href="{BASE}/{p["slug"]}/">{esc(p["nav"])}</a></li>' for p in LANDINGS)
@@ -169,7 +210,8 @@ def footer(lang):
   <div class="cols">
     <div><a class="brand" href="{HOME_PATH[lang]}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
       <p style="margin-top:14px">{esc(HOME[lang]['footer_about'])}</p>
-      <p><a href="{HOME_PATH['en']}" lang="en-IN">English</a> · <a href="{HOME_PATH['hi']}" lang="hi-IN">हिन्दी</a> · <a href="{HOME_PATH['gu']}" lang="gu-IN">ગુજરાતી</a></p></div>
+      <p><a href="{HOME_PATH['en']}" lang="en-IN">English</a> · <a href="{HOME_PATH['hi']}" lang="hi-IN">हिन्दी</a> · <a href="{HOME_PATH['gu']}" lang="gu-IN">ગુજરાતી</a></p>
+      <p>{esc(GROWTH[lang]['countries'])}: {country_links()}</p></div>
     <div><h4>{u['f_for']}</h4><ul>{land}</ul></div>
     <div><h4>{u['f_guides']}</h4><ul>{guides}</ul></div>
     <div><h4>{u['f_help']}</h4><ul>
@@ -208,14 +250,15 @@ def app_ld(t):
         "name": "Shramlekha – Majdoor Khata",
         "alternateName": ["Majdoor Khata: Labour Payroll", "Shramlekha", "श्रमलेखा", "मजदूर खाता", "મજૂર ખાતું", "Mazdoor Hajri App"],
         "applicationCategory": "BusinessApplication", "applicationSubCategory": "Payroll and labour attendance",
-        "operatingSystem": "iOS, Android, watchOS",
+        "operatingSystem": "iOS, watchOS",
         "description": t["app_ld_desc"],
         "url": f"{SITE}{BASE}/", "image": f"{SITE}{BASE}/assets/icon-512.png",
         "screenshot": [f"{SITE}{BASE}/assets/shots/{s}.jpg" for s in SHOTS[:5]],
         "inLanguage": ["en-IN", "hi-IN", "gu-IN"],
-        "countriesSupported": "IN",
         "featureList": t["features_ld"],
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": t["offer_ld"]},
+        "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "INR", "description": t["offer_ld"]},
+                   {"@type": "Offer", "name": "Pro, monthly", "price": "699", "priceCurrency": "INR"},
+                   {"@type": "Offer", "name": "Business, monthly", "price": "999", "priceCurrency": "INR"}],
         "publisher": {"@id": f"{SITE}{BASE}/#org"}, "author": {"@id": f"{SITE}{BASE}/#org"},
     }
 
@@ -326,14 +369,65 @@ def demo_section(m, d, lang):
 """
 
 
+def pain_section(g):
+    cards = "".join(f'<div class="card reveal"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in g["pains"])
+    return f"""<section id="pains"><div class="wrap">
+  <div class="center"><h2>{esc(g['pain_h'])}</h2><p class="sub">{esc(g['pain_p'])}</p></div>
+  <div class="grid g3" style="margin-top:30px">{cards}</div>
+</div></section>
+"""
+
+
+def month_section(g):
+    flow = "".join(f"<li>{esc(x)}</li>" for x in g["month_flow"])
+    rows = "".join(f'<div class="exrow"><span>{esc(a)}</span><b>{esc(b)}</b></div>' for a, b in g["month_ex"])
+    return f"""<section id="month" class="alt"><div class="wrap split2">
+  <div class="reveal"><span class="kicker">{esc(g['month_k'])}</span><h2>{esc(g['month_h'])}</h2><p class="sub">{esc(g['month_p'])}</p>
+    <ol class="flow">{flow}</ol></div>
+  <div class="card example reveal"><h3>{esc(g['month_ex_h'])}</h3>{rows}<p>{esc(g['month_note'])}</p>
+    <a class="btn btn-primary" data-install data-cta="month" href="#download">{esc(g['month_cta'])}</a></div>
+</div></section>
+"""
+
+
+def money_section(g):
+    cards = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in g["money"])
+    return f"""<section id="money"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(g['money_k'])}</span><h2>{esc(g['money_h'])}</h2><p class="sub">{esc(g['money_p'])}</p></div>
+  <div class="grid g4" style="margin-top:36px">{cards}</div>
+  <p class="center fine">{esc(g['money_note'])}</p>
+</div></section>
+"""
+
+
+def startup_section(st):
+    cards_ = "".join(f'<div class="card reveal"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in st["stages"])
+    return f"""<section id="startups" class="alt"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(st['k'])}</span><h2>{esc(st['h'])}</h2><p class="sub">{esc(st['p'])}</p></div>
+  <div class="grid g4" style="margin-top:36px">{cards_}</div>
+</div></section>
+"""
+
+
+def topics_section(region):
+    items = "".join(f'<a class="card reveal" href="{BASE}/{region}/{p["slug"]}/"><h3>{esc(p["nav"])}</h3><p>{esc(p["lead"])}</p></a>' for p in TOPICS[region])
+    return f"""<section id="topics"><div class="wrap"><div class="center"><h2>Calculators and guides</h2></div>
+  <div class="grid g3" style="margin-top:30px">{items}</div></div></section>
+"""
+
+
 def home(lang):
     t = HOME[lang]
     m = MOTION[lang]
-    demo = demo_files(lang)
-    path = HOME_PATH[lang]
+    g = GROWTH[lang]
+    market = {"en-us": US, "en-gb": GB}.get(lang)
+    region = {"en-us": "us", "en-gb": "uk"}.get(lang)
+    folder = f"shots-{region}" if region else "shots"
+    demo = None if market else demo_files(lang)
+    path = f"{BASE}/{lang}/" if market else HOME_PATH[lang]
     ld = [{"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": f"{SITE}{BASE}/#site", "url": f"{SITE}{BASE}/",
                                                            "name": "Shramlekha", "inLanguage": HREFLANG[lang], "publisher": {"@id": f"{SITE}{BASE}/#org"}}]},
-          app_ld(t), faq_ld(t["faq"])]
+          market_app_ld(market) if market else app_ld(t), faq_ld(t["faq"])]
     if demo:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": m["demo_h"], "description": t["desc"],
                    "thumbnailUrl": f"{SITE}{demo['poster'] or BASE + '/assets/og-' + lang + '.jpg'}", "uploadDate": TODAY,
@@ -345,9 +439,9 @@ def home(lang):
                   if slug else f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>'
                   for i, c, h, p, slug in t["who"])
     steps = "".join(f'<div class="card reveal"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in t["steps"])
-    gallery = "".join(f'<figure>{shot(s, cap)}<figcaption>{esc(cap)}</figcaption></figure>' for s, cap in zip(SHOTS, t["shots"]))
+    gallery = "".join(f'<figure>{shot(s, cap, folder=folder)}<figcaption>{esc(cap)}</figcaption></figure>' for s, cap in zip(SHOTS, t["shots"]))
     langs = "".join(f'<div class="card reveal" lang="{HREFLANG[c]}"><span class="tag">{esc(n)}</span><div class="big">{esc(name)}</div><p>{esc(sub)}</p></div>'
-                    for c, n, name, sub in t["langs"])
+                    for c, n, name, sub in t.get("langs", []))
     extras = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["extras"])
     safe = "".join(f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in t["safe"])
     plans = ""
@@ -355,19 +449,36 @@ def home(lang):
         li = "".join(f"<li>{esc(x)}</li>" for x in items)
         plans += f'<div class="card plan reveal{" featured" if featured else ""}"><span class="tag">{esc(tagline)}</span><h3>{esc(name)}</h3><ul>{li}</ul></div>'
     floats = t["floats"]
-    page = head(lang, t["title"], t["desc"], path, ld, alternates=HOME_PATH) + header(lang) + f"""<main id="main">
+    if market:
+        hero_front = f'<div class="phone front"><img src="{BASE}/assets/{folder}/02_workers.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>'
+        hero_float = ""
+        languages = ""
+        qr = ""
+        top, foot = market_chrome(market, region)
+    else:
+        hero_front = voice_phone(m)
+        hero_float = f'<div class="float fv"><span class="mic">{raw_icon_svg(MIC, 18)}</span><b>{esc(m["voice_cap"])}</b></div>'
+        languages = f"""<section class="alt"><div class="wrap">
+  <div class="center"><span class="kicker">{esc(t['lang_k'])}</span><h2>{esc(t['lang_h'])}</h2><p class="sub">{esc(t['lang_sub'])}</p></div>
+  <div class="grid g3 langcards" style="margin-top:36px">{langs}</div>
+</div></section>"""
+        qr = f'<div class="qr"><img src="{BASE}/assets/qr-get.svg" width="132" height="132" alt="QR code: {esc(m["qr"])}" loading="lazy"><span>{esc(m["qr"])}</span></div>'
+        top, foot = header(lang), footer(lang)
+    startup = startup_section(g["start"]) if g.get("start") else ""
+    topics = topics_section(region) if market else ""
+    page = head(lang, t["title"], t["desc"], path, ld, alternates=HOME_CLUSTER) + top + f"""<main id="main">
 <section class="hero"><div class="wrap">
   <div>
-    <span class="pill">🇮🇳 <b>{esc(t['pill_b'])}</b> {esc(t['pill'])}</span>
+    <span class="pill">{ {"en-us": "🇺🇸", "en-gb": "🇬🇧"}.get(lang, "🇮🇳") } <b>{esc(t['pill_b'])}</b> {esc(t['pill'])}</span>
     <h1>{t['h1']}</h1>
     <p class="lead">{esc(t['lead'])}</p>
     <div class="cta"><a class="btn btn-primary" data-install data-cta="hero" href="#download">{esc(t['cta1'])}</a>{cta2}</div>
     <ul class="chips">{''.join(f'<li>{esc(c)}</li>' for c in t['chips'])}</ul>
   </div>
   <div class="stage" role="img" aria-label="{esc(m['voice_alt'])}">
-    <div class="phone back"><img src="{BASE}/assets/shots/03_attendance.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
-    {voice_phone(m)}
-    <div class="float fv"><span class="mic">{raw_icon_svg(MIC, 18)}</span><b>{esc(m['voice_cap'])}</b></div>
+    <div class="phone back"><img src="{BASE}/assets/{folder}/03_attendance.jpg" width="600" height="1304" alt="" fetchpriority="high"></div>
+    {hero_front}
+    {hero_float}
     <div class="float f2">{esc(floats[1][0])}<b class="due">{esc(floats[1][1])}</b></div>
     <div class="float f3">{esc(floats[2][0])}<b>{esc(floats[2][1])}</b></div>
   </div>
@@ -377,19 +488,19 @@ def home(lang):
   <div class="lead-box reveal"><span class="kicker">{esc(t['what_k'])}</span><h2 style="font-size:28px">{esc(t['what_h'])}</h2>{''.join(f'<p>{p}</p>' for p in t['what_p'])}</div>
 </div></section>
 
-""" + problem_section(m) + f"""
+""" + problem_section(m) + pain_section(g) + f"""
 <section id="features"><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['feat_k'])}</span><h2>{esc(t['feat_h'])}</h2><p class="sub">{esc(t['feat_sub'])}</p></div>
   <div class="grid g3" style="margin-top:36px">{feats}</div>
 </div></section>
-""" + mid_cta(m) + f"""
+""" + month_section(g) + money_section(g) + mid_cta(m) + f"""
 <section style="padding-top:20px"><div class="wrap">
   <div class="band reveal">
     <div><span class="kicker">{esc(t['ai_k'])}</span><h2>{esc(t['ai_h'])}</h2><p>{esc(t['ai_p'])}</p>
       <ul>{''.join(f'<li>{esc(x)}</li>' for x in t['ai_list'])}</ul>
       <div class="stat">{''.join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in t['ai_stats'])}</div>
       <p style="margin-top:16px;font-size:14px">{esc(t['ai_note'])}</p></div>
-    <div style="display:flex;justify-content:center">{shot('09_payroll', t['ai_alt'])}</div>
+    <div style="display:flex;justify-content:center">{shot('09_payroll', t['ai_alt'], folder=folder)}</div>
   </div>
 </div></section>
 
@@ -403,18 +514,14 @@ def home(lang):
   <div class="grid g3 steps" style="margin-top:46px">{steps}</div>
   <div class="shots" tabindex="0" aria-label="{esc(t['shots_label'])}">{gallery}</div>
 </div></section>
-""" + (demo_section(m, demo, lang) if demo else "") + f"""
-<section class="alt"><div class="wrap">
-  <div class="center"><span class="kicker">{esc(t['lang_k'])}</span><h2>{esc(t['lang_h'])}</h2><p class="sub">{esc(t['lang_sub'])}</p></div>
-  <div class="grid g3 langcards" style="margin-top:36px">{langs}</div>
-</div></section>
+""" + (demo_section(m, demo, lang) if demo else "") + startup + topics + languages + f"""
 
 <section><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['extra_k'])}</span><h2>{esc(t['extra_h'])}</h2></div>
   <div class="grid g4" style="margin-top:36px">{extras}</div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section id="safety" class="alt"><div class="wrap">
   <div class="center"><span class="kicker">{esc(t['safe_k'])}</span><h2>{esc(t['safe_h'])}</h2><p class="sub">{esc(t['safe_sub'])}</p></div>
   {offline_visual(m)}
   <div class="grid g3" style="margin-top:36px">{safe}</div>
@@ -432,18 +539,22 @@ def home(lang):
 
 <section id="download" class="download"><div class="wrap narrow">
   <span class="kicker">{esc(t['dl_k'])}</span><h2>{esc(t['dl_h'])}</h2><p class="sub" style="margin:0 auto">{esc(t['dl_p'])}</p>
-  <div class="dlrow">{stores(t)}<div class="qr"><img src="{BASE}/assets/qr-get.svg" width="132" height="132" alt="QR code: {esc(m['qr'])}" loading="lazy"><span>{esc(m['qr'])}</span></div></div>
+  <div class="dlrow">{stores(t)}{qr}</div>
   <p class="soon">{esc(t['dl_note'])}</p>
 </div></section>
 </main>
-""" + footer(lang)
+""" + foot
     write(path, page)
+    return path
 
 
 # ---------- landing pages and guides ----------
 
 def article_page(p, kind):
+    lang = p.get("lang", "en")
     t = HOME["en"]
+    related_h, faq_h, get_btn = {"hi": ("और पढ़ें", "अक्सर पूछे जाने वाले सवाल", "ऐप लें, मुफ़्त")}.get(
+        lang, ("Related", "Frequently asked questions", "Get the app free"))
     if kind == "landing":
         path = f"{BASE}/{p['slug']}/"
         crumbs = [("Shramlekha", f"{BASE}/"), (p["nav"], path)]
@@ -458,7 +569,7 @@ def article_page(p, kind):
         ld.append(faq_ld(p["faq"]))
     if kind == "guide":
         ld.append({"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["desc"],
-                   "inLanguage": "en-IN", "datePublished": "2026-12-07", "dateModified": TODAY,
+                   "inLanguage": HREFLANG[lang], "datePublished": p.get("published", "2026-12-07" if lang == "en" else TODAY), "dateModified": TODAY,
                    "author": {"@type": "Organization", "name": "SAHASTRASTACK", "url": f"{SITE}{BASE}/"},
                    "publisher": {"@type": "Organization", "name": "SAHASTRASTACK", "logo": {"@type": "ImageObject", "url": f"{SITE}{BASE}/assets/icon-512.png"}},
                    "mainEntityOfPage": f"{SITE}{path}", "image": f"{SITE}{BASE}/assets/og-en.jpg",
@@ -470,7 +581,7 @@ def article_page(p, kind):
                    "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": x} for i, (n, x) in enumerate(p["howto"]["steps"])]})
     crumb_html = " › ".join(f'<a href="{u}">{esc(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{esc(crumbs[-1][0])}</span>"
     related = "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in p.get("related", []))
-    faq = f'<h2 id="faq">Frequently asked questions</h2><div class="faq">{faq_html(p["faq"], False)}</div>' if p.get("faq") else ""
+    faq = f'<h2 id="faq">{faq_h}</h2><div class="faq">{faq_html(p["faq"], False)}</div>' if p.get("faq") else ""
     aside = ""
     if p.get("shot"):
         s, cap = p["shot"]
@@ -479,7 +590,7 @@ def article_page(p, kind):
 <a class="btn btn-primary" style="width:100%" href="{BASE}/#download">Get the app free</a></div></aside>"""
     cta = f"""<div class="cta-box"><h2 style="margin-top:0">{esc(p.get('cta_h', 'Keep your majdoor khata in Shramlekha'))}</h2>
 <p>{esc(p.get('cta_p', 'Mark daily hajri, note upad, let overtime calculate itself and send salary slips on WhatsApp. Free for up to 2 projects and 10 workers each.'))}</p>
-<a class="btn btn-primary" href="{BASE}/#download">Get the app free</a></div>"""
+<a class="btn btn-primary" href="{HOME_PATH[lang]}#download">{get_btn}</a></div>"""
     body = f"""<main id="main">
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
@@ -492,19 +603,20 @@ def article_page(p, kind):
   {p['body']}
   {faq}
   {cta if kind != 'support' else ''}
-  {f'<nav class="related"><h2>Related</h2><ul>{related}</ul></nav>' if related else ''}
+  {f'<nav class="related"><h2>{related_h}</h2><ul>{related}</ul></nav>' if related else ''}
 </article>{aside}</div></div>
 </main>
 """
     current = "guides" if kind in ("guide", "guides") else ("support" if kind == "support" else "")
-    write(path, head("en", p["title"], p["desc"], path, ld, og_image=p.get("og")) + header("en", current) + body + footer("en"))
+    write(path, head(lang, p["title"], p["desc"], path, ld, og_image=p.get("og"),
+                     alternates=topic_cluster(p.get("pair")) or None) + header(lang, current) + body + footer(lang))
     return path
 
 
 def guides_index():
     p = GUIDES_INDEX
     items = "".join(f'<a class="card reveal" href="{BASE}/guides/{g["slug"]}/">{icon(g["icon"], g.get("ic", ""))}<h3>{esc(g["h1"])}</h3>'
-                    f'<p>{esc(g["desc"])}</p><span class="more">Read the guide →</span></a>' for g in GUIDES)
+                    f'<p>{esc(g["desc"])}</p><span class="more">{"गाइड पढ़ें" if g.get("lang") == "hi" else "Read the guide"} →</span></a>' for g in GUIDES)
     path = f"{BASE}/guides/"
     ld = [crumbs_ld([("Shramlekha", f"{BASE}/"), ("Guides", path)]),
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": p["h1"], "description": p["desc"], "inLanguage": "en-IN",
@@ -521,6 +633,132 @@ def guides_index():
     return path
 
 
+# ---------- United States, United Kingdom and international ----------
+
+def market_chrome(m, region):
+    home = f"{BASE}/{m['code']}/"
+    nav = ""
+    if region:
+        nav = "".join(f'<a href="{home}#{a}">{b}</a>' for a, b in (("how", "How it works"), ("who", "Who it's for"), ("features", "Features"), ("safety", "Data safety"),
+                                                   ("plans", "Plans"), ("faq", "FAQ"), ("topics", "Guides")))
+    sw = "".join(f'<a href="{u}" hreflang="{c}" data-market="{c}"{" aria-current=\"true\"" if c == m["lang"] else ""}>{n}</a>'
+                 for c, n, u in (("en-IN", "IN", f"{BASE}/"), ("en-US", "US", f"{BASE}/en-us/"), ("en-GB", "UK", f"{BASE}/en-gb/")))
+    topics = "".join(f'<li><a href="{BASE}/{region}/{p["slug"]}/">{esc(p["nav"])}</a></li>' for p in TOPICS.get(region, []))
+    top = f"""<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{esc(m['country'])}</small></span></a>
+  <button class="navtoggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}<span class="langs" aria-label="Country">{sw}</span>
+    <a class="btn btn-primary btn-sm" data-cta="header" href="{home}#download">Get the app</a></nav>
+</div></header>
+"""
+    foot = f"""<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{esc(m['country'])}</small></span></a>
+      <p style="margin-top:14px">{esc(m['desc'])}</p><p>Country: {country_links(m['lang'])}</p></div>
+    {f'<div><h4>{"Calculators and guides"}</h4><ul>{topics}</ul></div>' if topics else ''}
+    <div><h4>Help</h4><ul><li><a href="{BASE}/support/">Support</a></li><li><a href="mailto:{EMAIL}?subject=Shramlekha">{EMAIL}</a></li>
+      <li><a href="{BASE}/privacy/">Privacy Policy</a></li><li><a href="{BASE}/terms/">Terms of Use</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© {date.today().year} SAHASTRASTACK · Made in India</span><span><a href="{SITE}/">abhaykorat.com</a></span></div>
+</div></footer>
+<div class="installbar" data-installbar hidden>
+  <img src="{BASE}/assets/icon-180.png" alt="" width="40" height="40"><span><b>Shramlekha</b><small>Free worker records app</small></span>
+  <a class="btn btn-primary btn-sm" data-install data-cta="bar" href="{home}#download">Get the app</a>
+</div>
+<script src="{BASE}/assets/site.js" defer></script>
+</body>
+</html>
+"""
+    return top, foot
+
+
+def market_frame(m, region, title, desc, path, ld, body, alternates=None):
+    key = m["code"] if m["code"] != "en" else "global"
+    top, foot = market_chrome(m, region)
+    write(path, head(key, title, desc, path, ld, alternates=alternates) + top + body + foot)
+
+
+def market_app_ld(m):
+    cur = "GBP" if m["code"] == "en-gb" else "USD"
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": f"{SITE}{BASE}/#app", "name": "Shramlekha",
+            "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, watchOS", "description": m["desc"],
+            "url": f"{SITE}{BASE}/{m['code']}/", "image": f"{SITE}{BASE}/assets/icon-512.png", "inLanguage": m["lang"],
+            "offers": {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": cur},
+            "publisher": {"@id": f"{SITE}{BASE}/#org"}}
+
+
+def cards(items, cols="g3"):
+    return f'<div class="grid {cols}" style="margin-top:30px">' + "".join(
+        f'<div class="card reveal">{icon(i, c)}<h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, c, h, p in items) + "</div>"
+
+
+def download_block(m):
+    t = {"store_ios_small": "Download on the", "store_play_small": "Get it on", "soon": "Coming soon"}
+    return f"""<section id="download" class="download"><div class="wrap narrow">
+  <h2>Get Shramlekha</h2><p class="sub" style="margin:0 auto">Free for up to 2 projects with 10 workers each.</p>
+  <div class="dlrow">{stores(t)}</div><p class="soon">{esc(m['soon'])}</p>
+</div></section>
+"""
+
+
+def market_home(m, region):
+    """The international page: what the app records, and a choice of country."""
+    path = f"{BASE}/{m['code']}/"
+    ld = [{"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": f"{SITE}{BASE}/#site", "url": f"{SITE}{BASE}/", "name": "Shramlekha"}]},
+          market_app_ld(m), crumbs_ld([("Shramlekha", f"{BASE}/"), (m["country"], path)])]
+    links = "".join(f'<a class="card" href="{u}" data-market="{u}"><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for u, n, d in m["countries"])
+    body = f"""<main id="main">
+<section class="page-hero market-hero"><div class="wrap">
+  <span class="kicker">{esc(m['pill'])}</span><h1>{esc(m['h1'])}</h1><p class="lead">{esc(m['lead'])}</p>
+  <div class="cta"><a class="btn btn-primary" data-install data-cta="hero" href="#download">{esc(m['cta'])}</a><a class="btn btn-ghost" href="#countries">{esc(m['cta2'])}</a></div>
+  <ul class="chips">{''.join(f'<li>{esc(c)}</li>' for c in m['chips'])}</ul>
+</div></section>
+<section style="padding-top:30px;padding-bottom:10px"><div class="wrap narrow"><div class="lead-box"><h2 style="font-size:28px">{esc(m['def_h'])}</h2><p>{esc(m['def_p'])}</p></div></div></section>
+<section id="features"><div class="wrap"><div class="center"><h2>{esc(m['feat_h'])}</h2></div>{cards(m['features'], 'g4')}</div></section>
+<section id="countries" class="alt"><div class="wrap"><div class="center"><h2>Choose your country</h2></div><div class="grid g3" style="margin-top:30px">{links}</div></div></section>
+""" + download_block(m) + "</main>\n"
+    market_frame(m, region, m["title"], m["desc"], path, ld, body, alternates=HOME_CLUSTER)
+    return path
+
+
+def topic_page(region, p):
+    m = MARKETS[region]
+    path = f"{BASE}/{region}/{p['slug']}/"
+    ld = [crumbs_ld([("Shramlekha", f"{BASE}/"), (m["country"], f"{BASE}/{m['code']}/"), (p["nav"], path)]), market_app_ld(m), faq_ld(p["faq"])]
+    related = "".join(f'<li><a href="{BASE}/{region}/{q["slug"]}/">{esc(q["nav"])}</a></li>' for q in TOPICS[region] if q is not p)
+    body = f"""<main id="main">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{BASE}/{m['code']}/">Shramlekha {esc(m['country'])}</a> › <span>{esc(p['nav'])}</span></nav>
+  <h1>{esc(p['h1'])}</h1><p class="lead">{esc(p['lead'])}</p>
+</div></section>
+<div class="wrap article"><div class="narrow"><article>
+  {p.get('calc', '')}
+  {p['body']}
+  <h2 id="faq">Frequently asked questions</h2><div class="faq">{faq_html(p['faq'], False)}</div>
+  <div class="cta-box"><h2 style="margin-top:0">Keep these records in Shramlekha</h2><p>Attendance, day rates, advances and payments on your phone. Free for up to 2 projects with 10 workers each.</p>
+    <a class="btn btn-primary" data-cta="topic" href="{BASE}/{m['code']}/#download">{esc(m['cta'])}</a></div>
+  <nav class="related"><h2>Related</h2><ul>{related}</ul></nav>
+</article></div></div>
+</main>
+"""
+    market_frame(m, region, p["title"], p["desc"], path, ld, body, alternates=topic_cluster(p["pair"]) or None)
+    return path
+
+
+def not_found():
+    """Site-wide 404 page for GitHub Pages."""
+    with open(os.path.join(ROOT_DIR, "public", "404.html"), "w", encoding="utf-8") as f:
+        f.write(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title><meta name="robots" content="noindex">
+<style>body{{font:17px/1.6 system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 22px;color:#14122B}}a{{color:#5B3DF5}}</style></head>
+<body><h1>Page not found</h1><p>This address does not exist.</p><ul>
+<li><a href="/">Abhay Korat, portfolio</a></li><li><a href="{BASE}/">Shramlekha</a> · <a href="{BASE}/hi/" lang="hi">हिन्दी</a> · <a href="{BASE}/gu/" lang="gu">ગુજરાતી</a></li>
+<li><a href="/SundarkandPath/">Sundarkand Path</a></li></ul></body></html>
+""")
+
+
 # ---------- machine-readable files ----------
 
 def sitemap(paths):
@@ -532,10 +770,7 @@ def sitemap(paths):
     others = [u for u in re.findall(r"<url>.*?</url>", text, flags=re.S) if f"{SITE}{BASE}/" not in u]
     ours = []
     for p in paths:
-        alt = ""
-        if p in HOME_PATH.values():
-            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[c]}" href="{SITE}{q}"/>' for c, q in HOME_PATH.items())
-            alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{HOME_PATH["en"]}"/>'
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{q}"/>' for c, q in ALTERNATES.get(p, {}).items())
         ours.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{alt}</url>")
     for p in ("privacy/", "terms/"):
         ours.append(f"  <url><loc>{SITE}{BASE}/{p}</loc><lastmod>2026-12-08</lastmod></url>")
@@ -554,9 +789,11 @@ def llms(paths_titles):
         "",
         "Key facts:",
         "- Maker: SAHASTRASTACK (India). Support: " + EMAIL,
-        "- Platforms: iPhone, Android, Apple Watch (Pro plan).",
+        "- Platforms: iPhone and Apple Watch (Pro plan), coming soon to the App Store; Android later.",
+        "- Markets: India (English, Hindi, Gujarati), United States and United Kingdom pages.",
         "- Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).",
-        "- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (100 AI credits to start, more in packs bought in the app) and teams. Prices are shown in the app.",
+        "- Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (50 AI credits every calendar month; extra packs of 30, 90 or 270 credits at INR 299, 899, 2599) and teams. India monthly prices: Pro INR 699, Business INR 999. Other countries: shown in the App Store.",
+        "- Not a statutory payroll, tax, HR compliance or clock-in system.",
         "- Works offline. Records are encrypted on the phone; backups stay on the phone or wherever the user chooses. No ads.",
         "- For: labour contractors, construction sites, factories (including Surat textile and diamond units), farmers, shops, offices, home staff, transport and events.",
         "- Features: daily attendance (hajri: present, half day, absent), overtime and shifts, extra machine pay, piece rate, advances (upad) khata, payments, balances, month-end payroll sheet, PDF salary slips shared on WhatsApp, multi-site reports, client payments and expenses, Excel export, change history, voice entry, AI card scan.",
@@ -606,6 +843,13 @@ def main():
     for g in GUIDES:
         q = article_page(g, "guide"); paths.append(q); titles.append((q, g["h1"]))
     q = article_page(SUPPORT, "support"); paths.append(q); titles.append((q, "Support and contact"))
+    for code, name in (("en-us", "United States"), ("en-gb", "United Kingdom")):
+        q = home(code); paths.append(q); titles.append((q, f"Shramlekha, {name}"))
+    q = market_home(GLOBAL, None); paths.append(q); titles.append((q, "Shramlekha, International"))
+    for region in TOPICS:
+        for t in TOPICS[region]:
+            q = topic_page(region, t); paths.append(q); titles.append((q, f"{t['h1']} ({MARKETS[region]['country']})"))
+    not_found()
     sitemap(paths)
     llms(titles)
     manifest()

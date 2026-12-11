@@ -358,3 +358,31 @@ footer .legal { border-top:1px solid #2C2852; margin-top:36px; padding-top:20px;
   .offsvg .shackle { transform:none; animation:none !important; }
   .installbar { transition:none; }
 }
+
+/* Growth sections */
+.flow { padding-left:22px; } .flow li { margin:8px 0; font-weight:650; }
+.example .exrow { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); }
+.example .exrow:last-of-type { font-size:20px; color:var(--violet); border-bottom:0; }
+.example p { color:var(--muted); font-size:15px; margin-top:12px; }
+.fine { color:var(--muted); font-size:14.5px; margin-top:22px; }
+.market-hero { padding-bottom:20px; } .market-hero .cta { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+.market-hero .chips { margin:0; }
+.calc { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm); margin:0 0 28px; }
+.calc h2 { margin-top:0; font-size:23px; }
+.calc-in { display:grid; grid-template-columns:1fr 150px; gap:10px 14px; align-items:center; }
+.calc-in label { font-weight:600; font-size:15.5px; }
+.calc-in input { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); }
+.calc-out { margin-top:18px; border-top:1px solid var(--line); padding-top:12px; }
+.calc-out div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; }
+.calc-out b { color:var(--violet); font-size:19px; }
+.calc-note { color:var(--muted); font-size:14px; margin:10px 0 0; }
+@media (max-width:520px) { .calc-in { grid-template-columns:1fr; } }
+/* The section links need room: fold them into the menu button below 1180px. */
+@media (max-width:1180px) {
+  .navtoggle { display:block; }
+  .menu { display:none; position:absolute; left:0; right:0; top:66px; flex-direction:column; align-items:stretch;
+    background:#fff; border-bottom:1px solid var(--line); padding:10px 16px 16px; box-shadow:var(--shadow); }
+  .menu.open { display:flex; }
+  .menu a { padding:12px; }
+  .langs { justify-content:center; }
+}

@@ -6,7 +6,9 @@ Builds every page under `public/ShramlekhaApp/` (except `privacy/`, `terms/` and
 python3 tools/shramlekha-site/build.py
 ```
 
-- Home page text (English, Hindi, Gujarati): `content_home.py`
+- Home page text (English, Hindi, Gujarati): `content_home.py`, with extra sections in `content_growth.py`
+- US and UK home pages and guides: `content_us_uk.py`; their topic pages and calculators: `content_markets.py`
+- More Indian pages and Hindi guides: `content_india.py`
 - Landing pages, guides, support page, Excel templates: `content_pages.py`
 - Styles and scripts: `public/ShramlekhaApp/assets/site.css`, `site.js`
 - Store links: set `STORE.ios` / `STORE.android` in `site.js` when the app is live; the buttons say "Coming soon" until then.

@@ -40,7 +40,9 @@
   // ---- /get/: send a phone straight to its store ---------------------------------------------------------
   if (document.body.hasAttribute("data-get")) {
     var dest = platform ? STORE[platform] : "";
-    var l = (navigator.language || "").slice(0, 2);
+    var saved = "";
+    try { saved = localStorage.getItem("shl_lang") || ""; } catch (e) {}
+    var l = (saved || navigator.language || "").slice(0, 2);
     track("QR open", { platform: platform || "other", live: dest ? "yes" : "no" });
     location.replace(dest || (BASE + (l === "gu" ? "/gu/" : l === "hi" ? "/hi/" : "/") + "#download"));
     return;
@@ -60,6 +62,9 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
+    // Remember the language or country the visitor picked. Nobody is redirected because of it.
+    var picked = (a.closest(".langs") || a.hasAttribute("data-market")) && a.getAttribute("hreflang");
+    if (picked) { try { localStorage.setItem("shl_lang", picked); } catch (err) {} }
     if (a.hasAttribute("data-cta")) {
       track("CTA click", { where: a.getAttribute("data-cta"), store: a.getAttribute("data-store") || platform || "web" });
     } else if (a.closest(".langs") && a.getAttribute("aria-current") !== "true") {
@@ -78,6 +83,45 @@
       while (marks.length && pct >= marks[0] - 1) track("Scroll depth", { percent: String(marks.shift()) });
     });
   }, { passive: true });
+
+  // ---- Which sections get read: the plans block and opened questions ---------------------------------------
+  var plans = document.getElementById("plans");
+  if (plans && "IntersectionObserver" in window) {
+    var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { track("Pricing view"); po.disconnect(); } }, { threshold: 0.25 });
+    po.observe(plans);
+  }
+  document.querySelectorAll("details").forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open) track("FAQ open", { question: d.querySelector("summary").textContent.slice(0, 80) }); });
+  });
+
+  // ---- Pay calculators -----------------------------------------------------------------------------------
+  document.querySelectorAll("[data-calc]").forEach(function (form) {
+    var cur = form.getAttribute("data-cur");
+    var locale = cur === "GBP" ? "en-GB" : cur === "USD" ? "en-US" : "en-IN";
+    var money = new Intl.NumberFormat(locale, { style: "currency", currency: cur, maximumFractionDigits: 2 });
+    var run = function () {
+      var v = {};
+      form.querySelectorAll("[data-k]").forEach(function (i) { var x = parseFloat(i.value); v[i.getAttribute("data-k")] = isFinite(x) && x > 0 ? x : 0; });
+      var regular = 0, ot = 0, total, due, kind = form.getAttribute("data-calc");
+      var perHour = v.shift ? v.rate / v.shift : 0;
+      if (kind === "day") {
+        regular = perHour * Math.min(v.hours, v.shift);
+        ot = perHour * Math.max(v.hours - v.shift, 0) * v.mult;
+      } else if (kind === "hourly") {
+        regular = v.rate * v.reg; ot = v.rate * v.mult * v.oth;
+      } else if (kind === "labor") {
+        regular = v.workers * v.rate * v.days; ot = perHour * v.mult * v.oth;
+      } else {
+        regular = v.rate * (v.days + v.half / 2); ot = perHour * v.mult * v.oth;
+      }
+      total = regular + ot;
+      due = total - (v.adv || 0) - (v.paid || 0);
+      var out = { regular: regular, ot: ot, total: total, due: due };
+      form.querySelectorAll("[data-o]").forEach(function (o) { o.textContent = money.format(out[o.getAttribute("data-o")]); });
+    };
+    form.addEventListener("input", function once() { track("Calculator used", { kind: form.getAttribute("data-calc") }); form.removeEventListener("input", once); });
+    form.addEventListener("input", run); run();
+  });
 
   // ---- Mobile menu -----------------------------------------------------------------------------------------
   var t = document.querySelector(".navtoggle"), m = document.querySelector(".menu");
