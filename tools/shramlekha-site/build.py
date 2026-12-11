@@ -6,8 +6,10 @@ Every page is plain HTML (fast, readable by search engines and AI assistants wit
 Content lives in content_home.py (home page in English, Hindi, Gujarati) and content_pages.py (landing pages, guides).
 """
 import html
+import hashlib
 import json
 import os
+import re
 import sys
 from datetime import date
 
@@ -19,6 +21,7 @@ from content_growth import GROWTH  # noqa: E402
 from content_markets import US, GB, GLOBAL, TOPICS  # noqa: E402
 import content_india  # noqa: E402
 import content_us_uk  # noqa: E402
+from store import APP_LIVE, APP_STORE_ID, APP_STORE_URL, LIVE_TEXT  # noqa: E402
 
 HOME = {**HOME, **content_us_uk.HOME}
 MOTION = {**MOTION, **content_us_uk.MOTION}
@@ -150,7 +153,7 @@ def head(lang, title, desc, path, jsonld, og_image=None, alternates=None, extra=
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{path}">
 {alt}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#5B3DF5">
+<meta name="theme-color" content="#5B3DF5">{f'{chr(10)}<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">' if APP_LIVE else ''}
 <meta name="author" content="SAHASTRASTACK">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shramlekha">
@@ -168,11 +171,30 @@ def head(lang, title, desc, path, jsonld, og_image=None, alternates=None, extra=
 <link rel="icon" href="{BASE}/assets/icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="{BASE}/assets/icon-180.png">
 <link rel="manifest" href="{BASE}/manifest.webmanifest">
-<link rel="stylesheet" href="{BASE}/assets/site.css">
+<link rel="stylesheet" href="{asset('site.css')}">
 {ld}
 {extra}</head>
 <body>
 """
+
+
+def switch_bar(language_label, country_label, current_lang, current_market):
+    """A slim bar above the header: every language and country written in full."""
+    def group(label, items, current, market=False):
+        links = "".join(f'<a href="{u}" hreflang="{c}"{" data-market" if market else f' lang="{c}"'}'
+                        f'{" aria-current=\"true\"" if c == current else ""}>{n}</a>' for c, n, u in items)
+        return f'<div class="pick"><span>{label}</span><span class="langs">{links}</span></div>'
+    languages = [("en-IN", "English", HOME_PATH["en"]), ("hi-IN", "हिन्दी", HOME_PATH["hi"]), ("gu-IN", "ગુજરાતી", HOME_PATH["gu"])]
+    countries = [("en-IN", "India", f"{BASE}/"), ("en-US", "United States", f"{BASE}/en-us/"), ("en-GB", "United Kingdom", f"{BASE}/en-gb/")]
+    parts = group(language_label, languages, current_lang) if current_lang else ""
+    parts += group(country_label, countries, current_market, market=True)
+    return f'<div class="switch"><div class="wrap">{parts}</div></div>'
+
+
+def asset(name):
+    """A style or script address that changes with its content, so browsers never show an old copy."""
+    with open(os.path.join(OUT, "assets", name), "rb") as f:
+        return f"{BASE}/assets/{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"
 
 
 def header(lang, current=""):
@@ -182,17 +204,14 @@ def header(lang, current=""):
     links = [("how", f"{home}#how"), ("who", f"{home}#who"), ("features", f"{home}#features"), ("safety", f"{home}#safety"),
              ("plans", f"{home}#plans"), ("faq", f"{home}#faq")]
     nav = "".join(f'<a href="{h}">{n[k]}</a>' for k, h in links)
-    langs = "".join(f'<a href="{HOME_PATH[c]}" hreflang="{HREFLANG[c]}" lang="{HREFLANG[c]}"'
-                    f'{" aria-current=\"true\"" if c == lang else ""}>{n}</a>'
-                    for c, n in (("en", "EN"), ("hi", "हिं"), ("gu", "ગુ")))
-    langs += (f'<a href="{BASE}/en-us/" hreflang="en-US" title="United States">US</a>'
-              f'<a href="{BASE}/en-gb/" hreflang="en-GB" title="United Kingdom">UK</a>')
+    bar = switch_bar({"hi": "भाषा", "gu": "ભાષા"}.get(lang, "Language"), GROWTH[lang]["countries"], HREFLANG[lang], "en-IN")
     return f"""<a class="skip" href="#main">{u['skip']}</a>
+{bar}
 <header class="top"><div class="wrap">
   <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{u['tag']}</small></span></a>
   <button class="navtoggle" aria-expanded="false" aria-controls="menu">{u['menu']}</button>
-  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}<span class="langs" aria-label="Language">{langs}</span>
-    <a class="btn btn-primary btn-sm" data-cta="header" href="{home}#download">{u['get']}</a></nav>
+  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}
+    <a class="btn btn-primary btn-sm btn-get" data-cta="header" href="{home}#download">{u['get']}</a></nav>
 </div></header>
 """
 
@@ -226,15 +245,18 @@ def footer(lang):
   <img src="{BASE}/assets/icon-180.png" alt="" width="40" height="40"><span><b>Shramlekha</b><small>{esc(MOTION[lang]['bar_s'])}</small></span>
   <a class="btn btn-primary btn-sm" data-install data-cta="bar" href="{HOME_PATH[lang]}#download">{u['get']}</a>
 </div>
-<script src="{BASE}/assets/site.js" defer></script>
+<script src="{asset('site.js')}" defer></script>
 </body>
 </html>
 """
 
 
 def stores(t):
+    ios_href = APP_STORE_URL if APP_LIVE else f"{BASE}/#download"
+    ios_off = "" if APP_LIVE else ' aria-disabled="true"'
+    ios_soon = "" if APP_LIVE else f"<small data-soon>{esc(t['soon'])}</small>"
     return f"""<div class="stores">
-  <a class="store" data-store="ios" data-cta="download" href="{BASE}/#download" aria-disabled="true">{raw_icon('apple')}<span><small>{esc(t['store_ios_small'])}</small><b>App Store</b><small data-soon>{esc(t['soon'])}</small></span></a>
+  <a class="store" data-store="ios" data-cta="download" href="{ios_href}"{ios_off}>{raw_icon('apple')}<span><small>{esc(t['store_ios_small'])}</small><b>App Store</b>{ios_soon}</span></a>
   <a class="store" data-store="android" data-cta="download" href="{BASE}/#download" aria-disabled="true">{raw_icon('play')}<span><small>{esc(t['store_play_small'])}</small><b>Google Play</b><small data-soon>{esc(t['soon'])}</small></span></a>
 </div>"""
 
@@ -260,7 +282,12 @@ def app_ld(t):
                    {"@type": "Offer", "name": "Pro, monthly", "price": "699", "priceCurrency": "INR"},
                    {"@type": "Offer", "name": "Business, monthly", "price": "999", "priceCurrency": "INR"}],
         "publisher": {"@id": f"{SITE}{BASE}/#org"}, "author": {"@id": f"{SITE}{BASE}/#org"},
+        **store_ld(),
     }
+
+
+def store_ld():
+    return {"downloadUrl": APP_STORE_URL, "installUrl": APP_STORE_URL} if APP_LIVE else {}
 
 
 def faq_ld(faqs):
@@ -285,7 +312,16 @@ def faq_html(faqs, open_first=True):
                    for i, (q, a) in enumerate(faqs))
 
 
+def released(text):
+    """The wording for a released app; unchanged while APP_LIVE is off."""
+    if APP_LIVE:
+        for old, new in LIVE_TEXT:
+            text = text.replace(old, new)
+    return text
+
+
 def write(path, content):
+    content = released(content)
     full = os.path.join(OUT, path.replace(BASE + "/", "", 1).lstrip("/"), "index.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -641,15 +677,14 @@ def market_chrome(m, region):
     if region:
         nav = "".join(f'<a href="{home}#{a}">{b}</a>' for a, b in (("how", "How it works"), ("who", "Who it's for"), ("features", "Features"), ("safety", "Data safety"),
                                                    ("plans", "Plans"), ("faq", "FAQ"), ("topics", "Guides")))
-    sw = "".join(f'<a href="{u}" hreflang="{c}" data-market="{c}"{" aria-current=\"true\"" if c == m["lang"] else ""}>{n}</a>'
-                 for c, n, u in (("en-IN", "IN", f"{BASE}/"), ("en-US", "US", f"{BASE}/en-us/"), ("en-GB", "UK", f"{BASE}/en-gb/")))
     topics = "".join(f'<li><a href="{BASE}/{region}/{p["slug"]}/">{esc(p["nav"])}</a></li>' for p in TOPICS.get(region, []))
     top = f"""<a class="skip" href="#main">Skip to content</a>
+{switch_bar("", "Country", None, m["lang"])}
 <header class="top"><div class="wrap">
   <a class="brand" href="{home}"><img src="{BASE}/assets/icon-180.png" alt="" width="36" height="36"><span>Shramlekha<small>{esc(m['country'])}</small></span></a>
   <button class="navtoggle" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}<span class="langs" aria-label="Country">{sw}</span>
-    <a class="btn btn-primary btn-sm" data-cta="header" href="{home}#download">Get the app</a></nav>
+  <nav class="menu" id="menu" aria-label="Shramlekha">{nav}
+    <a class="btn btn-primary btn-sm btn-get" data-cta="header" href="{home}#download">Get the app</a></nav>
 </div></header>
 """
     foot = f"""<footer><div class="wrap">
@@ -666,7 +701,7 @@ def market_chrome(m, region):
   <img src="{BASE}/assets/icon-180.png" alt="" width="40" height="40"><span><b>Shramlekha</b><small>Free worker records app</small></span>
   <a class="btn btn-primary btn-sm" data-install data-cta="bar" href="{home}#download">Get the app</a>
 </div>
-<script src="{BASE}/assets/site.js" defer></script>
+<script src="{asset('site.js')}" defer></script>
 </body>
 </html>
 """
@@ -685,7 +720,7 @@ def market_app_ld(m):
             "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, watchOS", "description": m["desc"],
             "url": f"{SITE}{BASE}/{m['code']}/", "image": f"{SITE}{BASE}/assets/icon-512.png", "inLanguage": m["lang"],
             "offers": {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": cur},
-            "publisher": {"@id": f"{SITE}{BASE}/#org"}}
+            "publisher": {"@id": f"{SITE}{BASE}/#org"}, **store_ld()}
 
 
 def cards(items, cols="g3"):
@@ -804,7 +839,7 @@ def llms(paths_titles):
         lines.append(f"- [{title}]({SITE}{p})")
     lines += ["", "## Optional", f"- [Privacy Policy]({SITE}{BASE}/privacy/)", f"- [Terms of Use]({SITE}{BASE}/terms/)", ""]
     with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write(released("\n".join(lines)))
 
 
 def manifest():
@@ -821,16 +856,30 @@ def get_page():
     write(f"{BASE}/get/", f"""<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Shramlekha</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{SITE}{BASE}/">
-<link rel="icon" href="{BASE}/assets/icon-64.png"><link rel="stylesheet" href="{BASE}/assets/site.css"></head>
+<link rel="icon" href="{BASE}/assets/icon-64.png"><link rel="stylesheet" href="{asset('site.css')}"></head>
 <body data-get><main id="main" class="download" style="min-height:100vh;padding:80px 20px">
 <div class="wrap narrow center"><img src="{BASE}/assets/icon-180.png" alt="" width="72" height="72" style="border-radius:18px">
 <h1 style="font-size:28px">Shramlekha</h1><p>Opening your app store…</p>
 <p><a href="{BASE}/#download">Shramlekha download</a> · <a href="{BASE}/hi/#download" lang="hi-IN">हिन्दी</a> · <a href="{BASE}/gu/#download" lang="gu-IN">ગુજરાતી</a></p></div>
-</main><script src="{BASE}/assets/site.js"></script></body></html>
+</main><script src="{asset('site.js')}"></script></body></html>
 """)
 
 
+def store_script():
+    """Keeps the store address in site.js in step with the switch in store.py."""
+    p = os.path.join(OUT, "assets", "site.js")
+    with open(p, encoding="utf-8") as f:
+        js = f.read()
+    url = APP_STORE_URL if APP_LIVE else ""
+    js, n = re.subn(r'(?m)^(\s*ios: )"[^"]*"', lambda m: f'{m.group(1)}"{url}"', js, count=1)
+    if n != 1:
+        raise SystemExit("site.js: the iOS store line was not found")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(js)
+
+
 def main():
+    store_script()
     get_page()
     paths = []
     for lang in ("en", "hi", "gu"):

@@ -11,7 +11,7 @@ python3 tools/shramlekha-site/build.py
 - More Indian pages and Hindi guides: `content_india.py`
 - Landing pages, guides, support page, Excel templates: `content_pages.py`
 - Styles and scripts: `public/ShramlekhaApp/assets/site.css`, `site.js`
-- Store links: set `STORE.ios` / `STORE.android` in `site.js` when the app is live; the buttons say "Coming soon" until then.
+- App Store: when Apple releases the app, set `APP_LIVE = True` in `store.py` and run `build.py`. The buttons, wording, phone banner, QR page and `site.js` follow. For Google Play, set `STORE.android` in `site.js`.
 - Share images: `swift tools/shramlekha-site/make_og.swift public/ShramlekhaApp/assets`, then convert each `og-*.png` to `og-*.jpg` (`sips -s format jpeg`) and delete the PNGs.
 - Screenshots in `assets/shots/` come from the app's demo walkthrough (`integration_test/duo_shots_test.dart`, made-up data), resized to 600 px wide.
 

@@ -48,7 +48,6 @@ p { margin:0 0 1em; }
     background:#fff; border-bottom:1px solid var(--line); padding:10px 16px 16px; box-shadow:var(--shadow); }
   .menu.open { display:flex; }
   .menu a { padding:12px; }
-  .langs { justify-content:center; }
 }
 
 /* Hero */
@@ -377,12 +376,31 @@ footer .legal { border-top:1px solid #2C2852; margin-top:36px; padding-top:20px;
 .calc-out b { color:var(--violet); font-size:19px; }
 .calc-note { color:var(--muted); font-size:14px; margin:10px 0 0; }
 @media (max-width:520px) { .calc-in { grid-template-columns:1fr; } }
-/* The section links need room: fold them into the menu button below 1180px. */
-@media (max-width:1180px) {
+/* The section links need room: fold them into the menu button below 1120px. */
+@media (max-width:1120px) {
   .navtoggle { display:block; }
   .menu { display:none; position:absolute; left:0; right:0; top:66px; flex-direction:column; align-items:stretch;
     background:#fff; border-bottom:1px solid var(--line); padding:10px 16px 16px; box-shadow:var(--shadow); }
   .menu.open { display:flex; }
   .menu a { padding:12px; }
-  .langs { justify-content:center; }
 }
+
+/* Language and country, written in full, above the header. */
+.switch { background:#fff; border-bottom:1px solid var(--line); font-size:14px; }
+.switch .wrap { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 28px; padding-top:7px; padding-bottom:7px; }
+.pick { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.pick > span:first-child { color:var(--muted); font-weight:600; }
+.switch .langs { flex-wrap:wrap; }
+.switch .langs a { text-decoration:none; color:var(--soft); font-weight:700; padding:3px 11px; white-space:nowrap; }
+.switch .langs a:hover { color:var(--violet); background:var(--violet-soft); }
+.switch .langs a[aria-current="true"] { background:var(--violet); color:#fff; }
+@media (max-width:640px) { .switch .wrap { justify-content:center; } .pick { justify-content:center; } .pick > span:first-child { display:none; } }
+
+/* The header button: white words on violet with a saffron ring. ".menu a" must not recolour it. */
+.menu a.btn-get, .menu a.btn-get:hover { color:#fff; background:linear-gradient(135deg,#4A2BE0,#7B5CFF); border:2px solid var(--saffron);
+  border-radius:999px; font-weight:800; letter-spacing:.01em; padding:10px 22px; white-space:nowrap; margin-left:10px;
+  box-shadow:0 0 0 4px var(--saffron-soft), 0 10px 22px rgba(91,61,245,.34); text-shadow:0 1px 2px rgba(20,10,80,.35); }
+.menu a.btn-get:hover { box-shadow:0 0 0 5px var(--saffron-soft), 0 14px 28px rgba(91,61,245,.46); }
+.menu a.btn-get::after { content:"→"; font-weight:800; transition:transform .15s; }
+.menu a.btn-get:hover::after { transform:translateX(3px); }
+@media (max-width:1120px) { .menu a.btn-get { margin:8px 6px 4px; } }
