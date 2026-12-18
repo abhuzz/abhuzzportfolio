@@ -26,3 +26,9 @@ dist-ssr
 # Live data fetched at build time (scripts/fetch-live.mjs)
 src/content/generated/
 public/live/
+
+# Test output
+test-results/
+playwright-report/
+lighthouse-report/
+.lighthouseci/
