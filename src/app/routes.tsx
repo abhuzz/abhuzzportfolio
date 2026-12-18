@@ -4,6 +4,7 @@ import HomePage from '../pages/HomePage';
 import AboutPage from '../pages/AboutPage';
 import ExperiencePage from '../pages/ExperiencePage';
 import ProjectsPage from '../pages/ProjectsPage';
+import ProjectDetailPage from '../pages/ProjectDetailPage';
 import ContributionsPage from '../pages/ContributionsPage';
 import ContactPage from '../pages/ContactPage';
 import NotFoundPage from '../pages/NotFoundPage';
@@ -17,6 +18,7 @@ export const routes: RouteObject[] = [
       { path: 'about', element: <AboutPage /> },
       { path: 'experience', element: <ExperiencePage /> },
       { path: 'projects', element: <ProjectsPage /> },
+      { path: 'projects/:slug', element: <ProjectDetailPage /> },
       { path: 'contributions', element: <ContributionsPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: '*', element: <NotFoundPage /> },

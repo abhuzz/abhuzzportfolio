@@ -34,4 +34,29 @@ describe('routes', () => {
       expect(screen.getByRole('link', { name: page.label })).toHaveAttribute('href', page.path);
     }
   });
+
+  it('shows a project page with its features and links back to all projects', () => {
+    renderAt('/projects/sundarkand');
+    expect(screen.getByRole('heading', { level: 1, name: 'Sundarkand' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Key Features' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /All projects/ })).toHaveAttribute('href', '/projects');
+  });
+
+  it('shows the not-found page for an unknown project', () => {
+    renderAt('/projects/no-such-app');
+    expect(screen.getByRole('heading', { name: 'Lost in space' })).toBeInTheDocument();
+  });
+
+  it('applies filters from the address', () => {
+    renderAt('/projects?stack=flutter&domain=fintech');
+    expect(screen.getByText(/Showing 3 of \d+ projects/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Flutter/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('searches the contributions from the address', () => {
+    renderAt('/contributions?q=swift+tour');
+    expect(screen.getByRole('heading', { name: 'A Swift Tour' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Flutter Tutorial' })).not.toBeInTheDocument();
+  });
 });
+

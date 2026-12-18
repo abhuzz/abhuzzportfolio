@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 const dist = resolve('dist');
 const ssrDir = resolve('dist-ssr');
 
-const { render, PAGES, renderHeadTags, canonicalUrl } = await import(
+const { render, PRERENDER_PATHS, renderHeadTags, canonicalUrl } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 );
 
@@ -26,7 +26,7 @@ const base = template
   .replace(/\s*<title>[\s\S]*?<\/title>/, '')
   .replace(/\s*<meta name="description"[^>]*>/, '');
 
-for (const { path } of PAGES) {
+for (const path of PRERENDER_PATHS) {
   const appHtml = await render(path);
   const html = base.replace(HEAD_MARKER, renderHeadTags(path)).replace(ROOT, `<div id="root">${appHtml}</div>`);
   const dir = path === '/' ? dist : join(dist, path);
@@ -45,7 +45,7 @@ const lastmod = (() => {
 })();
 const sitemapPath = join(dist, 'sitemap.xml');
 const sitemap = await readFile(sitemapPath, 'utf8');
-const ours = new Set(PAGES.map(p => canonicalUrl(p.path)));
+const ours = new Set(PRERENDER_PATHS.map(path => canonicalUrl(path)));
 const kept = sitemap.replace(/[ \t]*<url><loc>([^<]+)<\/loc>[\s\S]*?<\/url>\n?/g, (entry, loc) =>
   ours.has(loc) ? '' : entry,
 );

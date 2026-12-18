@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalUrl, headFor, normalizePath, renderHeadTags } from './seo';
+import { canonicalUrl, headFor, normalizePath, PRERENDER_PATHS, renderHeadTags } from './seo';
+import { projects } from '../content/projects';
 
 describe('seo', () => {
   it('treats a trailing slash as the same page', () => {
@@ -34,4 +35,31 @@ describe('seo', () => {
     expect(tags.match(/<title>/g)).toHaveLength(1);
     expect(tags).toContain('<meta property="og:url" content="https://abhaykorat.com/projects/" />');
   });
+
+  it('pre-renders every menu page and every project', () => {
+    expect(PRERENDER_PATHS).toContain('/about');
+    expect(PRERENDER_PATHS).toHaveLength(6 + projects.length);
+    for (const p of projects) expect(PRERENDER_PATHS).toContain(`/projects/${p.slug}`);
+  });
+
+  it('gives a project page its own title, a short description and a breadcrumb', () => {
+    const head = headFor('/projects/surginav-xr/');
+    expect(head.title).toBe('SurgiNav XR | Abhay Korat');
+    expect(head.canonical).toBe('https://abhaykorat.com/projects/surginav-xr/');
+    expect(head.description.length).toBeLessThanOrEqual(160);
+    const tags = renderHeadTags('/projects/surginav-xr');
+    expect(tags).toContain('"@type":"BreadcrumbList"');
+    expect(tags).not.toContain('MobileApplication');
+  });
+
+  it('describes App Store apps as mobile applications', () => {
+    const tags = renderHeadTags('/projects/sundarkand');
+    expect(tags).toContain('"@type":"MobileApplication"');
+    expect(tags).toContain('"downloadUrl":"https://apps.apple.com/us/app/sundarkand-path/id6836735500"');
+  });
+
+  it('treats an unknown project as page not found', () => {
+    expect(headFor('/projects/no-such-app')).toMatchObject({ noindex: true });
+  });
 });
+

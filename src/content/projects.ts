@@ -1,16 +1,51 @@
+export type Domain =
+  | 'Fintech'
+  | 'Business & Productivity'
+  | 'Health & Lifestyle'
+  | 'Devotional'
+  | 'Social & Consumer'
+  | 'XR & Computer Vision'
+  | 'Agritech';
+
+export type Stack = 'Swift / iOS' | 'Kotlin / Android' | 'Flutter' | 'Watch apps';
+
+export type ProjectStatus = 'Live' | 'Coming soon' | 'Prototype';
+
+export interface Screenshot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
+  slug: string;
   title: string;
   description: string;
   features: string[];
   tags: string[];
+  domains: Domain[];
+  status?: ProjectStatus;
   highlight?: string;
   link?: string;
   appStore?: string;
+  screenshots?: Screenshot[];
 }
 
 export const projects: Project[] = [
   {
+    slug: 'sundarkand',
     title: 'Sundarkand',
+    domains: ['Devotional'],
+    status: 'Live',
+    screenshots: [
+      { src: '/SundarkandPath/img/screen-home.jpg', alt: 'Home screen with Jai Shri Ram, the diya and Prepare for Path', width: 570, height: 1240 },
+      { src: '/SundarkandPath/img/screen-prep.jpg', alt: 'Preparation checklist with Snan and clean clothes ticked', width: 570, height: 1240 },
+      { src: '/SundarkandPath/img/screen-path_meaning.jpg', alt: 'A chhand with its English meaning, highlighted', width: 570, height: 1240 },
+      { src: '/SundarkandPath/img/screen-path_hindi.jpg', alt: 'Reading along with the current verse glowing', width: 570, height: 1240 },
+      { src: '/SundarkandPath/img/screen-sync.jpg', alt: 'Follow external audio from YouTube or Spotify', width: 570, height: 1240 },
+      { src: '/SundarkandPath/img/screen-languages.jpg', alt: 'Choosing a reading script: Devanagari, Bengali, Assamese, Gurmukhi', width: 570, height: 1240 },
+    ],
     description: 'Devotional Sundarkand Path app for iPhone, iPad and Apple Watch, with Android phones, tablets and Wear OS watches coming to Google Play: the complete Sundarkand Path with Hanuman Chalisa and Aarti, guided recitation, meanings and gentle Brahma Muhurta reminders.',
     features: [
       'Complete Sundarkand, Hanuman Chalisa and Aarti with Hindi and English meanings',
@@ -27,7 +62,37 @@ export const projects: Project[] = [
     appStore: 'https://apps.apple.com/us/app/sundarkand-path/id6836735500'
   },
   {
+    slug: 'shramlekha',
+    title: 'Shramlekha',
+    domains: ['Business & Productivity'],
+    status: 'Coming soon',
+    description: 'Shramlekha (Majdoor Khata) is a labour attendance and payroll app for small businesses, contractors, factories and farmers. It records daily attendance (hajri), overtime, advances (upad) and payments, works out every worker\'s balance, and shares PDF salary slips on WhatsApp in English, Hindi or Gujarati. It works offline.',
+    features: [
+      'Daily attendance (present, half day, absent), overtime and shifts, piece rate and extra machine pay',
+      'Advances (upad) khata, payments and running balance for every worker',
+      'Month-end payroll sheet and PDF salary slips shared on WhatsApp',
+      'English, Hindi and Gujarati, with separate pages for India, the United States and the United Kingdom',
+      'Works offline; records are encrypted on the phone, with no ads',
+      'Pro: voice entry, home-screen widget, Apple Watch app and automatic backups',
+      'Business: AI attendance-card scanning with monthly AI credits, and teams'
+    ],
+    tags: ['Flutter', 'Dart', 'watchOS', 'Offline-first', 'Encrypted Storage', 'PDF', 'Localization', 'Voice Entry', 'AI Card Scan'],
+    highlight: 'iPhone · Apple Watch · Coming soon to the App Store',
+    link: 'https://abhaykorat.com/ShramlekhaApp/',
+    screenshots: [
+      { src: '/ShramlekhaApp/assets/shots/01_home.jpg', alt: 'All your sites', width: 600, height: 1303 },
+      { src: '/ShramlekhaApp/assets/shots/02_workers.jpg', alt: 'Workers and balances', width: 600, height: 1303 },
+      { src: '/ShramlekhaApp/assets/shots/03_attendance.jpg', alt: "Today's hajri (attendance)", width: 600, height: 1303 },
+      { src: '/ShramlekhaApp/assets/shots/06_pay.jpg', alt: 'Pay or give upad (advance)', width: 600, height: 1303 },
+      { src: '/ShramlekhaApp/assets/shots/08_money.jpg', alt: 'Money in and out', width: 600, height: 1303 },
+      { src: '/ShramlekhaApp/assets/shots/09_payroll.jpg', alt: 'Month-end payroll', width: 600, height: 1303 },
+    ]
+  },
+  {
+    slug: 'surginav-xr',
     title: 'SurgiNav XR',
+    domains: ['XR & Computer Vision'],
+    status: 'Prototype',
     description: 'Native Android engineering prototype for wearable-style navigation and real-time 3D visualization: camera and motion sensors, native C++ computer vision, spatial transforms and OpenGL rendering in a modular Clean Architecture. Simulation only, with synthetic data. Not a medical device and not for clinical use.',
     features: [
       'Camera2 pipeline with bounded frame buffers and latest-frame-wins processing, plus SensorManager acquisition and simulators',
@@ -42,7 +107,10 @@ export const projects: Project[] = [
     highlight: 'Android · Engineering Prototype'
   },
   {
+    slug: 'lekhasheet',
     title: 'LekhaSheet',
+    domains: ['Business & Productivity'],
+    status: 'Live',
     description: 'Professional spreadsheet productivity platform that transforms CSV files into editable spreadsheets with Excel-style editing, search, filtering, sorting, and multi-format exports.',
     features: [
       'Import CSV files with smart header detection',
@@ -58,7 +126,9 @@ export const projects: Project[] = [
     link: 'https://apps.apple.com/us/app/lekha-sheet/id6761659449'
   },
   {
+    slug: 'xtsapp',
     title: 'XTSApp',
+    domains: ['Fintech'],
     description: 'Enterprise trading platform with dynamic theming, white-label branding, and real-time market feeds via multiple socket channels.',
     features: [
       'Buy/Sell engine with portfolio management and watchlist',
@@ -70,7 +140,9 @@ export const projects: Project[] = [
     link: 'https://symphonyfintech.com/xts/'
   },
   {
+    slug: 'bullforce',
     title: 'BullForce',
+    domains: ['Fintech'],
     description: 'Comprehensive fintech platform with KYC/AML onboarding, trading capabilities, and payment processing.',
     features: [
       'Aadhar/PAN/Bank verification for onboarding',
@@ -82,7 +154,9 @@ export const projects: Project[] = [
     link: 'https://bullforce.co'
   },
   {
+    slug: 'spark-irish',
     title: 'Spark - IRISH',
+    domains: ['Fintech'],
     description: 'Dynamic page rendering engine with multi-platform secure authentication and responsive UI/UX.',
     features: [
       'Conditional routing with dynamic page rendering',
@@ -94,7 +168,9 @@ export const projects: Project[] = [
     link: 'https://play.google.com/store/apps/details?id=com.wealthspectrum.app.spark&pcampaignid=web_share'
   },
   {
+    slug: 'alleydata',
     title: 'AlleyData',
+    domains: ['Health & Lifestyle'],
     description: 'Universal health and fitness application with comprehensive data synchronization and offline capabilities.',
     features: [
       'Health tracking, routine management, and appointments',
@@ -106,7 +182,9 @@ export const projects: Project[] = [
     link: 'https://alleydata.com/'
   },
   {
+    slug: 'knackit',
     title: 'Knackit',
+    domains: ['Social & Consumer'],
     description: 'Founding member project with wallet, rewards, and multi-language support.',
     features: [
       'Reduced app size by 50+ MB with native background methods',
@@ -119,7 +197,9 @@ export const projects: Project[] = [
     link: 'https://www.crunchbase.com/organization/knackit'
   },
   {
+    slug: 'agrimedia',
     title: 'Agrimedia',
+    domains: ['Agritech'],
     description: 'Award-winning application in agriculture sector of India 2019.',
     features: [
       'News module with dynamic images, videos, and deep links',
@@ -132,7 +212,9 @@ export const projects: Project[] = [
     link: 'https://apps.apple.com/in/app/agrimedia/id1434653553'
   },
   {
+    slug: 'legacy-vault',
     title: 'Legacy Vault',
+    domains: ['Social & Consumer'],
     description: 'Location-based service with real-time tracking and social features.',
     features: [
       'Dynamic map annotations with Google Maps SDK',
@@ -144,7 +226,9 @@ export const projects: Project[] = [
     link: 'https://www.legacyvaultapp.com'
   },
   {
+    slug: 'benefact4',
     title: 'Benefact4',
+    domains: ['Social & Consumer'],
     description: 'Social donation platform with timeline feeds and media sharing.',
     features: [
       'Donation feed with timeline and multi-layer filters',
@@ -156,7 +240,9 @@ export const projects: Project[] = [
     link: 'https://www.heeythere.com'
   },
   {
+    slug: 'baby-led-weaning-recipes',
     title: 'Baby led weaning guide recipes',
+    domains: ['Health & Lifestyle'],
     description: 'Social donation platform with timeline feeds and media sharing.',
     features: [
       'Multi-language localization (DE, FR, EN, IT)',
@@ -169,3 +255,46 @@ export const projects: Project[] = [
     link: 'https://www.babyledrecipes.com/apps.html'
   }
 ];
+
+// ---------- Lookups used by the pages ----------
+
+export const ALL_DOMAINS: Domain[] = [
+  'Fintech',
+  'Business & Productivity',
+  'Health & Lifestyle',
+  'Devotional',
+  'Social & Consumer',
+  'XR & Computer Vision',
+  'Agritech',
+];
+
+export const ALL_STACKS: Stack[] = ['Swift / iOS', 'Kotlin / Android', 'Flutter', 'Watch apps'];
+
+// The stack is worked out from the tags, so a new project only needs its tags.
+const STACK_TAGS: Record<Stack, string[]> = {
+  'Swift / iOS': ['Swift', 'SwiftUI', 'iOS', 'Objective-C'],
+  'Kotlin / Android': ['Kotlin', 'Jetpack Compose', 'Android'],
+  Flutter: ['Flutter'],
+  'Watch apps': ['watchOS', 'Wear OS'],
+};
+
+export const stacksOf = (project: Project): Stack[] =>
+  ALL_STACKS.filter(stack => STACK_TAGS[stack].some(tag => project.tags.includes(tag)));
+
+export const findProject = (slug: string | undefined): Project | undefined =>
+  projects.find(p => p.slug === slug);
+
+// Other projects ranked by shared domains and tags.
+export const relatedProjects = (project: Project, count = 3): Project[] =>
+  projects
+    .filter(p => p.slug !== project.slug)
+    .map(p => ({
+      p,
+      score:
+        p.domains.filter(d => project.domains.includes(d)).length * 3 +
+        p.tags.filter(t => project.tags.includes(t)).length,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map(({ p }) => p);

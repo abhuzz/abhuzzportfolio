@@ -7,6 +7,7 @@ export interface ContributionItem {
   description: string;
   imageUrl: string;
   redirectionLinks: string[]; // Supports multiple links
+  topics: string[]; // Used by the topic filter, e.g. ['Swift', 'SwiftUI']
 }
 
 // ============================================================
@@ -18,6 +19,7 @@ export interface ContributionItem {
 export const contributions: ContributionItem[] = [
   {
     id: 6,
+    topics: ['Algorithms'],
     title: "Visualize Algorithms!",
     subtitle: "Learn Faster, Code Smarter An interactive tool for students, educators, and developers.",
     date: "March 27, 2026",
@@ -30,6 +32,7 @@ export const contributions: ContributionItem[] = [
   },
   {
     id: 5,
+    topics: ['Swift', 'SwiftUI'],
     title: "Hello, SwiftUI",
     subtitle: "Get to know Xcode, Swift, and SwiftUI",
     date: "March 26, 2026",
@@ -42,6 +45,7 @@ export const contributions: ContributionItem[] = [
   },
   {
     id: 4,
+    topics: ['Flutter'],
     title: "Flutter Learning Resources",
     subtitle: "A catalog of tutorials, samples, and workshops",
     date: "March 25, 2026",
@@ -54,6 +58,7 @@ export const contributions: ContributionItem[] = [
   },
   {
     id: 3,
+    topics: ['Kotlin', 'Android'],
     title: "Take Kotlin Tour",
     subtitle:
       "Kotlin is a modern language that's concise, multiplatform, and interoperable with Java and other languages.",
@@ -68,6 +73,7 @@ export const contributions: ContributionItem[] = [
   },
   {
     id: 2,
+    topics: ['Flutter'],
     title: "Flutter Tutorial",
     subtitle: "Build pixel-perfect applications from scratch",
     date: "March 24, 2026",
@@ -81,6 +87,7 @@ export const contributions: ContributionItem[] = [
   },
   {
     id: 1,
+    topics: ['Swift'],
     title: "A Swift Tour",
     subtitle: "Explore the features and syntax of Swift",
     date: "March 24, 2026",
