@@ -10,7 +10,7 @@ const Navigation = () => {
   return (
     <nav className="navbar">
       <div className="nav-content">
-        <Link to="/" className="nav-brand" onClick={closeMenu}>
+        <Link to="/" className="nav-brand" onClick={closeMenu} viewTransition>
           <img src="/nav-logo.png" alt="" className="nav-logo" />
           Abhay Korat
         </Link>
@@ -26,7 +26,7 @@ const Navigation = () => {
 
         <div className={`nav-links ${menuOpen ? 'nav-links-open' : ''}`}>
           {PAGES.map(page => (
-            <NavLink key={page.path} to={page.path} end={page.path === '/'} onClick={closeMenu}>
+            <NavLink key={page.path} to={page.path} end={page.path === '/'} onClick={closeMenu} viewTransition>
               {page.label}
             </NavLink>
           ))}

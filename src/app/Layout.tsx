@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import CustomCursor from '../components/CustomCursor';
 import Navigation from '../components/Navigation';
+import Starfield from '../magic/Starfield';
 import { headFor } from './seo';
 import { BUILD_YEAR } from '../content/stats';
 import { formatDay, live } from '../content/live';
@@ -30,6 +31,7 @@ const Layout = () => {
     <div className="app">
       <CustomCursor />
       <div className="animated-bg" />
+      <Starfield />
 
       <Navigation />
 

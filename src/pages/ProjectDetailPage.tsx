@@ -19,7 +19,7 @@ const ProjectDetailPage = () => {
 
   return (
     <article className="page project-detail-page">
-      <Link to="/projects" className="back-link">
+      <Link to="/projects" className="back-link" viewTransition>
         <ArrowLeft size={18} /> All projects
       </Link>
 
@@ -38,10 +38,10 @@ const ProjectDetailPage = () => {
 
         <div className="project-detail-meta">
           {stacksOf(project).map(stack => (
-            <Link key={stack} to={`/projects?stack=${toSlug(stack)}`} className="meta-chip">{stack}</Link>
+            <Link key={stack} to={`/projects?stack=${toSlug(stack)}`} className="meta-chip" viewTransition>{stack}</Link>
           ))}
           {project.domains.map(domain => (
-            <Link key={domain} to={`/projects?domain=${toSlug(domain)}`} className="meta-chip meta-chip-domain">{domain}</Link>
+            <Link key={domain} to={`/projects?domain=${toSlug(domain)}`} className="meta-chip meta-chip-domain" viewTransition>{domain}</Link>
           ))}
         </div>
 
@@ -96,7 +96,7 @@ const ProjectDetailPage = () => {
           <h2 className="section-title">Related Projects</h2>
           <div className="related-grid">
             {related.map(p => (
-              <Link key={p.slug} to={`/projects/${p.slug}`} className="related-card">
+              <Link key={p.slug} to={`/projects/${p.slug}`} className="related-card" viewTransition>
                 <GlassCard hover>
                   <h3 className="project-title">{p.title}</h3>
                   <p className="related-domains">{p.domains.join(' · ')}</p>
@@ -109,11 +109,11 @@ const ProjectDetailPage = () => {
       )}
 
       <nav className="project-pager" aria-label="More projects">
-        <Link to={`/projects/${previous.slug}`} className="pager-link">
+        <Link to={`/projects/${previous.slug}`} className="pager-link" viewTransition>
           <ArrowLeft size={18} />
           <span><small>Previous</small>{previous.title}</span>
         </Link>
-        <Link to={`/projects/${next.slug}`} className="pager-link pager-next">
+        <Link to={`/projects/${next.slug}`} className="pager-link pager-next" viewTransition>
           <span><small>Next</small>{next.title}</span>
           <ArrowRight size={18} />
         </Link>

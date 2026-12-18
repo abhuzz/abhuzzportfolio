@@ -1,5 +1,4 @@
 /* Order matters: later files override earlier ones, as in the old inline <style>. */
-@import './defaults.css';
 @import './tokens.css';
 @import './base.css';
 @import './glass.css';
@@ -16,3 +15,4 @@
 @import './footer.css';
 @import './contributions.css';
 @import './responsive.css';
+@import './motion.css';

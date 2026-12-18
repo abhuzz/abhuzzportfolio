@@ -123,6 +123,19 @@ page renders must give the same result on the server and in the browser: no `win
 - Years of experience and the footer year come from `src/content/stats.ts`.
 - The deploy workflow also runs every night, so this data stays current without a commit.
 
+### Motion
+
+- **Starfield** (`src/magic/`): a canvas behind every page. Stars twinkle, drift with the mouse and
+  move at different speeds as you scroll, with the odd shooting star. The drawing code is a separate
+  small download that loads after the page is on screen, and it pauses while the tab is hidden.
+- **Scroll reveals** (`src/styles/motion.css`): cards rise in as they scroll into view, using CSS
+  scroll-driven animations (no JavaScript). Browsers without them show the cards normally.
+- **Page transitions**: links use react-router's `viewTransition`, so pages cross-fade with the
+  View Transitions API where supported. The navigation bar stays still.
+- **Reduced motion**: when the visitor's system asks for less motion, the stars hold still, the
+  custom cursor is off, and CSS animations, reveals and transitions are switched off
+  (`useReducedMotion` in `src/hooks/`). The browser tests check this mode.
+
 ### Contact form
 
 `src/components/ContactForm.tsx`, with the rules in `src/lib/contactForm.ts`:
@@ -180,6 +193,8 @@ Lighthouse runs on all six pages plus a project page and fails the PR if perform
 │   ├── components/            Shared pieces (cards, navigation, contact form, live data)
 │   ├── content/               All text and data (see Editing content)
 │   ├── lib/                   Logic kept apart for testing (contact form)
+│   ├── magic/                 Starfield (component and drawing code)
+│   ├── hooks/                 useReducedMotion, useHydrated, useFilterParam
 │   ├── styles/                CSS, imported in order by styles/index.css
 │   └── test/                  Test setup
 ├── e2e/                       Playwright browser tests

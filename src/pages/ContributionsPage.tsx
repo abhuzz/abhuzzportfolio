@@ -65,7 +65,8 @@ const ContributionsPage = () => {
         if (page === 1) next.delete('page');
         else next.set('page', String(page));
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 

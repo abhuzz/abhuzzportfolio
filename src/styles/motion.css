@@ -1,0 +1,109 @@
+/* ========== Motion: starfield, scroll reveals, page transitions ========== */
+
+/* The star field sits above the gradient and below everything else. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  view-transition-name: starfield;
+}
+
+.starfield.is-ready {
+  opacity: 1;
+}
+
+/* The navigation bar stays put while the page changes underneath it. */
+.navbar {
+  view-transition-name: navbar;
+}
+
+/* Scroll reveals: cards rise into place as they scroll into view. This uses
+   scroll-driven animations, so it costs no JavaScript. Browsers without them
+   show the cards as normal. Content already on screen is fully visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about-page .glass-card,
+    .domain-card,
+    .skill-category,
+    .experience-card,
+    .project-card,
+    .contribution-card,
+    .stat-card,
+    .service-card,
+    .github-repo,
+    .related-card {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* "translate" and "scale" are separate from "transform", so the cards' own
+   hover lift still works after the reveal. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Page transitions (View Transitions API): the old page drifts up and fades,
+   the new one rises in. Browsers without the API just switch pages. */
+::view-transition-old(root) {
+  animation: page-out 180ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+    filter: blur(4px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    filter: blur(6px);
+  }
+}
+
+/* During a transition the page's own fade-in would play twice. */
+html:active-view-transition .page {
+  animation: none;
+}
+
+/* Visitors who ask their system for less motion: everything holds still. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
