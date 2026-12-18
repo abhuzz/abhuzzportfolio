@@ -17,8 +17,8 @@ const ExperiencePage = () => (
           <GlassCard hover className="experience-card">
             <div className="experience-header">
               <div>
-                <h3 className="experience-role">{exp.role}</h3>
-                <h4 className="experience-company">{exp.company}</h4>
+                <h2 className="experience-role">{exp.role}</h2>
+                <h3 className="experience-company">{exp.company}</h3>
                 <div className="experience-meta">
                   <span className="experience-location">
                     <MapPin size={16} />

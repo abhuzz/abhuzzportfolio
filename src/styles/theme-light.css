@@ -4,10 +4,11 @@
 html[data-theme='light'] {
   --color-primary: #2563eb;
   --color-primary-light: #1d4ed8;
-  --color-accent: #0891b2;
+  --color-accent: #077893;
   --color-text: #0f172a;
   --color-text-soft: #334155;
-  --color-text-muted: #64748b;
+  --color-text-muted: #5f6e84;
+  --color-text-faint: #646e7c;
   --color-bg-deep: #f4f6fb;
   color-scheme: light;
 }
@@ -71,7 +72,7 @@ html[data-theme='light'] .skill-tag {
 }
 
 html[data-theme='light'] .project-tag {
-  color: #15803d;
+  color: #147a3a;
   background: rgba(34, 197, 94, 0.1);
 }
 
@@ -92,20 +93,12 @@ html[data-theme='light'] .btn-view:hover {
 html[data-theme='light'] .domain-icon,
 html[data-theme='light'] .experience-period,
 html[data-theme='light'] .project-features li::before {
-  color: #15803d;
+  color: #147a3a;
 }
 
 html[data-theme='light'] .contribution-card:hover .contribution-read-more,
 html[data-theme='light'] .contribution-link-btn:hover {
   color: #0e7490;
-}
-
-html[data-theme='light'] .footer {
-  color: #64748b;
-}
-
-html[data-theme='light'] .footer-tagline {
-  color: #94a3b8;
 }
 
 /* Contact form */
@@ -121,7 +114,7 @@ html[data-theme='light'] .holographic-input::placeholder {
 }
 
 html[data-theme='light'] .status-message.success {
-  color: #15803d;
+  color: #147a3a;
 }
 
 html[data-theme='light'] .status-message.error {
@@ -209,7 +202,7 @@ html[data-theme='light'] .filter-count {
 
 /* Project status and detail pages */
 html[data-theme='light'] .status-live {
-  color: #15803d;
+  color: #147a3a;
 }
 
 html[data-theme='light'] .status-coming-soon {
@@ -247,8 +240,4 @@ html[data-theme='light'] .github-repo {
 
 html[data-theme='light'] .app-store-rating {
   color: #b45309;
-}
-
-html[data-theme='light'] .footer-updated {
-  color: #94a3b8;
 }

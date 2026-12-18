@@ -67,9 +67,9 @@ const ProjectsPage = () => {
               <GlassCard key={project.slug} hover className="project-card">
                 <div className="project-header">
                   <div className="project-title-row">
-                    <h3 className="project-title">
+                    <h2 className="project-title">
                       <Link to={`/projects/${project.slug}`} className="project-title-link" viewTransition>{project.title}</Link>
-                    </h3>
+                    </h2>
                     {project.status && <ProjectStatusBadge status={project.status} />}
                   </div>
                   {project.link && (
@@ -86,7 +86,7 @@ const ProjectsPage = () => {
                 </div>
                 <p className="project-description">{project.description}</p>
                 <div className="project-features">
-                  <h4>Key Features:</h4>
+                  <h3>Key Features:</h3>
                   <ul>
                     {project.features.slice(0, FEATURES_ON_CARD).map((feature, i) => (
                       <li key={i}>{feature}</li>
