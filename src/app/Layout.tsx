@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import CustomCursor from '../components/CustomCursor';
 import Navigation from '../components/Navigation';
@@ -7,14 +7,18 @@ import { BUILD_YEAR } from '../content/stats';
 import { formatDay, live } from '../content/live';
 
 const Layout = () => {
-  const { pathname, key } = useLocation();
+  const { pathname } = useLocation();
   const navigationType = useNavigationType();
+  const lastPathname = useRef(pathname);
 
   // A new page starts at the top. Back and forward (POP) are left to the
-  // browser, which puts the visitor back where they were.
+  // browser, which puts the visitor back where they were. Changing only the
+  // query (a filter, ?page=2) does not scroll.
   useEffect(() => {
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
     if (navigationType !== 'POP') window.scrollTo(0, 0);
-  }, [key, navigationType]);
+  }, [pathname, navigationType]);
 
   useEffect(() => {
     const head = headFor(pathname);

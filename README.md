@@ -31,8 +31,9 @@ The same repository also hosts the [Sundarkand Path](https://abhaykorat.com/Sund
 | Home | `/` | Hero, key stats (years of experience worked out automatically), CV and cover letter downloads |
 | About | `/about` | Summary, core competencies, skills, domains, education |
 | Experience | `/experience` | Career timeline |
-| Projects | `/projects` | Featured apps with live App Store details, and recent GitHub activity |
-| Contributions | `/contributions` | Curated learning resources, paginated (`?page=N`) |
+| Projects | `/projects` | Featured apps with filters by stack and domain (`?stack=flutter&domain=fintech`), live App Store details, and recent GitHub activity |
+| Project | `/projects/<slug>` | One app: screenshots, features, tech stack, related projects, previous and next |
+| Contributions | `/contributions` | Curated learning resources with search (`?q=`) and topic filter (`?topic=`), paginated (`?page=N`) |
 | Contact | `/contact` | "How I can help" services, contact details and a validated contact form |
 
 Every page has its own URL, title, description and share preview, and is delivered as ready-made HTML.
@@ -76,10 +77,10 @@ Text and data live in `src/content/`, so most changes don't touch any page code.
 
 | To change | Edit |
 |---|---|
-| Projects | `src/content/projects.ts` (App Store links get live details automatically) |
+| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. |
 | Jobs | `src/content/experience.ts` (the earliest start date sets "years of experience") |
 | Skills | `src/content/skills.ts` |
-| Learning resources | `src/content/contributions.ts` (newest first) |
+| Learning resources | `src/content/contributions.ts` (newest first; `topics` feed the topic filter) |
 | Services on Contact | `src/content/services.ts` |
 | Email, phone, links, form address, booking link | `src/content/site.ts` |
 | Page titles and descriptions | `src/app/pages.ts` |
@@ -103,9 +104,9 @@ Text and data live in `src/content/`, so most changes don't touch any page code.
 1. `scripts/fetch-live.mjs` fetches live data (below).
 2. `vite build` builds the browser app into `dist/`.
 3. `vite build --ssr src/entry-server.tsx` builds a copy of the app that can render to HTML.
-4. `scripts/prerender.mjs` writes `dist/<page>/index.html` for every page, with the content already in
-   the HTML plus its title, description, canonical link, Open Graph and Twitter tags (and `Person`
-   structured data on the home page). It also rewrites the portfolio pages in `dist/sitemap.xml`;
+4. `scripts/prerender.mjs` writes `dist/<page>/index.html` for every page and project, with the content already in
+   the HTML plus its title, description, canonical link, Open Graph and Twitter tags, and structured
+   data (`Person` on the home page, a breadcrumb on project pages, `MobileApplication` for App Store apps). It also rewrites the portfolio pages in `dist/sitemap.xml`;
    other entries come from `public/sitemap.xml` unchanged, so don't add portfolio pages there.
 
 In the browser React attaches to that HTML (`hydrateRoot` in `src/main.tsx`). Code that runs while a
@@ -150,7 +151,7 @@ that links move between pages without reloading, and that the contact form valid
 form service is answered by the test, so no real message goes out). Locally they use your installed
 Google Chrome; CI installs Playwright's Chromium.
 
-Lighthouse runs on all six pages and fails the PR if performance drops below 0.6, accessibility below
+Lighthouse runs on all six pages plus a project page and fails the PR if performance drops below 0.6, accessibility below
 0.9, or best practices or SEO below 0.95. Reports are uploaded as a `test-reports` artifact.
 
 ## Deployment

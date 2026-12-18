@@ -1,62 +1,118 @@
-import { Award, Download, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router';
+import { ArrowRight, Award, Download, ExternalLink } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import AppStoreBadge from '../components/AppStoreBadge';
 import AppStoreInfo from '../components/AppStoreInfo';
 import GithubActivity from '../components/GithubActivity';
-import { projects } from '../content/projects';
+import FilterChips from '../components/FilterChips';
+import ProjectStatusBadge from '../components/ProjectStatusBadge';
+import { useFilterParam } from '../hooks/useFilterParam';
+import { ALL_DOMAINS, ALL_STACKS, projects, stacksOf } from '../content/projects';
+import type { Domain, Project, Stack } from '../content/projects';
 
-const ProjectsPage = () => (
-  <div className="page projects-page">
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
-      <h1 className="page-title" style={{ marginBottom: 0 }}>Featured Projects</h1>
-      <a href="/Portfolio_Abhay_Korat.pdf" download className="btn-view" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <Download size={18} /> Download Portfolio
-      </a>
-    </div>
+const FEATURES_ON_CARD = 3;
 
-    <div className="projects-grid">
-      {projects.map((project, idx) => (
-        <GlassCard key={idx} hover className="project-card">
-          <div className="project-header">
-            <div className="project-title-row">
-              <h3 className="project-title">{project.title}</h3>
-            </div>
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-view">
-                View <ExternalLink size={14} />
-              </a>
-            )}
-            {project.highlight && (
-              <span className="project-highlight">
-                <Award size={16} />
-                {project.highlight}
-              </span>
-            )}
-          </div>
-          <p className="project-description">{project.description}</p>
-          <div className="project-features">
-            <h4>Key Features:</h4>
-            <ul>
-              {project.features.map((feature, i) => (
-                <li key={i}>{feature}</li>
-              ))}
-            </ul>
-          </div>
-          <AppStoreInfo url={project.appStore ?? project.link} />
-          {project.appStore && (
-            <AppStoreBadge href={project.appStore} appName={project.title} />
+const countBy = <T extends string>(items: Project[], keysOf: (p: Project) => T[]) => {
+  const counts: Partial<Record<T, number>> = {};
+  for (const item of items) for (const key of keysOf(item)) counts[key] = (counts[key] ?? 0) + 1;
+  return counts;
+};
+
+const ProjectsPage = () => {
+  const [stack, setStack] = useFilterParam<Stack>('stack', ALL_STACKS);
+  const [domain, setDomain] = useFilterParam<Domain>('domain', ALL_DOMAINS);
+
+  const matchesStack = (p: Project) => !stack || stacksOf(p).includes(stack);
+  const matchesDomain = (p: Project) => !domain || p.domains.includes(domain);
+  const visible = projects.filter(p => matchesStack(p) && matchesDomain(p));
+
+  // Each group's counts respect the other group's choice.
+  const byDomain = projects.filter(matchesDomain);
+  const byStack = projects.filter(matchesStack);
+
+  return (
+    <div className="page projects-page">
+      <div className="projects-heading">
+        <h1 className="page-title">Featured Projects</h1>
+        <a href="/Portfolio_Abhay_Korat.pdf" download className="btn-view">
+          <Download size={18} /> Download Portfolio
+        </a>
+      </div>
+
+      <div className="filter-bar">
+        <FilterChips label="Stack" options={ALL_STACKS} selected={stack} onSelect={setStack} counts={countBy(byDomain, stacksOf)} allCount={byDomain.length} />
+        <FilterChips label="Domain" options={ALL_DOMAINS} selected={domain} onSelect={setDomain} counts={countBy(byStack, p => p.domains)} allCount={byStack.length} />
+        <p className="filter-summary" aria-live="polite">
+          Showing {visible.length} of {projects.length} projects
+          {(stack || domain) && (
+            <button type="button" className="filter-clear" onClick={() => { setStack(null); setDomain(null); }}>
+              Clear filters
+            </button>
           )}
-          <div className="project-tags">
-            {project.tags.map(tag => (
-              <span key={tag} className="project-tag">{tag}</span>
-            ))}
-          </div>
-        </GlassCard>
-      ))}
-    </div>
+        </p>
+      </div>
 
-    <GithubActivity />
-  </div>
-);
+      {visible.length === 0 ? (
+        <GlassCard className="filter-empty">
+          <p>No projects match these filters.</p>
+          <button type="button" className="btn btn-secondary" onClick={() => { setStack(null); setDomain(null); }}>
+            Show all projects
+          </button>
+        </GlassCard>
+      ) : (
+        <div className="projects-grid">
+          {visible.map(project => {
+            const moreFeatures = project.features.length - FEATURES_ON_CARD;
+            return (
+              <GlassCard key={project.slug} hover className="project-card">
+                <div className="project-header">
+                  <div className="project-title-row">
+                    <h3 className="project-title">
+                      <Link to={`/projects/${project.slug}`} className="project-title-link">{project.title}</Link>
+                    </h3>
+                    {project.status && <ProjectStatusBadge status={project.status} />}
+                  </div>
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-view">
+                      View <ExternalLink size={14} />
+                    </a>
+                  )}
+                  {project.highlight && (
+                    <span className="project-highlight">
+                      <Award size={16} />
+                      {project.highlight}
+                    </span>
+                  )}
+                </div>
+                <p className="project-description">{project.description}</p>
+                <div className="project-features">
+                  <h4>Key Features:</h4>
+                  <ul>
+                    {project.features.slice(0, FEATURES_ON_CARD).map((feature, i) => (
+                      <li key={i}>{feature}</li>
+                    ))}
+                  </ul>
+                  {moreFeatures > 0 && <p className="project-more">+{moreFeatures} more on the project page</p>}
+                </div>
+                <AppStoreInfo url={project.appStore ?? project.link} />
+                {project.appStore && <AppStoreBadge href={project.appStore} appName={project.title} />}
+                <div className="project-tags">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="project-tag">{tag}</span>
+                  ))}
+                </div>
+                <Link to={`/projects/${project.slug}`} className="project-details-link">
+                  Project details <ArrowRight size={16} />
+                </Link>
+              </GlassCard>
+            );
+          })}
+        </div>
+      )}
+
+      <GithubActivity />
+    </div>
+  );
+};
 
 export default ProjectsPage;

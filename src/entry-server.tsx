@@ -6,7 +6,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { routes } from './app/routes';
 
 export { PAGES } from './app/pages';
-export { SITE_URL, canonicalUrl, renderHeadTags } from './app/seo';
+export { SITE_URL, canonicalUrl, renderHeadTags, PRERENDER_PATHS } from './app/seo';
 
 const handler = createStaticHandler(routes);
 

@@ -59,3 +59,48 @@ test('the contact form explains mistakes, then sends', async ({ page }) => {
   await expect(page.getByText('Message sent')).toBeVisible({ timeout: 15_000 });
   expect(posted).toBe(1);
 });
+
+test('a project page is pre-rendered with its own tags and loads cleanly', async ({ page, request }) => {
+  const html = await (await request.get('/projects/sundarkand/')).text();
+  expect(html).toContain('<title>Sundarkand | Abhay Korat</title>');
+  expect(html).toContain('<link rel="canonical" href="https://abhaykorat.com/projects/sundarkand/" />');
+  expect(html).toContain('"@type":"MobileApplication"');
+
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/projects/sundarkand/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sundarkand' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Home screen/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('filters narrow the projects and keep the choice in the address', async ({ page }) => {
+  await page.goto('/projects/');
+  await page.getByRole('button', { name: /^Flutter/ }).click();
+  await page.getByRole('button', { name: /^Fintech/ }).click();
+  await expect(page).toHaveURL(/stack=flutter/);
+  await expect(page).toHaveURL(/domain=fintech/);
+  await expect(page.getByText(/Showing 3 of \d+ projects/)).toBeVisible();
+
+  await page.getByRole('link', { name: 'Project details' }).first().click();
+  await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+$/);
+  await page.goBack();
+  await expect(page.getByText(/Showing 3 of \d+ projects/)).toBeVisible();
+});
+
+// The HTML is built without a query, so opening a filtered or searched link
+// directly must still hydrate cleanly and then show the filtered result.
+for (const { url, expected } of [
+  { url: '/projects/?stack=flutter&domain=fintech', expected: /Showing 3 of \d+ projects/ },
+  { url: '/contributions/?q=swift+tour', expected: /Showing 1 of \d+ resources/ },
+]) {
+  test(`opening ${url} directly hydrates without errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', message => message.type() === 'error' && errors.push(message.text()));
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await expect(page.getByText(expected)).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect(errors).toEqual([]);
+  });
+}
