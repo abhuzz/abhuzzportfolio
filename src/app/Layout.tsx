@@ -3,6 +3,8 @@ import { Outlet, useLocation, useNavigationType } from 'react-router';
 import CustomCursor from '../components/CustomCursor';
 import Navigation from '../components/Navigation';
 import { headFor } from './seo';
+import { BUILD_YEAR } from '../content/stats';
+import { formatDay, live } from '../content/live';
 
 const Layout = () => {
   const { pathname, key } = useLocation();
@@ -32,8 +34,9 @@ const Layout = () => {
       </main>
 
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Abhay Korat. Lead Software Engineer | Mobile App Architect</p>
+        <p>© {BUILD_YEAR} Abhay Korat. Lead Software Engineer | Mobile App Architect</p>
         <p className="footer-tagline">Building scalable mobile solutions • Flutter • iOS • Android</p>
+        <p className="footer-updated">Live data updated {formatDay(live.fetchedAt)}</p>
       </footer>
 
     </div>

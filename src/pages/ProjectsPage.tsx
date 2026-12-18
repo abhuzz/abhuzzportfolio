@@ -1,6 +1,8 @@
 import { Award, Download, ExternalLink } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import AppStoreBadge from '../components/AppStoreBadge';
+import AppStoreInfo from '../components/AppStoreInfo';
+import GithubActivity from '../components/GithubActivity';
 import { projects } from '../content/projects';
 
 const ProjectsPage = () => (
@@ -40,6 +42,7 @@ const ProjectsPage = () => (
               ))}
             </ul>
           </div>
+          <AppStoreInfo url={project.appStore ?? project.link} />
           {project.appStore && (
             <AppStoreBadge href={project.appStore} appName={project.title} />
           )}
@@ -51,6 +54,8 @@ const ProjectsPage = () => (
         </GlassCard>
       ))}
     </div>
+
+    <GithubActivity />
   </div>
 );
 

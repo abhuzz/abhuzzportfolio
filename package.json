@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx && node scripts/prerender.mjs",
+    "dev": "node scripts/fetch-live.mjs && vite",
+    "build": "node scripts/fetch-live.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx && node scripts/prerender.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "lint": "eslint .",
