@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './routes';
 import { PAGES } from './pages';
@@ -57,6 +58,34 @@ describe('routes', () => {
     renderAt('/contributions?q=swift+tour');
     expect(screen.getByRole('heading', { name: 'A Swift Tour' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Flutter Tutorial' })).not.toBeInTheDocument();
+  });
+
+  it('lists a constellation\'s skills when you choose it', async () => {
+    const user = userEvent.setup();
+    renderAt('/about');
+    const [security] = screen.getAllByRole('button', { name: /^Security, \d+ skills$/ });
+    await user.click(security);
+    expect(security).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Certificate Pinning', { selector: '.constellation-panel .skill-tag' })).toBeInTheDocument();
+  });
+
+  it('marks each role on the timeline with its start year', () => {
+    renderAt('/experience');
+    expect(document.querySelectorAll('.warp-stop')).toHaveLength(document.querySelectorAll('.experience-card').length);
+    expect(document.querySelector('.warp-stop')?.textContent).toMatch(/^\d{4}$/);
+  });
+
+  it('opens the command palette with Ctrl+K and goes where you choose', async () => {
+    const user = userEvent.setup();
+    const router = createMemoryRouter(routes, { initialEntries: ['/'] });
+    render(<RouterProvider router={router} />);
+    await user.keyboard('{Control>}k{/Control}');
+    const input = screen.getByRole('combobox');
+    expect(input).toHaveFocus();
+    await user.type(input, 'lekha');
+    expect(screen.getByRole('option', { name: /LekhaSheet/ })).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/projects/lekhasheet'));
   });
 });
 

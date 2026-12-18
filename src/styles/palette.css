@@ -1,0 +1,228 @@
+/* ========== Navigation tools: search (⌘K) and theme ========== */
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1.75rem;
+}
+
+.nav-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.nav-tool:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.nav-theme {
+  width: 2.25rem;
+  padding: 0;
+}
+
+kbd {
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1100px) {
+  .nav-search-label,
+  .nav-search-kbd {
+    display: none;
+  }
+
+  .nav-search {
+    width: 2.25rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-tools {
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+}
+
+/* ========== Command palette ========== */
+.command-palette {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(560px, calc(100vh - 6rem));
+  margin: 12vh auto auto;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(20px);
+  color: var(--color-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(6, 182, 212, 0.1);
+  overflow: hidden;
+}
+
+.command-palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.command-palette::backdrop {
+  background: rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .command-palette[open] {
+    animation: palette-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+    scale: 0.98;
+  }
+}
+
+.palette-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  color: var(--color-text-muted);
+}
+
+.palette-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.palette-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.palette-results {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+}
+
+.palette-group {
+  padding: 0.75rem 0.75rem 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+.palette-item.is-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.18));
+  color: var(--color-text);
+}
+
+.palette-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.palette-item-title {
+  font-weight: 600;
+}
+
+.palette-item-hint {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette-enter {
+  color: var(--color-accent);
+}
+
+.palette-empty {
+  padding: 2rem 1rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.palette-footer {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.palette-footer kbd {
+  margin-right: 0.2rem;
+}
+
+/* Keep the name on one line now that the bar holds more buttons. */
+.nav-brand {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .nav-brand {
+    font-size: 1.2rem;
+    gap: 0.5rem;
+  }
+
+  .nav-brand .nav-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-tool {
+    height: 2.1rem;
+  }
+
+  .nav-search,
+  .nav-theme {
+    width: 2.1rem;
+  }
+
+  .mobile-menu-btn {
+    padding: 0.4em 0.6em;
+  }
+}

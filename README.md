@@ -136,6 +136,20 @@ page renders must give the same result on the server and in the browser: no `win
   custom cursor is off, and CSS animations, reveals and transitions are switched off
   (`useReducedMotion` in `src/hooks/`). The browser tests check this mode.
 
+### Interactive features
+
+- **Skill constellations** (About, `src/magic/SkillConstellation.tsx`): each skill area is a
+  constellation and each skill a star. Choosing one draws its lines and lists its skills. The full
+  list stays in the page under "All skills as a list".
+- **Warp timeline** (Experience, `src/magic/WarpTimeline.tsx`): a glowing line draws down the page as
+  you scroll and lights each role's start year as it passes.
+- **Command palette**: press ⌘K (Ctrl+K) or `/` anywhere, or use Search in the navigation bar, to
+  jump to a page, project, job or skill, copy the email, download the CV or switch theme. Its
+  commands are built from the content files (`src/magic/commands.ts`).
+- **Themes**: Deep Space (dark, the default) and Nebula Light, switched from the navigation bar or the
+  palette and remembered in `localStorage` (`src/app/theme.ts`). A small script in `index.html` applies
+  the saved theme before the first paint. Light-theme colours are in `src/styles/theme-light.css`.
+
 ### Contact form
 
 `src/components/ContactForm.tsx`, with the rules in `src/lib/contactForm.ts`:

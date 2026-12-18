@@ -48,6 +48,13 @@ button {
   box-sizing: border-box;
 }
 
+/* Form fields use the page font (browsers default textareas to monospace). */
+input,
+textarea,
+select {
+  font: inherit;
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--color-text);

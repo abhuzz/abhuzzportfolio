@@ -5,7 +5,9 @@
 @import './layout.css';
 @import './home.css';
 @import './about.css';
+@import './constellation.css';
 @import './experience.css';
+@import './timeline.css';
 @import './projects.css';
 @import './live.css';
 @import './filters.css';
@@ -16,3 +18,5 @@
 @import './contributions.css';
 @import './responsive.css';
 @import './motion.css';
+@import './palette.css';
+@import './theme-light.css';

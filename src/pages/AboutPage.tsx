@@ -2,6 +2,7 @@ import { Award, Briefcase, Stethoscope, Zap } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import { coreSkills } from '../content/skills';
 import { YEARS_OF_EXPERIENCE } from '../content/stats';
+import SkillConstellation from '../magic/SkillConstellation';
 
 const AboutPage = () => (
   <div className="page about-page">
@@ -46,20 +47,10 @@ const AboutPage = () => (
 
     <GlassCard>
       <h2 className="section-title">Technical Skills</h2>
-      <div className="skills-section">
-        {coreSkills.map((category, idx) => (
-          <div key={idx} className="skill-category">
-            <h3 className="skill-category-title">{category.category}</h3>
-            <div className="skills-grid">
-              {category.skills.map(skill => (
-                <div key={skill} className="skill-tag">
-                  {skill}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <p className="section-text constellation-intro">
+        Each constellation is one area of my work, and each star is a skill. Choose one to see what it holds.
+      </p>
+      <SkillConstellation categories={coreSkills} />
     </GlassCard>
 
     <GlassCard>
