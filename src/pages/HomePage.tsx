@@ -30,10 +30,10 @@ const HomePage = () => (
       </p>
 
       <div className="hero-buttons">
-        <Link to="/projects" className="btn btn-primary">
+        <Link to="/projects" className="btn btn-primary" viewTransition>
           View Projects
         </Link>
-        <Link to="/contact" className="btn btn-secondary">
+        <Link to="/contact" className="btn btn-secondary" viewTransition>
           Get In Touch
         </Link>
       </div>

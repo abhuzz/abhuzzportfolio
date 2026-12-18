@@ -68,7 +68,7 @@ const ProjectsPage = () => {
                 <div className="project-header">
                   <div className="project-title-row">
                     <h3 className="project-title">
-                      <Link to={`/projects/${project.slug}`} className="project-title-link">{project.title}</Link>
+                      <Link to={`/projects/${project.slug}`} className="project-title-link" viewTransition>{project.title}</Link>
                     </h3>
                     {project.status && <ProjectStatusBadge status={project.status} />}
                   </div>
@@ -101,7 +101,7 @@ const ProjectsPage = () => {
                     <span key={tag} className="project-tag">{tag}</span>
                   ))}
                 </div>
-                <Link to={`/projects/${project.slug}`} className="project-details-link">
+                <Link to={`/projects/${project.slug}`} className="project-details-link" viewTransition>
                   Project details <ArrowRight size={16} />
                 </Link>
               </GlassCard>
