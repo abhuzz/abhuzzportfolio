@@ -133,6 +133,19 @@ The menu, page titles, descriptions and the build all read the page list in `src
 Code that runs while a page renders must give the same result on the server and in the
 browser: no `window`, `document` or `Math.random()` outside effects.
 
+### Live data and computed stats
+
+- `scripts/fetch-live.mjs` runs first in `npm run dev` and `npm run build`. It fetches public
+  GitHub activity for `abhuzz` and App Store details for every `apps.apple.com` link in
+  `src/content/projects.ts`, and writes `src/content/generated/live.json` plus app icons in
+  `public/live/` (both git-ignored). Visitors' browsers never call GitHub or Apple.
+- If a source can't be reached, the last saved data is kept, or that section is hidden; the
+  build never fails because of it. `SKIP_LIVE=1 npm run build` skips fetching.
+- Behind a proxy, Node needs `NODE_USE_ENV_PROXY=1` (Node 24 and later) to fetch.
+- Years of experience and the footer year are worked out from the earliest job in
+  `src/content/experience.ts` and the build date (`src/content/stats.ts`).
+- The deploy workflow also runs every night at 02:30 UTC, so the data and stats stay current.
+
 ### Design Patterns
 
 - **Component Composition**: Reusable UI components (GlassCard, Tag, StatCard)

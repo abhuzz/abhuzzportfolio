@@ -1,13 +1,14 @@
 import { Award, Briefcase, Stethoscope, Zap } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import { coreSkills } from '../content/skills';
+import { YEARS_OF_EXPERIENCE } from '../content/stats';
 
 const AboutPage = () => (
   <div className="page about-page">
     <GlassCard>
       <h2 className="section-title">Professional Summary</h2>
       <p className="section-text">
-        Lead Software Engineer &amp; Mobile App Architect with 12+ years of engineering experience: 8+ years in iOS
+        Lead Software Engineer &amp; Mobile App Architect with {YEARS_OF_EXPERIENCE}+ years of engineering experience: 8+ years in iOS
         apps, 4+ years in Android apps, and 7+ years leading and mentoring teams of 12+ engineers. Experienced in
         architecting high-scale fintech and multi-tenant SaaS products, from white-label trading, UPI/SIP flows and
         an SBI insurance platform to Tap to Pay on iPhone. Combines mastery of Swift Concurrency, Flutter, Clean

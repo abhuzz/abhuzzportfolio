@@ -3,6 +3,7 @@ import { Code, Zap, Camera, Briefcase, Award, Users, Rocket, Download } from 'lu
 import GlassCard from '../components/GlassCard';
 import Tag from '../components/Tag';
 import StatCard from '../components/StatCard';
+import { YEARS_OF_EXPERIENCE } from '../content/stats';
 
 const HomePage = () => (
   <div className="page home-page">
@@ -25,7 +26,7 @@ const HomePage = () => (
         Lead Software Engineer | Mobile App Architect
       </h2>
       <p className="hero-tagline">
-        Flutter & Native (iOS/Android) Expert • 12+ Years Building Scalable Fintech & SaaS Solutions
+        Flutter & Native (iOS/Android) Expert • {YEARS_OF_EXPERIENCE}+ Years Building Scalable Fintech & SaaS Solutions
       </p>
 
       <div className="hero-buttons">
@@ -46,7 +47,7 @@ const HomePage = () => (
       </div>
 
       <div className="stats-grid">
-        <StatCard icon={Award} number="12+" label="Years Experience" />
+        <StatCard icon={Award} number={`${YEARS_OF_EXPERIENCE}+`} label="Years Experience" />
         <StatCard icon={Code} number="50+" label="Apps Delivered" />
         <StatCard icon={Users} number="12+" label="Team Members Led" />
         <StatCard icon={Rocket} number="40%" label="Faster Releases" />

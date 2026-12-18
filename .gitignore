@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Live data fetched at build time (scripts/fetch-live.mjs)
+src/content/generated/
+public/live/

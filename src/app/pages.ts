@@ -1,5 +1,7 @@
 // The site's pages, in menu order. The menu, the browser-tab titles, the
 // pre-rendered HTML (scripts/prerender.mjs) and the sitemap all read this list.
+import { YEARS_OF_EXPERIENCE } from '../content/stats';
+
 export const SITE_TITLE = 'Abhay Korat | Lead Mobile Engineer';
 
 export const PAGES = [
@@ -8,14 +10,14 @@ export const PAGES = [
     label: 'Home',
     title: SITE_TITLE,
     description:
-      'Portfolio of Abhay Korat, Lead Software Engineer and Mobile App Architect with 12+ years in iOS (Swift, SwiftUI), Flutter and Android, building fintech and multi-tenant SaaS apps.',
+      `Portfolio of Abhay Korat, Lead Software Engineer and Mobile App Architect with ${YEARS_OF_EXPERIENCE}+ years in iOS (Swift, SwiftUI), Flutter and Android, building fintech and multi-tenant SaaS apps.`,
   },
   {
     path: '/about',
     label: 'About',
     title: 'About | Abhay Korat',
     description:
-      'About Abhay Korat: 12+ years in mobile engineering, 8+ in iOS and 7+ leading teams. Skills in Swift, SwiftUI, Flutter, Kotlin, Clean Architecture, CI/CD, payments and security.',
+      `About Abhay Korat: ${YEARS_OF_EXPERIENCE}+ years in mobile engineering, 8+ in iOS and 7+ leading teams. Skills in Swift, SwiftUI, Flutter, Kotlin, Clean Architecture, CI/CD, payments and security.`,
   },
   {
     path: '/experience',
