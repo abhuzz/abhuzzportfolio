@@ -1,0 +1,388 @@
+.contact-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  min-height: 600px;
+}
+
+.contact-content {
+  order: 1; /* Form on the left */
+}
+
+.contact-visual {
+  position: relative;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  order: 2; /* Astronaut on the right */
+}
+
+.astronaut-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.astronaut-image {
+  width: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 30px rgba(6, 182, 212, 0.3));
+  animation: float 10s ease-in-out infinite;
+  mix-blend-mode: lighten;
+  opacity: 0.95;
+}
+
+.visual-overlay {
+  display: none;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .contact-visual {
+    order: -1;
+    height: 350px;
+  }
+  .contact-content {
+    padding: 1.5rem !important;
+  }
+}
+
+.contact-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.8), 0 0 20px rgba(37, 99, 235, 0.4);
+  animation: floatParticle 10s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.neural-network {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 150px;
+  height: 150px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .neural-network {
+    width: 100px;
+    height: 100px;
+    opacity: 0.15;
+  }
+}
+
+.neural-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.neural-node {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.neural-line {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawLine 4s ease-in-out infinite;
+}
+
+@keyframes drawLine {
+  0%, 100% { stroke-dashoffset: 200; opacity: 0.4; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.holographic-input-wrapper {
+  position: relative;
+}
+
+.holographic-input {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 2px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 0.75rem 1rem !important;
+  color: var(--color-text) !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  z-index: 1;
+  
+  width: 100%;
+  max-width: 320px;
+  
+  @media (min-width: 768px) {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+.holographic-input:focus {
+  outline: none !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1), 
+              0 0 20px rgba(6, 182, 212, 0.3) !important;
+  background: rgba(15, 23, 42, 0.8) !important;
+}
+
+.holographic-input::placeholder {
+  color: rgba(148, 163, 184, 0.5);
+  animation: pulsePlaceholder 3s ease-in-out infinite;
+}
+
+@keyframes pulsePlaceholder {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(6, 182, 212, 0.8), 
+    transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.holographic-input:focus + .scan-line {
+  opacity: 1;
+  animation: scanLine 2s linear infinite;
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(calc(100% + 60px)); }
+}
+
+.cosmic-button {
+  position: relative;
+  overflow: hidden;
+  padding: 0.875rem 2.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.cosmic-button:hover:not(:disabled) {
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 30px rgba(6, 182, 212, 0.6),
+              0 0 40px rgba(37, 99, 235, 0.4) !important;
+}
+
+.cosmic-button:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.button-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, 
+    rgba(6, 182, 212, 0.4) 0%, 
+    transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.orbital-spinner {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin-right: 0.5rem;
+}
+
+.orbit {
+  position: absolute;
+  border: 2px solid transparent;
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+}
+
+.orbit:nth-child(1) {
+  width: 24px;
+  height: 24px;
+  top: 0;
+  left: 0;
+}
+
+.orbit:nth-child(2) {
+  width: 18px;
+  height: 18px;
+  top: 3px;
+  left: 3px;
+  border-top-color: var(--color-primary);
+  animation-duration: 1s;
+  animation-direction: reverse;
+}
+
+.orbit:nth-child(3) {
+  width: 12px;
+  height: 12px;
+  top: 6px;
+  left: 6px;
+  border-top-color: var(--color-accent);
+  animation-duration: 0.75s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.contact-item a {
+  color: var(--color-primary-light);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: var(--color-primary);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.status-message.success {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.status-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+

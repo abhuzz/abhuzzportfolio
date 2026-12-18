@@ -112,26 +112,19 @@ This portfolio website is a **premium, production-ready** single-page applicatio
 - **`ProjectsPage`**: 12 featured projects with detailed descriptions
 - **`ContactPage`**: Interactive form with particle effects and neural network visualization
 
-### State Management
+### Routing
 
-```typescript
-// Global Application State
-const [currentPage, setCurrentPage] = useState('home');
-const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-// Contact Form State
-const [formData, setFormData] = useState({
-  name: '', email: '', mobile: '', message: ''
-});
-const [status, setStatus] = useState({ type: '', message: '' });
-const [loading, setLoading] = useState(false);
-```
+Each page has its own URL, handled by `react-router` (`src/app/router.tsx`):
+`/`, `/about`, `/experience`, `/projects`, `/contributions` (with `?page=N`) and `/contact`.
+The menu, page titles and the build step all read the page list in `src/app/pages.ts`.
+At build time, `vite.config.ts` writes `dist/<page>/index.html` for every page, so a
+link such as `https://abhaykorat.com/projects` loads directly on GitHub Pages.
 
 ### Design Patterns
 
 - **Component Composition**: Reusable UI components (GlassCard, Tag, StatCard)
-- **Props Drilling**: Controlled component pattern for state management
-- **Conditional Rendering**: Dynamic page rendering based on route state
+- **Content as data**: Projects, experience, skills and contributions live in `src/content/`
+- **Real URLs**: One route per page, with links the browser and search engines understand
 - **Event Handling**: Centralized form submission and navigation handlers
 
 ---
@@ -427,22 +420,19 @@ portfolio-demo/
 │   └── contact_us.png          # Contact page visual
 │
 ├── src/
-│   ├── App.tsx                 # Main application component (2089 lines)
-│   │   ├── CustomCursor        # Custom cursor component
-│   │   ├── GlassCard           # Glassmorphism card component
-│   │   ├── Tag                 # Skill tag component
-│   │   ├── StatCard            # Statistics card component
-│   │   ├── Navigation          # Navigation bar
-│   │   ├── HomePage            # Hero section
-│   │   ├── AboutPage           # Skills & expertise
-│   │   ├── ExperiencePage      # Career timeline
-│   │   ├── ProjectsPage        # Portfolio projects
-│   │   └── ContactPage         # Contact form
-│   │
-│   ├── App.css                 # Component-specific styles
-│   ├── index.css               # Global styles & animations
-│   ├── main.tsx                # Application entry point
-│   └── assets/                 # Additional assets
+│   ├── main.tsx                # Entry point: router + styles
+│   ├── app/
+│   │   ├── pages.ts            # Page list: paths, menu labels, titles
+│   │   ├── router.tsx          # Routes
+│   │   └── Layout.tsx          # Cursor, background, navigation, footer
+│   ├── pages/                  # One file per page (Home, About, ..., NotFound)
+│   ├── components/             # GlassCard, Tag, StatCard, Navigation, CustomCursor, AppStoreBadge
+│   ├── content/                # projects.ts, experience.ts, skills.ts, contributions.ts
+│   ├── styles/
+│   │   ├── index.css           # Imports every style file in cascade order
+│   │   ├── tokens.css          # Colour design tokens
+│   │   └── *.css               # base, layout, one file per page, responsive
+│   └── assets/
 │
 ├── index.html                  # HTML template with SEO meta tags
 ├── package.json                # Dependencies and scripts
@@ -454,21 +444,14 @@ portfolio-demo/
 └── README.md                   # This file
 ```
 
-### Component Breakdown
+### Where to change things
 
-#### **App.tsx** (Main Application)
-
-- **Lines 1-59**: CustomCursor component with smooth animation
-- **Lines 61-66**: GlassCard reusable component
-- **Lines 68-74**: Tag component for skills
-- **Lines 76-83**: StatCard component for metrics
-- **Lines 85-118**: Navigation with mobile menu
-- **Lines 120-169**: HomePage with hero section
-- **Lines 171-266**: AboutPage with skills matrix
-- **Lines 268-372**: ExperiencePage with timeline
-- **Lines 374-532**: ProjectsPage with portfolio
-- **Lines 534-762**: ContactPage with form integration
-- **Lines 764-2089**: Main App component with routing and styles
+- **Add or edit a project**: `src/content/projects.ts`
+- **Add a job**: `src/content/experience.ts`
+- **Edit skills**: `src/content/skills.ts`
+- **Add a contribution**: `src/content/contributions.ts` (newest first)
+- **Add a page**: add it to `src/app/pages.ts` and `src/app/router.tsx`
+- **Change a brand colour**: `src/styles/tokens.css`
 
 ---
 
