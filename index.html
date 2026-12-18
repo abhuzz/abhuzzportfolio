@@ -5,6 +5,16 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <script>
+      // Apply the saved theme before the first paint (see src/app/theme.ts).
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f6fb');
+        }
+      } catch (e) {}
+    </script>
     <meta name="keywords" content="flutter, mobile apps, mobile engineer, dart, iOS, Android, scalable app, lead engineer, abhay korat" />
     <meta name="description" content="Portfolio of Abhay Korat, Lead Software Engineer and Mobile App Architect with 12+ years in iOS (Swift, SwiftUI), Flutter and Android, building fintech and multi-tenant SaaS apps." />
     <title>Abhay Korat | Lead Mobile Engineer</title>

@@ -1,0 +1,104 @@
+/* ========== Experience: warp timeline ========== */
+.warp-timeline {
+  --warp-x: 2.25rem; /* where the line runs */
+  position: relative;
+  padding-left: 4.75rem;
+}
+
+.warp-track {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: var(--warp-x);
+  width: 2px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.warp-progress {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(var(--warp-progress, 0));
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+}
+
+/* A bright comet at the tip of the line. */
+.warp-progress::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  translate: -50% 0;
+  scale: 1 calc(1 / max(var(--warp-progress, 0), 0.001));
+  border-radius: 50%;
+  background: #e0f2fe;
+  box-shadow: 0 0 14px 4px rgba(103, 232, 249, 0.8);
+}
+
+.warp-item {
+  position: relative;
+}
+
+/* Each role's stop on the line, showing the year it started. */
+.warp-stop {
+  position: absolute;
+  top: 2rem;
+  left: calc(var(--warp-x) - 4.75rem);
+  translate: -50% 0;
+  min-width: 3.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: var(--color-bg-deep);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  z-index: 1;
+}
+
+.warp-stop.is-lit {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: white;
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .warp-stop {
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, scale 0.4s ease;
+  }
+
+  .warp-stop.is-lit {
+    animation: stop-arrive 0.6s ease;
+  }
+}
+
+@keyframes stop-arrive {
+  40% {
+    scale: 1.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .warp-timeline {
+    --warp-x: 1.1rem;
+    padding-left: 2.6rem;
+  }
+
+  .warp-stop {
+    left: calc(var(--warp-x) - 2.6rem);
+    top: 1.25rem;
+    min-width: 0;
+    padding: 0.15rem 0.35rem;
+    font-size: 0.65rem;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+}
