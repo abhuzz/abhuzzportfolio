@@ -162,7 +162,9 @@ page renders must give the same result on the server and in the browser: no `win
 
 Keep pictures close to the size they're shown at. The favicon is a 48 px copy (`favicon-48.png`) and the
 home picture a 560 px copy (`spaceprofile-560.png`); the full-size originals stay in `public/` for the
-share preview and other uses. Lighthouse in the PR check warns when a page grows past 1.6 MB.
+share preview and other uses. Contribution pictures are 280 px copies (`*-280.png`, twice the 140 px they
+are shown at); give each one's `imageWidth` and `imageHeight` in `src/content/contributions.ts`.
+Lighthouse in the PR check warns when a page grows past 1.6 MB.
 
 ## Testing and checks
 

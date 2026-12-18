@@ -128,7 +128,15 @@ const ContributionsPage = () => {
           const cardContent = (
             <GlassCard hover className="contribution-card">
               <div className="contribution-image-wrapper">
-                <img src={`/${item.imageUrl}`} alt={item.title} className="contribution-image" />
+                <img
+                  src={`/${item.imageUrl}`}
+                  alt={item.title}
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className="contribution-image"
+                />
               </div>
               <div className="contribution-content">
                 <div className="contribution-meta">
@@ -137,7 +145,7 @@ const ContributionsPage = () => {
                     {item.date}
                   </span>
                 </div>
-                <h3 className="contribution-title">{item.title}</h3>
+                <h2 className="contribution-title">{item.title}</h2>
                 <p className="contribution-card-subtitle">{item.subtitle}</p>
                 <p className="contribution-description">{item.description}</p>
                 {hasManyLinks ? (

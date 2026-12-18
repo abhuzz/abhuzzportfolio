@@ -164,6 +164,6 @@
 
 .footer-updated {
   margin-top: 0.35rem;
-  color: #475569;
+  color: var(--color-text-faint);
   font-size: 0.75rem;
 }
