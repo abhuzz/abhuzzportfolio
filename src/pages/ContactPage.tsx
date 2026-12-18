@@ -2,11 +2,17 @@ import { useState } from 'react';
 import { MapPin, Phone, MailOpen, Linkedin, Github, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 
-// Placed once when the module loads, so particles don't jump on every re-render.
+// A fixed pseudo-random sequence: the particles look scattered, never jump
+// on re-render, and match between the pre-rendered HTML and the browser.
+const seeded = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const random = seeded(42);
 const PARTICLES = Array.from({ length: 20 }, () => ({
-  left: `${Math.random() * 100}%`,
-  animationDelay: `${Math.random() * 5}s`,
-  animationDuration: `${5 + Math.random() * 10}s`,
+  left: `${(random() * 100).toFixed(2)}%`,
+  animationDelay: `${(random() * 5).toFixed(2)}s`,
+  animationDuration: `${(5 + random() * 10).toFixed(2)}s`,
 }));
 
 const ContactPage = () => {
