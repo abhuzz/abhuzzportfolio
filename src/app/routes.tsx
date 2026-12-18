@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import type { RouteObject } from 'react-router';
 import Layout from './Layout';
 import HomePage from '../pages/HomePage';
 import AboutPage from '../pages/AboutPage';
@@ -8,7 +8,8 @@ import ContributionsPage from '../pages/ContributionsPage';
 import ContactPage from '../pages/ContactPage';
 import NotFoundPage from '../pages/NotFoundPage';
 
-export const router = createBrowserRouter([
+// Shared by the browser (main.tsx) and the pre-renderer (entry-server.tsx).
+export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
@@ -21,4 +22,4 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+];

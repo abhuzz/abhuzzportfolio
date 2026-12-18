@@ -112,13 +112,26 @@ This portfolio website is a **premium, production-ready** single-page applicatio
 - **`ProjectsPage`**: 12 featured projects with detailed descriptions
 - **`ContactPage`**: Interactive form with particle effects and neural network visualization
 
-### Routing
+### Routing and pre-rendering
 
-Each page has its own URL, handled by `react-router` (`src/app/router.tsx`):
+Each page has its own URL, handled by `react-router` (routes in `src/app/routes.tsx`):
 `/`, `/about`, `/experience`, `/projects`, `/contributions` (with `?page=N`) and `/contact`.
-The menu, page titles and the build step all read the page list in `src/app/pages.ts`.
-At build time, `vite.config.ts` writes `dist/<page>/index.html` for every page, so a
-link such as `https://abhaykorat.com/projects` loads directly on GitHub Pages.
+The menu, page titles, descriptions and the build all read the page list in `src/app/pages.ts`.
+
+`npm run build` runs three steps:
+
+1. `vite build`: the browser app into `dist/`.
+2. `vite build --ssr src/entry-server.tsx`: a build-time copy of the app that can render to HTML.
+3. `node scripts/prerender.mjs`: writes `dist/<page>/index.html` for every page with the page's
+   content already in the HTML, plus its title, description, canonical link, Open Graph and
+   Twitter tags (and `Person` structured data on the home page). In the browser React attaches
+   to that HTML (`hydrateRoot` in `src/main.tsx`) instead of drawing the page from scratch.
+   The script also rewrites the portfolio pages in `dist/sitemap.xml`, dated by the last commit.
+   Other entries (Sundarkand, Shramlekha) come from `public/sitemap.xml` unchanged, so don't add
+   portfolio pages there.
+
+Code that runs while a page renders must give the same result on the server and in the
+browser: no `window`, `document` or `Math.random()` outside effects.
 
 ### Design Patterns
 
@@ -420,10 +433,12 @@ portfolio-demo/
 │   └── contact_us.png          # Contact page visual
 │
 ├── src/
-│   ├── main.tsx                # Entry point: router + styles
+│   ├── main.tsx                # Browser entry: router, styles, hydration
+│   ├── entry-server.tsx        # Build-time entry used to pre-render HTML
 │   ├── app/
 │   │   ├── pages.ts            # Page list: paths, menu labels, titles
-│   │   ├── router.tsx          # Routes
+│   │   ├── routes.tsx          # Routes (browser and pre-renderer)
+│   │   ├── seo.ts              # Titles, descriptions, head tags, structured data
 │   │   └── Layout.tsx          # Cursor, background, navigation, footer
 │   ├── pages/                  # One file per page (Home, About, ..., NotFound)
 │   ├── components/             # GlassCard, Tag, StatCard, Navigation, CustomCursor, AppStoreBadge
@@ -450,7 +465,7 @@ portfolio-demo/
 - **Add a job**: `src/content/experience.ts`
 - **Edit skills**: `src/content/skills.ts`
 - **Add a contribution**: `src/content/contributions.ts` (newest first)
-- **Add a page**: add it to `src/app/pages.ts` and `src/app/router.tsx`
+- **Add a page**: add it to `src/app/pages.ts` (with a description) and `src/app/routes.tsx`
 - **Change a brand colour**: `src/styles/tokens.css`
 
 ---

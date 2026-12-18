@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import CustomCursor from '../components/CustomCursor';
 import Navigation from '../components/Navigation';
-import { PAGES, SITE_TITLE } from './pages';
+import { headFor } from './seo';
 
 const Layout = () => {
   const { pathname, key } = useLocation();
@@ -15,9 +15,9 @@ const Layout = () => {
   }, [key, navigationType]);
 
   useEffect(() => {
-    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
-    const page = PAGES.find(p => p.path === path);
-    document.title = page?.title ?? `Page not found | ${SITE_TITLE}`;
+    const head = headFor(pathname);
+    document.title = head.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', head.description);
   }, [pathname]);
 
   return (
