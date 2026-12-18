@@ -5,25 +5,24 @@ import { BUILD_DATE } from './live';
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-// "Apr 2014 – Jan 2017" → April 2014
-const startOf = (period: string) => {
+/** "Apr 2014 – Jan 2017" → { year: 2014, month: 3 }, or null if there's no "Mon YYYY". */
+export function startOf(period: string): { year: number; month: number } | null {
   const match = period.toLowerCase().match(/([a-z]{3})[a-z]* (\d{4})/);
-  if (!match) return null;
+  if (!match || !MONTHS.includes(match[1])) return null;
   return { year: Number(match[2]), month: MONTHS.indexOf(match[1]) };
-};
+}
 
-const careerStart = experiences
-  .map(job => startOf(job.period))
-  .filter((d): d is { year: number; month: number } => d !== null && d.month >= 0)
-  .sort((a, b) => a.year - b.year || a.month - b.month)[0];
-
-const monthsWorked =
-  (BUILD_DATE.getUTCFullYear() - careerStart.year) * 12 + (BUILD_DATE.getUTCMonth() - careerStart.month);
+/** Whole years from the earliest period's start to `date`. */
+export function yearsSince(periods: string[], date: Date): number {
+  const starts = periods.map(startOf).filter((d): d is { year: number; month: number } => d !== null);
+  if (!starts.length) return 0;
+  const first = starts.sort((a, b) => a.year - b.year || a.month - b.month)[0];
+  const months = (date.getUTCFullYear() - first.year) * 12 + (date.getUTCMonth() - first.month);
+  return Math.max(0, Math.floor(months / 12));
+}
 
 /** Whole years since the first job began, e.g. 12 (shown as "12+"). */
-export const YEARS_OF_EXPERIENCE = Math.floor(monthsWorked / 12);
-
-export const CAREER_START_YEAR = careerStart.year;
+export const YEARS_OF_EXPERIENCE = yearsSince(experiences.map(job => job.period), BUILD_DATE);
 
 /** Year shown in the footer. */
 export const BUILD_YEAR = BUILD_DATE.getUTCFullYear();

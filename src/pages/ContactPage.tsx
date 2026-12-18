@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { MapPin, Phone, MailOpen, Linkedin, Github, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { CalendarDays, Check, Github, Linkedin, MailOpen, MapPin, Phone } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
+import ContactForm from '../components/ContactForm';
+import { BOOKING_URL, CONTACT } from '../content/site';
+import { services } from '../content/services';
 
 // A fixed pseudo-random sequence: the particles look scattered, never jump
 // on re-render, and match between the pre-rendered HTML and the browser.
@@ -16,53 +18,6 @@ const PARTICLES = Array.from({ length: 20 }, () => ({
 }));
 
 const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    mobile: '',
-    message: ''
-  });
-  const [status, setStatus] = useState({ type: '', message: '' });
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setStatus({ type: '', message: '' });
-
-    try {
-      const form = e.target as HTMLFormElement;
-      const response = await fetch('https://formsubmit.co/koratabhaym@gmail.com', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      if (response.ok) {
-        setStatus({
-          type: 'success',
-          message: 'Message transmitted successfully! I\'ll reach back through the cosmos soon. 🚀'
-        });
-        setFormData({ name: '', email: '', mobile: '', message: '' });
-      } else {
-        throw new Error('Failed to send');
-      }
-    } catch {
-      setStatus({
-        type: 'error',
-        message: 'Transmission failed. Please use the direct contact links above or try again.'
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
     <div className="page contact-page">
       <div className="contact-particles">
@@ -70,6 +25,35 @@ const ContactPage = () => {
           <div key={i} className="particle" style={style} />
         ))}
       </div>
+      <section className="services" aria-labelledby="services-title">
+        <h1 id="services-title" className="page-title">How I Can Help</h1>
+        <div className="services-grid">
+          {services.map(service => (
+            <GlassCard key={service.title} hover className="service-card">
+              <h2 className="service-title">{service.title}</h2>
+              <p className="service-summary">{service.summary}</p>
+              <ul className="service-points">
+                {service.points.map(point => (
+                  <li key={point}>
+                    <Check size={16} aria-hidden="true" /> {point}
+                  </li>
+                ))}
+              </ul>
+            </GlassCard>
+          ))}
+        </div>
+        <div className="services-cta">
+          {BOOKING_URL && (
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <CalendarDays size={18} aria-hidden="true" /> Book a call
+            </a>
+          )}
+          <a href={`mailto:${CONTACT.email}`} className={`btn ${BOOKING_URL ? 'btn-secondary' : 'btn-primary'}`}>
+            <MailOpen size={18} aria-hidden="true" /> Email me
+          </a>
+        </div>
+      </section>
+
       <div className="contact-container">
         <div className="contact-grid">
           <GlassCard className="contact-content">
@@ -96,137 +80,32 @@ const ContactPage = () => {
 
             <div className="contact-info">
               <div className="contact-item">
-                <MapPin size={20} />
-                <span>Surat, Gujarat, India</span>
+                <MapPin size={20} aria-hidden="true" />
+                <span>{CONTACT.location}</span>
               </div>
               <div className="contact-item">
-                <Phone size={20} />
-                <a href="tel:+919998529350">+91 9998529350</a>
+                <Phone size={20} aria-hidden="true" />
+                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
               </div>
               <div className="contact-item">
-                <MailOpen size={20} />
-                <a href="mailto:koratabhaym@gmail.com">koratabhaym@gmail.com</a>
+                <MailOpen size={20} aria-hidden="true" />
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               </div>
               <div className="contact-item">
-                <Linkedin size={20} />
-                <a href="https://linkedin.com/in/abhaykorat" target="_blank" rel="noopener noreferrer">
-                  linkedin.com/in/abhaykorat
+                <Linkedin size={20} aria-hidden="true" />
+                <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
+                  {CONTACT.linkedin.replace('https://', '')}
                 </a>
               </div>
               <div className="contact-item">
-                <Github size={20} />
-                <a href="https://github.com/abhuzz" target="_blank" rel="noopener noreferrer">
-                  github.com/abhuzz
+                <Github size={20} aria-hidden="true" />
+                <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">
+                  {CONTACT.github.replace('https://', '')}
                 </a>
               </div>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <input type="hidden" name="_subject" value="New Contact from Portfolio" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
-
-              <div className="form-group">
-                <label htmlFor="name">Name *</label>
-                <div className="holographic-input-wrapper">
-                  <input
-                    id="name"
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Enter your name"
-                    disabled={loading}
-                    className="holographic-input"
-                  />
-                  <div className="scan-line" />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="email">Email *</label>
-                <div className="holographic-input-wrapper">
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="your.email@example.com"
-                    disabled={loading}
-                    className="holographic-input"
-                  />
-                  <div className="scan-line" />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="mobile">Mobile</label>
-                <div className="holographic-input-wrapper">
-                  <input
-                    id="mobile"
-                    type="tel"
-                    name="mobile"
-                    value={formData.mobile}
-                    onChange={handleChange}
-                    placeholder="+91-XXXXXXXXXX"
-                    disabled={loading}
-                    className="holographic-input"
-                  />
-                  <div className="scan-line" />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message *</label>
-                <div className="holographic-input-wrapper">
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    placeholder="Your message or project inquiry..."
-                    disabled={loading}
-                    className="holographic-input"
-                  />
-                  <div className="scan-line" />
-                </div>
-              </div>
-
-              {status.message && (
-                <div className={`status-message ${status.type}`}>
-                  {status.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
-                  {status.message}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="btn btn-primary cosmic-button"
-                disabled={loading || !formData.name || !formData.email || !formData.message}
-              >
-                {loading ? (
-                  <>
-                    <div className="orbital-spinner">
-                      <div className="orbit" />
-                      <div className="orbit" />
-                      <div className="orbit" />
-                    </div>
-                    <span>Transmitting...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} />
-                    <span>Send Message</span>
-                  </>
-                )}
-                <div className="button-glow" />
-              </button>
-            </form>
+            <ContactForm />
           </GlassCard>
           <div className="contact-visual">
             <div className="astronaut-wrapper">

@@ -1,6 +1,7 @@
-# Staging check for pull requests: builds the site exactly like the deploy
-# workflow, verifies the app pages and their links, and uploads the built
-# site as a downloadable preview. Nothing is deployed from here.
+# Staging check for pull requests: lints and tests the code, builds the site
+# exactly like the deploy workflow, verifies the app pages and their links,
+# runs browser smoke tests and Lighthouse, and uploads the built site as a
+# downloadable preview. Nothing is deployed from here.
 name: PR staging check
 
 on:
@@ -20,11 +21,17 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies
         run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit and component tests
+        run: npm test
 
       - name: Build
         run: npm run build
@@ -59,6 +66,26 @@ jobs:
           print(f"Checked links in {len(list(dist.rglob('SundarkandPath/**/*.html')))} pages, {bad} broken")
           sys.exit(1 if bad else 0)
           EOF
+
+      - name: Install browser for smoke tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke tests
+        run: npm run test:e2e
+
+      - name: Lighthouse (performance, accessibility, best practices, SEO)
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Upload test and Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            lighthouse-report
+            test-results
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Upload staging preview
         uses: actions/upload-artifact@v4

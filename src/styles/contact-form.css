@@ -1,0 +1,146 @@
+/* ========== Contact: services, validation, sent state ========== */
+.services {
+  margin-bottom: 3rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-title {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+}
+
+.service-summary {
+  margin-bottom: 1rem;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+}
+
+.service-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.service-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-soft);
+  font-size: 0.9rem;
+}
+
+.service-points svg {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.services-cta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.services-cta .btn {
+  text-decoration: none;
+}
+
+.form-group .optional {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.holographic-input.is-invalid {
+  border-color: rgba(248, 113, 113, 0.75) !important;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+html[data-theme='light'] .field-error {
+  color: #b91c1c;
+}
+
+.status-message a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Visually gone, but still in the form for bots to find. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.contact-sent h3 {
+  color: var(--color-text);
+  font-size: 1.5rem;
+}
+
+.contact-sent p {
+  color: var(--color-text-soft);
+}
+
+.contact-sent .btn {
+  margin-top: 0.75rem;
+}
+
+.sent-rocket {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: white;
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sent-rocket svg {
+    animation: rocket-launch 1.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes rocket-launch {
+  0% {
+    translate: -30px 30px;
+    opacity: 0;
+  }
+  35% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  55% {
+    translate: 2px -2px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
