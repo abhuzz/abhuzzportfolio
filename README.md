@@ -50,7 +50,7 @@ Every page has its own URL, title, description and share preview, and is deliver
 
 ## Getting started
 
-Requires Node 20 or later.
+Requires Node 22.12 or later; CI uses the version in `.nvmrc` (24).
 
 ```bash
 npm install
