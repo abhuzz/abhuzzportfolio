@@ -80,7 +80,7 @@ HOME["en-us"] = {
     "plan_sub": "Prices are shown in the App Store in your currency.",
     "plans": [
         ("Free", "First hires", ["2 projects", "10 workers per project", "Attendance, advances, payments", "Balances and calendar", "Works offline"], False),
-        ("Pro", "Growing business", ["Unlimited projects and workers", "Full reports and Excel export", "Worker performance and scorecards", "Import from attendance machines (Excel or CSV)", "Monthly payment sheet", "Voice entry (Indian English, Hindi, Gujarati)", "Widget, Apple Watch, auto backups"], True),
+        ("Pro", "Growing business", ["Unlimited projects and workers", "Full reports and Excel export", "Month-end wizard: attendance, payments and slips", "Worker performance and scorecards", "Import from attendance machines (Excel or CSV)", "Monthly payment sheet", "Voice entry (Indian English, Hindi, Gujarati)", "Widget, Apple Watch, auto backups"], True),
         ("Business", "Teams", ["Everything in Pro", "Supervisors and approvals", "AI scanning, 50 credits a month", "Extra credit packs available"], False),
     ],
     "faq_k": "Questions", "faq_h": "Frequently asked questions",
@@ -226,7 +226,7 @@ HOME["en-gb"] = {
     "plan_sub": "Prices are shown in the App Store in your currency.",
     "plans": [
         ("Free", "First hires", ["2 projects", "10 workers per project", "Attendance, subs, payments", "Balances and calendar", "Works offline"], False),
-        ("Pro", "Growing firm", ["Unlimited projects and workers", "Full reports and Excel export", "Worker performance and scorecards", "Import from attendance machines (Excel or CSV)", "Monthly payment sheet", "Voice entry (Indian English, Hindi, Gujarati)", "Widget, Apple Watch, auto backups"], True),
+        ("Pro", "Growing firm", ["Unlimited projects and workers", "Full reports and Excel export", "Month-end wizard: attendance, payments and slips", "Worker performance and scorecards", "Import from attendance machines (Excel or CSV)", "Monthly payment sheet", "Voice entry (Indian English, Hindi, Gujarati)", "Widget, Apple Watch, auto backups"], True),
         ("Business", "Teams", ["Everything in Pro", "Supervisors and approvals", "AI scanning, 50 credits a month", "Extra credit packs available"], False),
     ],
     "faq_k": "Questions", "faq_h": "Frequently asked questions",
