@@ -521,7 +521,7 @@ SUPPORT = {
     "desc": "Get help with Shramlekha (Majdoor Khata): contact support by email, back up and restore, team invites, subscriptions and common questions.",
     "kicker": "Support", "h1": "How can we help?",
     "lead": "Write to us any time, in English, Hindi or Gujarati.",
-    "answer": """<p><strong>Email:</strong> <a href="mailto:abhaykorat@zohomail.in?subject=Shramlekha%20support">abhaykorat@zohomail.in</a><br>
+    "answer": """<p><strong>Email:</strong> <a href="mailto:sahastrastack@gmail.com?subject=Shramlekha%20support">sahastrastack@gmail.com</a><br>
 Tell us your phone model, the app version (shown in Settings) and what happened. Please do not send passwords or backup files.</p>""",
     "body": """<h2>Backups and moving to a new phone</h2>
 <p>Shramlekha keeps your records on your phone, encrypted. Make a backup from Settings › Backup and keep it on your phone or wherever you choose (for example iCloud Drive, Google Drive or your computer). On the new phone, install Shramlekha and restore that backup. We never store your backups on our servers, so we cannot recover data you have not backed up.</p>

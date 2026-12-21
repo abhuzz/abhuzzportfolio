@@ -3,7 +3,7 @@
 > Shramlekha (Majdoor Khata) is a labour attendance and payroll app for Indian small businesses, contractors, factories and farmers. It records daily attendance (hajri), overtime, advances (upad) and payments, works out every worker's balance, and shares PDF salary slips on WhatsApp in English, Hindi or Gujarati. It works offline.
 
 Key facts:
-- Maker: SAHASTRASTACK (India). Support: abhaykorat@zohomail.in
+- Maker: SAHASTRASTACK (India). Support: sahastrastack@gmail.com
 - Platforms: iPhone and Apple Watch (Pro plan), coming soon to the App Store; Android later.
 - Markets: India (English, Hindi, Gujarati), United States and United Kingdom pages.
 - Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).

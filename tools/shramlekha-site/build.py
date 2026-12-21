@@ -38,7 +38,7 @@ OUT = os.path.join(ROOT_DIR, "public", "ShramlekhaApp")
 SITE = "https://abhaykorat.com"
 BASE = "/ShramlekhaApp"
 TODAY = date.today().isoformat()
-EMAIL = "abhaykorat@zohomail.in"
+EMAIL = "sahastrastack@gmail.com"
 SHOTS = ["01_home", "02_workers", "03_attendance", "04_worker", "05_worker_calendar",
          "06_pay", "07_entries", "08_money", "09_payroll", "10_history"]
 
