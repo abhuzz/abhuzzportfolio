@@ -104,19 +104,34 @@ describe('routes', () => {
     expect(document.querySelector('.architecture')).toBeNull();
   });
 
-  it('puts the featured project first on the Projects page, wide, with its screenshots', () => {
+  it('puts the featured projects first on the Projects page, wide, with their screenshots', () => {
     renderAt('/projects');
-    const first = document.querySelector('.project-card .project-title');
-    expect(first?.textContent).toBe('XTSApp');
-    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(1);
-    expect(screen.getByText('Featured')).toBeInTheDocument();
-    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4);
+    const titles = [...document.querySelectorAll('.project-card .project-title')].map(h => h.textContent);
+    expect(titles.slice(0, 2)).toEqual(['XTSApp', 'BullForce']);
+    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(2);
+    expect(screen.getAllByText('Featured')).toHaveLength(2);
+    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9);
   });
 
-  it('teases the featured project on Home and links to it', () => {
+  it('shows BullForce\'s onboarding journey, diagram and both store links', () => {
+    renderAt('/projects/bullforce');
+    expect(screen.getByRole('heading', { level: 2, name: 'Onboarding journey' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.flow-step')).toHaveLength(9);
+    expect(document.querySelector('.flow-step.is-goal')?.textContent).toMatch(/Demat account created/);
+    expect(screen.getByRole('heading', { level: 2, name: 'How it fits together' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download on the App Store: BullForce' })).toHaveAttribute('href', expect.stringContaining('apps.apple.com'));
+    expect(screen.getByRole('link', { name: 'Get it on Google Play: BullForce' })).toHaveAttribute('href', expect.stringContaining('play.google.com'));
+  });
+
+  it('shows the store badges on the BullForce card too', () => {
+    renderAt('/projects?domain=fintech');
+    expect(screen.getByRole('link', { name: 'Get it on Google Play: BullForce' })).toBeInTheDocument();
+  });
+
+  it('teases each featured project on Home and links to it', () => {
     renderAt('/');
-    expect(screen.getByText('Featured project')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /See the project/ })).toHaveAttribute('href', '/projects/xtsapp');
+    expect(screen.getAllByText('Featured project')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: /See XTSApp/ })).toHaveAttribute('href', '/projects/xtsapp');
+    expect(screen.getByRole('link', { name: /See BullForce/ })).toHaveAttribute('href', '/projects/bullforce');
   });
 });
-

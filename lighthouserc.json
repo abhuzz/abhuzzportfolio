@@ -11,7 +11,8 @@
         "http://localhost:4175/projects/sundarkand/",
         "http://localhost:4175/contributions/",
         "http://localhost:4175/contact/",
-        "http://localhost:4175/projects/xtsapp/"
+        "http://localhost:4175/projects/xtsapp/",
+        "http://localhost:4175/projects/bullforce/"
       ],
       "numberOfRuns": 1,
       "settings": {

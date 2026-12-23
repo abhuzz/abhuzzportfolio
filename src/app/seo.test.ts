@@ -68,5 +68,12 @@ describe('seo', () => {
     expect(tags).toContain('"@type":"BreadcrumbList"');
     expect(tags).not.toContain('MobileApplication');
   });
+
+  it('describes BullForce as a mobile application with its App Store link', () => {
+    const tags = renderHeadTags('/projects/bullforce');
+    expect(headFor('/projects/bullforce').title).toBe('BullForce | Abhay Korat');
+    expect(tags).toContain('"@type":"MobileApplication"');
+    expect(tags).toContain('"downloadUrl":"https://apps.apple.com/in/app/bullforce/id6473841422"');
+  });
 });
 

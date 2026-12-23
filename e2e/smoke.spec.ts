@@ -122,9 +122,28 @@ test('the XTS page shows its screenshots, highlights and architecture', async ({
   expect(errors).toEqual([]);
 });
 
-test('the Home page teases the featured project and opens it', async ({ page }) => {
+test('the Home page teases each featured project and opens it', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /See the project/ }).click();
-  await expect(page).toHaveURL(/\/projects\/xtsapp$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'XTSApp' })).toBeVisible();
+  await expect(page.getByText('Featured project')).toHaveCount(2);
+  await page.getByRole('link', { name: /See BullForce/ }).click();
+  await expect(page).toHaveURL(/\/projects\/bullforce$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'BullForce' })).toBeVisible();
+});
+
+test('the BullForce page shows its screenshots, onboarding journey and store links', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', message => message.type() === 'error' && errors.push(message.text()));
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/projects/bullforce/');
+  await expect(page.getByRole('heading', { level: 2, name: 'Onboarding journey' })).toBeVisible();
+  await expect(page.locator('.flow-step')).toHaveCount(9);
+  await expect(page.getByRole('link', { name: 'Get it on Google Play: BullForce' })).toBeVisible();
+  const shots = page.locator('.screenshot img');
+  await expect(shots).toHaveCount(9);
+  for (let i = 0; i < 9; i++) {
+    await shots.nth(i).scrollIntoViewIfNeeded();
+    await expect.poll(() => shots.nth(i).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.waitForLoadState('networkidle');
+  expect(errors).toEqual([]);
 });

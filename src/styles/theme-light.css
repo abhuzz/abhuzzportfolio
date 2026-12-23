@@ -276,3 +276,14 @@ html[data-theme='light'] .featured-teaser-shots img {
 html[data-theme='light'] .featured-kicker {
   color: var(--color-accent);
 }
+
+/* ---------- Onboarding flow ---------- */
+html[data-theme='light'] .flow-step {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(255, 255, 255, 0.6));
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+html[data-theme='light'] .flow-step.is-goal {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(255, 255, 255, 0.6));
+  border-color: rgba(21, 128, 61, 0.5);
+}

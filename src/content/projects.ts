@@ -18,7 +18,18 @@ export interface Screenshot {
   height: number;
 }
 
-export type HighlightIcon = 'layers' | 'shield' | 'building' | 'split' | 'palette' | 'radio' | 'activity';
+export type HighlightIcon =
+  | 'layers'
+  | 'shield'
+  | 'building'
+  | 'split'
+  | 'palette'
+  | 'radio'
+  | 'activity'
+  | 'plug'
+  | 'fingerprint'
+  | 'zap'
+  | 'package';
 
 // One point in a project's "Highlights" section: an icon, a short title and a sentence.
 export interface Highlight {
@@ -43,6 +54,13 @@ export interface Architecture {
   layers: ArchitectureLayer[];
 }
 
+// A step-by-step journey drawn as numbered cards, such as an onboarding flow.
+export interface Flow {
+  title: string;
+  summary: string;
+  steps: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -54,11 +72,13 @@ export interface Project {
   highlight?: string;
   link?: string;
   appStore?: string;
+  playStore?: string;
   screenshots?: Screenshot[];
   /** Shown first on the Projects page, as a wide card, and as a teaser on Home. */
   featured?: boolean;
   highlights?: Highlight[];
   architecture?: Architecture;
+  flow?: Flow;
 }
 
 export const projects: Project[] = [
@@ -206,15 +226,64 @@ export const projects: Project[] = [
     slug: 'bullforce',
     title: 'BullForce',
     domains: ['Fintech'],
-    description: 'Comprehensive fintech platform with KYC/AML onboarding, trading capabilities, and payment processing.',
+    status: 'Live',
+    featured: true,
+    description: 'Enterprise trading and digital-onboarding platform: a modular-first Flutter architecture where a middleware layer lets third-party services change without touching the user interface, with live trading over multiple socket channels.',
     features: [
-      'Aadhar/PAN/Bank verification for onboarding',
-      'UPI/NetBanking/SIP/SWP workflows',
-      'Advanced scanners and dynamic market insights',
-      'Real-time positions, watchlists, and order book'
+      'Enterprise mobile system with a modular-first architecture',
+      'User onboarding and trading combined in one app, with dynamic theme and services set up through an effective Firebase configuration',
+      'Onboarding built on a middleware layer, so third-party services can change dynamically without affecting the user interface or the onboarding steps',
+      'Complete digital onboarding: Aadhaar, PAN, bank and DigiLocker verification, photo identity, DIS details, nominees and signature, ending in a demat account',
+      'Multiple socket registrations and subscriptions for favourite watchlist stocks, buy-sell status, holdings, positions and scanners',
+      'Futures and options screen for live prices and call-put trading, running on plugins developed in-house as a Flutter SDK that is initialised with one click',
+      'UPI, net banking, SIP and SWP workflows',
+      'Advanced scanners, suggestion systems and dynamic market insights',
+      'Real-time positions, watchlists, order book and holdings',
+      'Market socket integrations supporting thousands of ticks per minute'
     ],
-    tags: ['Flutter', '.NET', 'MySQL', 'Sockets', 'CI/CD', 'BLoC', 'Payment Gateways'],
-    link: 'https://bullforce.co'
+    tags: ['Flutter', '.NET', 'MySQL', 'Sockets', 'Firebase', 'CI/CD', 'BLoC', 'Cubit', 'Payment Gateways', 'Modular Architecture', 'Flutter SDK', 'Digital Onboarding'],
+    highlight: 'Enterprise · Digital onboarding · Real-time',
+    link: 'https://bullforce.co',
+    appStore: 'https://apps.apple.com/in/app/bullforce/id6473841422',
+    playStore: 'https://play.google.com/store/apps/details?id=com.bullforce.xts&hl=en_IN&pli=1',
+    screenshots: [
+      { src: '/projects/bullforce/home.jpg', alt: 'Home dashboard with indices, equity profit, net assets and profit summary', width: 361, height: 830 },
+      { src: '/projects/bullforce/stock-detail.jpg', alt: 'Stock detail with Buy and Sell, today\'s performance and market depth', width: 400, height: 866 },
+      { src: '/projects/bullforce/order-ticket.jpg', alt: 'Order ticket with order types, quantity, GTT and swipe to buy', width: 375, height: 850 },
+      { src: '/projects/bullforce/sector-performance.jpg', alt: 'Sector performance heatmap for NSE and BSE', width: 375, height: 862 },
+      { src: '/projects/bullforce/add-funds.jpg', alt: 'Add funds with net banking, UPI, Google Pay and PhonePe', width: 400, height: 866 },
+      { src: '/projects/bullforce/link-bank.jpg', alt: 'Link bank account with a one-rupee verification', width: 400, height: 866 },
+      { src: '/projects/bullforce/photo-identity.jpg', alt: 'Onboarding: photo identity check with face match and liveness scores', width: 375, height: 812 },
+      { src: '/projects/bullforce/signature.jpg', alt: 'Onboarding: signature capture', width: 375, height: 812 },
+      { src: '/projects/bullforce/two-factor.jpg', alt: 'Prompt to enable two-factor authentication', width: 400, height: 866 },
+    ],
+    highlights: [
+      { icon: 'layers', title: 'Modular-first architecture', text: 'An enterprise mobile system designed with a modular-first architecture.' },
+      { icon: 'palette', title: 'Dynamic theme and services', text: 'The theme and the services are set up dynamically through an effective Firebase configuration.' },
+      { icon: 'split', title: 'Onboarding and trading together', text: 'User onboarding and trading features come together in one app.' },
+      { icon: 'plug', title: 'Middleware-driven onboarding', text: 'Onboarding runs on a middleware layer, so third-party services can change dynamically without affecting the user interface or the onboarding steps.' },
+      { icon: 'fingerprint', title: 'Complete digital onboarding', text: 'Aadhaar, PAN, bank and DigiLocker verification, photo identity, DIS details, nominees and signature, ending in a demat account.' },
+      { icon: 'radio', title: 'Multiple live sockets', text: 'Several socket registrations and subscriptions power favourite watchlist stocks, buy-sell status, holdings, positions and scanners.' },
+      { icon: 'package', title: 'In-house Flutter SDK for F&O', text: 'The futures and options screen for live prices and call-put trading runs on plugins developed in-house as a Flutter SDK, provided inside the app and initialised with one click, with real-time updates without delay.' },
+      { icon: 'zap', title: 'Funds and payments', text: 'Add funds with net banking, UPI, Google Pay and PhonePe, alongside UPI, net banking, SIP and SWP workflows.' },
+    ],
+    flow: {
+      title: 'Onboarding journey',
+      summary: 'Every step runs on the middleware, so the services behind it can change without touching the screens or the steps.',
+      steps: ['Aadhaar verification', 'PAN verification', 'Bank verification', 'DigiLocker verification', 'Photo identity verification', 'DIS details', 'Add nominees', 'Signature', 'Demat account created'],
+    },
+    architecture: {
+      title: 'How it fits together',
+      summary: 'From the Flutter app down to the middleware and the services behind it, in layers.',
+      layers: [
+        { label: 'Flutter app', note: 'Modular-first architecture', tone: 'blue', items: ['Dynamic theme', 'Services set up through Firebase config', 'Onboarding and trading in one app'] },
+        { label: 'User onboarding', note: 'Runs on the middleware', tone: 'cyan', items: ['Verification steps', 'Photo identity and signature', 'DIS details and nominees', 'Demat account'] },
+        { label: 'Trading features', tone: 'green', items: ['Watchlist', 'Buy / Sell', 'Holdings', 'Positions', 'Scanners', 'Add funds'] },
+        { label: 'Real-time socket channels', note: 'Multiple registrations and subscriptions', tone: 'amber', items: ['Favourite watchlist stocks', 'Buy-sell status', 'Holdings', 'Positions', 'Scanners'] },
+        { label: 'Futures and options', note: 'In-house Flutter SDK', tone: 'amber', items: ['Initialised with one click', 'Live prices', 'Call-put trading', 'Real-time updates'] },
+        { label: 'Middleware and services', note: '.NET middleware, MySQL', tone: 'slate', items: ['Third-party services change dynamically', 'User interface unaffected'] },
+      ],
+    },
   },
   {
     slug: 'spark-irish',

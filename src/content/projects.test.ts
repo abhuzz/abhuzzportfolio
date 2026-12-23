@@ -53,9 +53,9 @@ describe('projects', () => {
     }
   });
 
-  it('features exactly one project, and XTS is it', () => {
+  it('features the two fintech projects, XTS first', () => {
     const featured = projects.filter(p => p.featured);
-    expect(featured.map(p => p.slug)).toEqual(['xtsapp']);
+    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce']);
   });
 
   it('gives XTS its screenshots, highlights and architecture', () => {
@@ -67,6 +67,22 @@ describe('projects', () => {
     expect(layers.length).toBeGreaterThanOrEqual(5);
     for (const layer of layers) expect(layer.items.length).toBeGreaterThan(0);
     expect(new Set(layers.map(l => l.label)).size).toBe(layers.length);
+  });
+
+  it('gives BullForce its screenshots, highlights, onboarding journey and architecture', () => {
+    const bull = findProject('bullforce')!;
+    expect(bull.screenshots).toHaveLength(9);
+    expect(bull.highlights!.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(bull.highlights!.map(h => h.title)).size).toBe(bull.highlights!.length);
+    expect(bull.flow!.steps).toHaveLength(9);
+    expect(bull.flow!.steps[bull.flow!.steps.length - 1]).toMatch(/demat/i);
+    expect(bull.architecture!.layers.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('links BullForce to both stores', () => {
+    const bull = findProject('bullforce')!;
+    expect(bull.appStore).toBe('https://apps.apple.com/in/app/bullforce/id6473841422');
+    expect(bull.playStore).toContain('play.google.com/store/apps/details?id=com.bullforce.xts');
   });
 });
 
