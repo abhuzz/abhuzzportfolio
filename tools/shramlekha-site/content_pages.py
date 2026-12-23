@@ -533,7 +533,7 @@ Tell us your phone model, the app version (shown in Settings) and what happened.
     "faq": [
         ("A worker's balance looks wrong.", "Open the worker and check the month calendar and entries. Every change is kept in the change history, so you can see what changed and when."),
         ("How do I change the language?", "Open Settings and choose Language. The app, slips and reports switch to English, Hindi or Gujarati."),
-        ("How do I delete my data?", "Delete the projects in the app, or delete the app to remove everything on the phone. If you used Team, write to us and we will delete your team account."),
+        ("How do I delete my data?", "Delete the projects in the app, or delete the app to remove everything on the phone. If you created an account, delete it in the app under Settings › Team › Delete account, or write to us and we will delete it."),
     ],
     "related": [R_HOME, ("Privacy Policy", f"{B}/privacy/"), ("Terms of Use", f"{B}/terms/"), ("Guides", f"{B}/guides/")],
 }
