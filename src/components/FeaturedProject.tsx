@@ -2,11 +2,9 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { projects } from '../content/projects';
+import type { Project } from '../content/projects';
 
-// A teaser on the Home page for the project marked `featured` in the project data.
-const FeaturedProject = () => {
-  const project = projects.find(p => p.featured);
-  if (!project) return null;
+const Teaser = ({ project }: { project: Project }) => {
   const shots = (project.screenshots ?? []).slice(0, 3);
   const points = (project.highlights ?? []).slice(0, 3);
 
@@ -24,7 +22,7 @@ const FeaturedProject = () => {
           </ul>
         )}
         <Link to={`/projects/${project.slug}`} className="btn btn-primary" viewTransition>
-          See the project <ArrowRight size={16} aria-hidden="true" />
+          See {project.title} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
       {shots.length > 0 && (
@@ -35,6 +33,19 @@ const FeaturedProject = () => {
         </div>
       )}
     </GlassCard>
+  );
+};
+
+// Teasers on the Home page for every project marked `featured` in the project data.
+const FeaturedProject = () => {
+  const featured = projects.filter(p => p.featured);
+  if (featured.length === 0) return null;
+  return (
+    <>
+      {featured.map(project => (
+        <Teaser key={project.slug} project={project} />
+      ))}
+    </>
   );
 };
 

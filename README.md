@@ -77,7 +77,7 @@ Text and data live in `src/content/`, so most changes don't touch any page code.
 
 | To change | Edit |
 |---|---|
-| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. |
+| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. Optional fields make a richer page: `screenshots`, `highlights` (icon cards), `flow` (a numbered journey, such as onboarding), `architecture` (a layered diagram), `appStore` and `playStore` (store badges), and `featured: true` (a wide card first on Projects and a teaser on Home; XTS and BullForce are featured). |
 | Jobs | `src/content/experience.ts` (the earliest start date sets "years of experience") |
 | Skills | `src/content/skills.ts` |
 | Learning resources | `src/content/contributions.ts` (newest first; `topics` feed the topic filter) |
@@ -160,6 +160,8 @@ page renders must give the same result on the server and in the browser: no `win
 
 ### Images
 
+Project screenshots live in `public/projects/<project>/`. Keep them near the size they are shown (about 400 px wide); a very tall full-page capture should be cut at phone-screen height.
+
 Keep pictures close to the size they're shown at. The favicon is a 48 px copy (`favicon-48.png`) and the
 home picture a 560 px copy (`spaceprofile-560.png`); the full-size originals stay in `public/` for the
 share preview and other uses. Contribution pictures are 280 px copies (`*-280.png`, twice the 140 px they
@@ -182,6 +184,13 @@ Google Chrome; CI installs Playwright's Chromium.
 
 Lighthouse runs on all six pages plus a project page and fails the PR if performance drops below 0.6, accessibility below
 0.9, or best practices or SEO below 0.95. Reports are uploaded as a `test-reports` artifact.
+
+## The portfolio PDF
+
+`public/Portfolio_Abhay_Korat.pdf` is linked from the Projects page and is a Pages export. Its cover and pages 3 and 4
+are the original export; page 2 (projects list) and the last two pages (featured XTS and BullForce) were rebuilt as HTML
+with the same fonts and spliced in, so the page numbers in the footers still run in order. If a project changes, update the
+matching entry on page 2 and its featured page, and keep the links intact.
 
 ## Deployment
 

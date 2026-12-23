@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight, Award, Download, ExternalLink } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import AppStoreBadge from '../components/AppStoreBadge';
+import PlayStoreBadge from '../components/PlayStoreBadge';
 import AppStoreInfo from '../components/AppStoreInfo';
 import GithubActivity from '../components/GithubActivity';
 import FilterChips from '../components/FilterChips';
@@ -108,7 +109,12 @@ const ProjectsPage = () => {
                   {moreFeatures > 0 && <p className="project-more">+{moreFeatures} more on the project page</p>}
                 </div>
                 <AppStoreInfo url={project.appStore ?? project.link} />
-                {project.appStore && <AppStoreBadge href={project.appStore} appName={project.title} />}
+                {(project.appStore || project.playStore) && (
+                  <div className="store-badges">
+                    {project.appStore && <AppStoreBadge href={project.appStore} appName={project.title} />}
+                    {project.playStore && <PlayStoreBadge href={project.playStore} appName={project.title} />}
+                  </div>
+                )}
                 <div className="project-tags">
                   {project.tags.map(tag => (
                     <span key={tag} className="project-tag">{tag}</span>

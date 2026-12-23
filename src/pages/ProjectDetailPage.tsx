@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Award, ExternalLink } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import AppStoreBadge from '../components/AppStoreBadge';
+import PlayStoreBadge from '../components/PlayStoreBadge';
+import FlowSteps from '../components/FlowSteps';
 import ProjectStatusBadge from '../components/ProjectStatusBadge';
 import ProjectHighlights from '../components/ProjectHighlights';
 import ArchitectureDiagram from '../components/ArchitectureDiagram';
@@ -47,7 +49,7 @@ const ProjectDetailPage = () => {
           ))}
         </div>
 
-        {(project.link || project.appStore) && (
+        {(project.link || project.appStore || project.playStore) && (
           <div className="project-detail-actions">
             {project.link && (
               <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -55,6 +57,7 @@ const ProjectDetailPage = () => {
               </a>
             )}
             {project.appStore && <AppStoreBadge href={project.appStore} appName={project.title} />}
+            {project.playStore && <PlayStoreBadge href={project.playStore} appName={project.title} />}
           </div>
         )}
       </GlassCard>
@@ -78,6 +81,13 @@ const ProjectDetailPage = () => {
           <h2 id="highlights-title" className="section-title">Highlights</h2>
           <ProjectHighlights highlights={project.highlights} />
         </section>
+      )}
+
+      {project.flow && (
+        <GlassCard className="project-detail-section">
+          <h2 className="section-title">{project.flow.title}</h2>
+          <FlowSteps flow={project.flow} />
+        </GlassCard>
       )}
 
       {project.architecture && (
