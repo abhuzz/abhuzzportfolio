@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL_DOMAINS, findProject, projects, relatedProjects, stacksOf } from './projects';
 import { toSlug } from '../hooks/useFilterParam';
@@ -39,4 +41,32 @@ describe('projects', () => {
     expect(toSlug('Swift / iOS')).toBe('swift-ios');
     expect(toSlug('XR & Computer Vision')).toBe('xr-computer-vision');
   });
+
+  it('points every screenshot at a file that exists, with real dimensions', () => {
+    for (const p of projects) {
+      for (const shot of p.screenshots ?? []) {
+        expect(existsSync(`public${shot.src}`), `${p.slug}: ${shot.src}`).toBe(true);
+        expect(shot.width).toBeGreaterThan(0);
+        expect(shot.height).toBeGreaterThan(0);
+        expect(shot.alt.length).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it('features exactly one project, and XTS is it', () => {
+    const featured = projects.filter(p => p.featured);
+    expect(featured.map(p => p.slug)).toEqual(['xtsapp']);
+  });
+
+  it('gives XTS its screenshots, highlights and architecture', () => {
+    const xts = findProject('xtsapp')!;
+    expect(xts.screenshots).toHaveLength(4);
+    expect(xts.highlights!.length).toBeGreaterThanOrEqual(7);
+    expect(new Set(xts.highlights!.map(h => h.title)).size).toBe(xts.highlights!.length);
+    const layers = xts.architecture!.layers;
+    expect(layers.length).toBeGreaterThanOrEqual(5);
+    for (const layer of layers) expect(layer.items.length).toBeGreaterThan(0);
+    expect(new Set(layers.map(l => l.label)).size).toBe(layers.length);
+  });
 });
+

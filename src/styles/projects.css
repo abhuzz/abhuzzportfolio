@@ -1,7 +1,13 @@
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
   gap: 2rem;
+}
+
+/* Without this, a card with a wide child (the featured screenshot row) widens
+   its whole column instead of scrolling. */
+.projects-grid > * {
+  min-width: 0;
 }
 
 .project-card {

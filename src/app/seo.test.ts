@@ -61,5 +61,12 @@ describe('seo', () => {
   it('treats an unknown project as page not found', () => {
     expect(headFor('/projects/no-such-app')).toMatchObject({ noindex: true });
   });
+
+  it('gives the XTS page a breadcrumb but no app-store data', () => {
+    const tags = renderHeadTags('/projects/xtsapp');
+    expect(headFor('/projects/xtsapp').title).toBe('XTSApp | Abhay Korat');
+    expect(tags).toContain('"@type":"BreadcrumbList"');
+    expect(tags).not.toContain('MobileApplication');
+  });
 });
 

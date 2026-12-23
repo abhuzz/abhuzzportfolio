@@ -24,7 +24,10 @@ const ProjectsPage = () => {
 
   const matchesStack = (p: Project) => !stack || stacksOf(p).includes(stack);
   const matchesDomain = (p: Project) => !domain || p.domains.includes(domain);
-  const visible = projects.filter(p => matchesStack(p) && matchesDomain(p));
+  // Featured projects come first; the rest keep their order.
+  const visible = projects
+    .filter(p => matchesStack(p) && matchesDomain(p))
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
   // Each group's counts respect the other group's choice.
   const byDomain = projects.filter(matchesDomain);
@@ -64,13 +67,14 @@ const ProjectsPage = () => {
           {visible.map(project => {
             const moreFeatures = project.features.length - FEATURES_ON_CARD;
             return (
-              <GlassCard key={project.slug} hover className="project-card">
+              <GlassCard key={project.slug} hover className={`project-card ${project.featured ? 'project-card-featured' : ''}`}>
                 <div className="project-header">
                   <div className="project-title-row">
                     <h2 className="project-title">
                       <Link to={`/projects/${project.slug}`} className="project-title-link" viewTransition>{project.title}</Link>
                     </h2>
                     {project.status && <ProjectStatusBadge status={project.status} />}
+                    {project.featured && <span className="status-badge status-featured">Featured</span>}
                   </div>
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-view">
@@ -85,6 +89,15 @@ const ProjectsPage = () => {
                   )}
                 </div>
                 <p className="project-description">{project.description}</p>
+                {project.featured && project.screenshots && (
+                  <ul className="featured-shots" tabIndex={0} aria-label={`${project.title} screenshots, scroll sideways`}>
+                    {project.screenshots.map(shot => (
+                      <li key={shot.src}>
+                        <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="project-features">
                   <h3>Key Features:</h3>
                   <ul>

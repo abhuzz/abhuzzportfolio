@@ -18,6 +18,31 @@ export interface Screenshot {
   height: number;
 }
 
+export type HighlightIcon = 'layers' | 'shield' | 'building' | 'split' | 'palette' | 'radio' | 'activity';
+
+// One point in a project's "Highlights" section: an icon, a short title and a sentence.
+export interface Highlight {
+  icon: HighlightIcon;
+  title: string;
+  text: string;
+}
+
+export type LayerTone = 'blue' | 'cyan' | 'green' | 'amber' | 'slate';
+
+// One layer of the architecture diagram, drawn top to bottom.
+export interface ArchitectureLayer {
+  label: string;
+  note?: string;
+  tone: LayerTone;
+  items: string[];
+}
+
+export interface Architecture {
+  title: string;
+  summary: string;
+  layers: ArchitectureLayer[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -30,6 +55,10 @@ export interface Project {
   link?: string;
   appStore?: string;
   screenshots?: Screenshot[];
+  /** Shown first on the Projects page, as a wide card, and as a teaser on Home. */
+  featured?: boolean;
+  highlights?: Highlight[];
+  architecture?: Architecture;
 }
 
 export const projects: Project[] = [
@@ -129,15 +158,49 @@ export const projects: Project[] = [
     slug: 'xtsapp',
     title: 'XTSApp',
     domains: ['Fintech'],
-    description: 'Enterprise trading platform with dynamic theming, white-label branding, and real-time market feeds via multiple socket channels.',
+    featured: true,
+    description: 'Enterprise white-label trading platform for brokers: one mobile codebase that onboards a new broker quickly, switches features on and off by authorisation, and streams live prices, orders, holdings and positions over multiple socket channels.',
     features: [
-      'Buy/Sell engine with portfolio management and watchlist',
-      'Real-time order updates with streaming mechanisms',
-      'Encrypted local storage + secure session management',
-      'Advanced charting and holdings/positions tracking'
+      'Enterprise mobile system architecture, built for many brokers on one codebase',
+      'Features switch on or off dynamically, based on each user\'s authorisation',
+      'White-label solution with quick broker onboarding',
+      'User onboarding and trading kept apart as logical flavors, each with its own features',
+      'Dynamic appearance set up through a modular Firebase configuration',
+      'Multiple socket registrations and subscriptions for favourite watchlist stocks, buy-sell status, holdings, positions and scanners',
+      'Futures and options on separate, individual sockets: real-time updates for many instrument IDs behind a filter-based screen, for live prices and call-put trading',
+      'Buy/sell engine, charting, and holdings and positions tracking',
+      'Encrypted local storage and secure session management'
     ],
-    tags: ['Flutter', '.NET', 'MySQL', 'Sockets', 'Firebase', 'Clean Architecture', 'BLoC'],
-    link: 'https://symphonyfintech.com/xts/'
+    tags: ['Flutter', '.NET', 'MySQL', 'Sockets', 'Firebase', 'Clean Architecture', 'BLoC', 'White-label', 'Flavors', 'Feature Flags'],
+    highlight: 'Enterprise · White-label · Real-time',
+    link: 'https://symphonyfintech.com/xts/',
+    screenshots: [
+      { src: '/projects/xts/watchlist.png', alt: 'Watchlist of NIFTY 50 stocks with live prices and changes', width: 246, height: 455 },
+      { src: '/projects/xts/market-depth.png', alt: 'Market depth: best five buy and sell prices, last traded price and day range', width: 254, height: 451 },
+      { src: '/projects/xts/chart.png', alt: 'Interactive candlestick chart with drawing tools', width: 368, height: 418 },
+      { src: '/projects/xts/dashboard.png', alt: 'Dashboard with net holdings, asset allocation and position summary', width: 103, height: 204 },
+    ],
+    highlights: [
+      { icon: 'layers', title: 'Enterprise mobile architecture', text: 'Enterprise mobile system architecture, designed for a platform that many brokers build on.' },
+      { icon: 'shield', title: 'Authorisation-based features', text: 'Features switch on or off dynamically, depending on what each user is authorised to use.' },
+      { icon: 'building', title: 'White-label, quick onboarding', text: 'One solution serves many brokers, and a new broker can be onboarded quickly.' },
+      { icon: 'split', title: 'Separate flavors', text: 'User onboarding and trading are separate functional features, kept apart through logical flavors.' },
+      { icon: 'palette', title: 'Dynamic appearance', text: 'Each broker\'s look is set up dynamically through a modular Firebase configuration.' },
+      { icon: 'radio', title: 'Multiple live sockets', text: 'Several socket registrations and subscriptions power favourite watchlist stocks, buy-sell status, holdings, positions and scanners.' },
+      { icon: 'activity', title: 'Live futures and options', text: 'Futures and options run on their own sockets and update in real time for many instrument IDs, with a filter-based screen for live prices and call-put trading.' },
+    ],
+    architecture: {
+      title: 'How it fits together',
+      summary: 'From each broker\'s brand down to the live market data, in layers.',
+      layers: [
+        { label: 'Broker brands', note: 'One white-label codebase', tone: 'blue', items: ['Quick broker onboarding', 'Dynamic appearance (modular Firebase config)', 'Features on or off by authorisation'] },
+        { label: 'Flavors', note: 'Logical separation', tone: 'cyan', items: ['User onboarding', 'Trading'] },
+        { label: 'Trading features', tone: 'green', items: ['Watchlist', 'Buy / Sell', 'Charts', 'Holdings', 'Positions', 'Scanners'] },
+        { label: 'Real-time socket channels', note: 'Multiple registrations and subscriptions', tone: 'amber', items: ['Favourite watchlist stocks', 'Buy-sell status', 'Holdings', 'Positions', 'Scanners'] },
+        { label: 'Futures and options', note: 'Separate, individual sockets', tone: 'amber', items: ['Many instrument IDs per update', 'Filter-based screen', 'Live prices', 'Call-put trading'] },
+        { label: 'XTS trading platform', note: 'Backend services', tone: 'slate', items: ['Live prices', 'Orders and trades', 'Holdings and positions'] },
+      ],
+    },
   },
   {
     slug: 'bullforce',

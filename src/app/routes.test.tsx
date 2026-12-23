@@ -87,5 +87,36 @@ describe('routes', () => {
     await user.keyboard('{Enter}');
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects/lekhasheet'));
   });
+
+  it('shows the XTS highlights and architecture diagram', () => {
+    renderAt('/projects/xtsapp');
+    expect(screen.getByRole('heading', { level: 2, name: 'Highlights' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Authorisation-based features' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'How it fits together' })).toBeInTheDocument();
+    const layers = screen.getAllByRole('heading', { level: 3 }).filter(h => h.classList.contains('architecture-label'));
+    expect(layers.map(h => h.textContent)).toEqual(expect.arrayContaining(['Broker brands', 'Real-time socket channels', 'Futures and options']));
+    expect(screen.getAllByRole('img').filter(img => img.getAttribute('src')?.startsWith('/projects/xts/'))).toHaveLength(4);
+  });
+
+  it('does not show highlights or a diagram on a project without them', () => {
+    renderAt('/projects/lekhasheet');
+    expect(screen.queryByRole('heading', { name: 'Highlights' })).not.toBeInTheDocument();
+    expect(document.querySelector('.architecture')).toBeNull();
+  });
+
+  it('puts the featured project first on the Projects page, wide, with its screenshots', () => {
+    renderAt('/projects');
+    const first = document.querySelector('.project-card .project-title');
+    expect(first?.textContent).toBe('XTSApp');
+    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(1);
+    expect(screen.getByText('Featured')).toBeInTheDocument();
+    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4);
+  });
+
+  it('teases the featured project on Home and links to it', () => {
+    renderAt('/');
+    expect(screen.getByText('Featured project')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /See the project/ })).toHaveAttribute('href', '/projects/xtsapp');
+  });
 });
 

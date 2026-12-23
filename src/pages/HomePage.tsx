@@ -3,6 +3,7 @@ import { Code, Zap, Camera, Briefcase, Award, Users, Rocket, Download } from 'lu
 import GlassCard from '../components/GlassCard';
 import Tag from '../components/Tag';
 import StatCard from '../components/StatCard';
+import FeaturedProject from '../components/FeaturedProject';
 import { YEARS_OF_EXPERIENCE } from '../content/stats';
 
 const HomePage = () => (
@@ -62,6 +63,8 @@ const HomePage = () => (
         </a>
       </div>
     </GlassCard>
+
+    <FeaturedProject />
   </div>
 );
 
