@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Award, ExternalLink } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import AppStoreBadge from '../components/AppStoreBadge';
 import ProjectStatusBadge from '../components/ProjectStatusBadge';
+import ProjectHighlights from '../components/ProjectHighlights';
+import ArchitectureDiagram from '../components/ArchitectureDiagram';
 import NotFoundPage from './NotFoundPage';
 import { findProject, projects, relatedProjects, stacksOf } from '../content/projects';
 import { toSlug } from '../hooks/useFilterParam';
@@ -62,12 +64,26 @@ const ProjectDetailPage = () => {
           <h2 className="section-title">Screens</h2>
           <div className="screenshot-strip" tabIndex={0} aria-label={`${project.title} screenshots, scroll sideways`}>
             {project.screenshots.map(shot => (
-              <figure key={shot.src} className="screenshot">
+              <figure key={shot.src} className="screenshot" style={{ flexBasis: `${Math.min(shot.width, shot.height > shot.width ? 200 : 300)}px` }}>
                 <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
                 <figcaption>{shot.alt}</figcaption>
               </figure>
             ))}
           </div>
+        </GlassCard>
+      )}
+
+      {project.highlights && project.highlights.length > 0 && (
+        <section className="project-detail-section" aria-labelledby="highlights-title">
+          <h2 id="highlights-title" className="section-title">Highlights</h2>
+          <ProjectHighlights highlights={project.highlights} />
+        </section>
+      )}
+
+      {project.architecture && (
+        <GlassCard className="project-detail-section">
+          <h2 className="section-title">{project.architecture.title}</h2>
+          <ArchitectureDiagram architecture={project.architecture} />
         </GlassCard>
       )}
 

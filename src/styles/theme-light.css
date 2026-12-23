@@ -241,3 +241,38 @@ html[data-theme='light'] .github-repo {
 html[data-theme='light'] .app-store-rating {
   color: #b45309;
 }
+
+/* ---------- Project showcase: highlights, architecture, featured ---------- */
+html[data-theme='light'] .architecture-items li {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(var(--tone-rgb), 0.5);
+}
+
+html[data-theme='light'] .architecture-layer {
+  background: linear-gradient(135deg, rgba(var(--tone-rgb), 0.12), rgba(255, 255, 255, 0.5));
+}
+
+html[data-theme='light'] .highlight-icon {
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+}
+
+html[data-theme='light'] .status-featured {
+  color: #854d0e;
+  background: rgba(250, 204, 21, 0.25);
+}
+
+html[data-theme='light'] .featured-points li {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: var(--color-text-soft);
+}
+
+html[data-theme='light'] .featured-shots img,
+html[data-theme='light'] .featured-teaser-shots img {
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme='light'] .featured-kicker {
+  color: var(--color-accent);
+}

@@ -37,7 +37,10 @@
     .stat-card,
     .service-card,
     .github-repo,
-    .related-card {
+    .related-card,
+    .highlight-card,
+    .architecture-layer,
+    .featured-teaser {
       animation: reveal-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
