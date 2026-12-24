@@ -22,6 +22,11 @@ export interface Screenshot {
 }
 
 export type HighlightIcon =
+  | 'camera'
+  | 'ruler'
+  | 'cpu'
+  | 'checkCircle'
+  | 'target'
   | 'layers'
   | 'shield'
   | 'building'
@@ -41,6 +46,15 @@ export type HighlightIcon =
   | 'message'
   | 'clipboard'
   | 'lock';
+
+// A drawing or chart with a caption, shown in a "Results" section on the project page.
+export interface Figure {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+}
 
 // One point in a project's "Highlights" section: an icon, a short title and a sentence.
 export interface Highlight {
@@ -90,6 +104,9 @@ export interface Project {
   highlights?: Highlight[];
   architecture?: Architecture;
   flow?: Flow;
+  figures?: Figure[];
+  /** A short honest note shown under the description, for example that a prototype is not a medical device. */
+  notice?: string;
 }
 
 export const projects: Project[] = [
@@ -147,24 +164,6 @@ export const projects: Project[] = [
       { src: '/ShramlekhaApp/assets/shots/08_money.jpg', alt: 'Money in and out', width: 600, height: 1303 },
       { src: '/ShramlekhaApp/assets/shots/09_payroll.jpg', alt: 'Month-end payroll', width: 600, height: 1303 },
     ]
-  },
-  {
-    slug: 'surginav-xr',
-    title: 'SurgiNav XR',
-    domains: ['XR & Computer Vision'],
-    status: 'Prototype',
-    description: 'Native Android engineering prototype for wearable-style navigation and real-time 3D visualization: camera and motion sensors, native C++ computer vision, spatial transforms and OpenGL rendering in a modular Clean Architecture. Simulation only, with synthetic data. Not a medical device and not for clinical use.',
-    features: [
-      'Camera2 pipeline with bounded frame buffers and latest-frame-wins processing, plus SensorManager acquisition and simulators',
-      'C++17 engine over JNI/NDK with OpenCV: ArUco marker detection, pose estimation and chessboard camera calibration',
-      'OpenGL ES 3.0 visualization with coordinate axes, reference grid, synthetic instrument and trajectory',
-      'Event-driven session and procedure state machines with Room persistence, audit trail and process-death recovery',
-      'Multi-module Gradle build with convention plugins, enforced module boundaries and Hilt dependency injection',
-      'Diagnostics console with performance metrics, structured logs and sanitized JSON export',
-      'JUnit, GoogleTest and Compose UI tests; simulated end-to-end flow verified on 32-bit and 64-bit Android phones'
-    ],
-    tags: ['Kotlin', 'Java', 'C++', 'Jetpack Compose', 'Camera2', 'SensorManager', 'JNI/NDK', 'CMake', 'OpenCV', 'OpenGL ES 3.0', 'Hilt', 'Room', 'Coroutines', 'Clean Architecture', 'GoogleTest'],
-    highlight: 'Android · Engineering Prototype'
   },
   {
     slug: 'lekhasheet',
@@ -295,6 +294,61 @@ export const projects: Project[] = [
         { label: 'Middleware and services', note: '.NET middleware, MySQL', tone: 'slate', items: ['Third-party services change dynamically', 'User interface unaffected'] },
       ],
     },
+  },
+  {
+    slug: 'surginav-xr',
+    title: 'SurgiNav XR',
+    domains: ['Healthcare', 'XR & Computer Vision'],
+    status: 'Prototype',
+    featured: true,
+    notice: 'Engineering experiment, not a medical device and not for clinical use. Simulation and volunteer validation only.',
+    description: 'Healthcare computer-vision prototype for Android: the phone camera finds 33 body points on the device, reports the angle at eight joints live, and records a timed knee hold next to a goniometer reading so the measurement error can be worked out. It runs fully on the phone, and it sits on a wider navigation stack of native C++ vision, spatial transforms and OpenGL rendering.',
+    features: [
+      'Live camera pipeline with a 33-point body skeleton and eight joint angles (elbows, shoulders, hips, knees) at about 30 frames per second on a Galaxy M36',
+      'Timed capture: five-second countdown, beep, five-second hold, beep; about 150 frames with 10% trimmed from each end, then mean and spread',
+      'Goniometer before and after readings, with a 2 degree drift check that asks for a repeat if the pose moved',
+      'Capture refuses to start when a field is empty or the chosen leg is not fully visible',
+      'CSV rows, a snapshot with the skeleton drawn, and the after reading saved for analysis; nothing leaves the phone',
+      'Camera2 pipeline with bounded frame buffers and latest-frame-wins processing, plus SensorManager acquisition and simulators',
+      'C++17 engine over JNI/NDK with OpenCV: ArUco marker detection, pose estimation and chessboard camera calibration',
+      'OpenGL ES 3.0 visualization, event-driven session and procedure state machines with Room persistence and audit trail',
+      'Multi-module Gradle build with convention plugins, Hilt dependency injection, and a diagnostics console with sanitized JSON export',
+      '18 JUnit tests for angle maths, trimmed statistics, input parsing, the drift rule and the CSV format, plus GoogleTest and Compose UI tests'
+    ],
+    tags: ['Kotlin', 'Java', 'C++', 'Jetpack Compose', 'Camera2', 'CameraX', 'Google ML Kit', 'Pose Estimation', 'SensorManager', 'JNI/NDK', 'CMake', 'OpenCV', 'OpenGL ES 3.0', 'Hilt', 'Room', 'Coroutines', 'Clean Architecture', 'GoogleTest'],
+    highlight: 'Healthcare · On-device pose estimation · Android',
+    screenshots: [
+      { src: '/projects/surginav-xr/screen.svg', alt: 'Drawing of the app screen with its seven parts numbered: status line, skeleton overlay, joint angles, session fields, capture, after reading and result line', width: 360, height: 740 },
+    ],
+    highlights: [
+      { icon: 'camera', title: '33 body points, on the phone', text: 'Google ML Kit finds the skeleton on the device from the back camera, with a confidence for every point. No picture leaves the phone.' },
+      { icon: 'activity', title: 'Eight joint angles live', text: 'The interior angle at both elbows, shoulders, hips and knees, at about 30 frames per second and 20–37 ms per frame on a Galaxy M36.' },
+      { icon: 'ruler', title: 'Checked against a goniometer', text: 'A timed hold records the knee next to a goniometer reading before and after, and flags the take if the pose moved by more than 2 degrees.' },
+      { icon: 'shield', title: 'Honest guard rails', text: 'It refuses to capture with missing input or a leg that is not fully visible, and it is labelled as not for clinical use on screen.' },
+      { icon: 'cpu', title: 'Native vision engine', text: 'A C++17 engine over JNI/NDK with OpenCV handles marker detection, pose estimation and camera calibration for the wider navigation stack.' },
+      { icon: 'layers', title: 'Clean, modular build', text: 'Multi-module Gradle with convention plugins and enforced boundaries, Hilt injection, event-driven state machines and Room persistence.' },
+      { icon: 'checkCircle', title: 'Tested', text: '18 unit tests pass, and the simulated flow was verified on both 32-bit and 64-bit Android phones.' },
+      { icon: 'target', title: 'Results shared as they are', text: 'Two volunteers so far: knee errors of -2.8° and +0.8° against the goniometer at 90°. Too few to call an accuracy figure.' },
+    ],
+    flow: {
+      title: 'How a measurement happens',
+      summary: 'From camera frame to a file, all on the phone. Files are read off over a cable or the local network when the data is analysed.',
+      steps: ['Camera: CameraX, about 30 upright frames a second', 'Pose model: ML Kit finds 33 points with confidence', 'Angle maths: interior angle from three points, in 2D', 'Timed hold: about 150 frames, 10% trimmed, mean and spread', 'Files: CSV rows, skeleton snapshot, after reading'],
+    },
+    architecture: {
+      title: 'What is inside the project',
+      summary: 'The validation app on top, and the navigation prototype it grew from underneath.',
+      layers: [
+        { label: 'Validation app', note: 'Android, runs fully on the phone', tone: 'blue', items: ['Live status line', 'Skeleton overlay', 'Joint angles', 'Session fields', 'Capture and after reading', 'Result line'] },
+        { label: 'Measurement', tone: 'cyan', items: ['CameraX frames', 'ML Kit pose model', 'Angle maths', 'Timed hold with trimmed mean', '2° drift rule'] },
+        { label: 'Navigation prototype', note: 'Simulation only, synthetic data', tone: 'green', items: ['Camera2 pipeline', 'SensorManager and simulators', 'Procedure state machines', 'Room audit trail', 'Diagnostics console'] },
+        { label: 'Native engine', note: 'C++17 over JNI/NDK', tone: 'amber', items: ['OpenCV', 'ArUco marker detection', 'Pose estimation', 'Camera calibration', 'OpenGL ES 3.0 view'] },
+        { label: 'Build and tests', tone: 'slate', items: ['Multi-module Gradle', 'Convention plugins', 'Hilt', '18 JUnit tests', 'GoogleTest', 'Compose UI tests'] },
+      ],
+    },
+    figures: [
+      { src: '/projects/surginav-xr/error-chart.svg', alt: 'Bar chart of six knee measurement errors against a goniometer, in degrees', width: 760, height: 296, caption: 'Knee error against a goniometer (app minus goniometer). Teal: validation build, one take per volunteer (−2.8° and +0.8°). Grey: early spike, straight leg. Amber: early spike with the goniometer left in view, which hides the joint, so those two takes are not an accuracy figure. The shaded bands mark 5° and 10°.' },
+    ],
   },
   {
     slug: 'spark-irish',

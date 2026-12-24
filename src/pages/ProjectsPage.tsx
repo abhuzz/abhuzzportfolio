@@ -90,6 +90,7 @@ const ProjectsPage = () => {
                   )}
                 </div>
                 <p className="project-description">{project.description}</p>
+                {project.notice && <p className="project-notice" role="note">{project.notice}</p>}
                 {project.featured && project.screenshots && (
                   <ul className="featured-shots" tabIndex={0} aria-label={`${project.title} screenshots, scroll sideways`}>
                     {project.screenshots.map(shot => (

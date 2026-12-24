@@ -104,13 +104,13 @@ describe('routes', () => {
     expect(document.querySelector('.architecture')).toBeNull();
   });
 
-  it('puts the three featured projects first on the Projects page, wide, with their screenshots', () => {
+  it('puts the four featured projects first on the Projects page, wide, with their screenshots', () => {
     renderAt('/projects');
     const titles = [...document.querySelectorAll('.project-card .project-title')].map(h => h.textContent);
-    expect(titles.slice(0, 3)).toEqual(['XTSApp', 'BullForce', 'AlleyData']);
-    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(3);
-    expect(screen.getAllByText('Featured')).toHaveLength(3);
-    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9 + 8);
+    expect(titles.slice(0, 4)).toEqual(['XTSApp', 'BullForce', 'SurgiNav XR', 'AlleyData']);
+    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(4);
+    expect(screen.getAllByText('Featured')).toHaveLength(4);
+    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9 + 1 + 8);
   });
 
   it('shows BullForce\'s onboarding journey, diagram and both store links', () => {
@@ -139,15 +139,24 @@ describe('routes', () => {
 
   it('lets you filter the projects by the Healthcare domain', () => {
     renderAt('/projects?domain=healthcare');
-    expect(screen.getByText(/Showing 1 of \d+ projects/)).toBeInTheDocument();
-    expect(document.querySelector('.project-card .project-title')?.textContent).toBe('AlleyData');
+    expect(screen.getByText(/Showing 2 of \d+ projects/)).toBeInTheDocument();
+    const titles = [...document.querySelectorAll('.project-card .project-title')].map(h => h.textContent);
+    expect(titles).toEqual(['SurgiNav XR', 'AlleyData']);
   });
 
   it('teases each featured project on Home and links to it', () => {
     renderAt('/');
-    expect(screen.getAllByText('Featured project')).toHaveLength(3);
+    expect(screen.getAllByText('Featured project')).toHaveLength(4);
     expect(screen.getByRole('link', { name: /See XTSApp/ })).toHaveAttribute('href', '/projects/xtsapp');
     expect(screen.getByRole('link', { name: /See BullForce/ })).toHaveAttribute('href', '/projects/bullforce');
     expect(screen.getByRole('link', { name: /See AlleyData/ })).toHaveAttribute('href', '/projects/alleydata');
+    expect(screen.getByRole('link', { name: /See SurgiNav XR/ })).toHaveAttribute('href', '/projects/surginav-xr');
+  });
+
+  it('shows the SurgiNav XR notice, results chart and measurement steps', () => {
+    renderAt('/projects/surginav-xr');
+    expect(screen.getByRole('note')).toHaveTextContent(/not a medical device/i);
+    expect(screen.getByRole('heading', { level: 2, name: 'Results' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.flow-step')).toHaveLength(5);
   });
 });

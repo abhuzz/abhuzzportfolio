@@ -54,9 +54,9 @@ describe('projects', () => {
     }
   });
 
-  it('features XTS, BullForce and Alley Data, in that order', () => {
+  it('features XTS, BullForce, SurgiNav XR and Alley Data', () => {
     const featured = projects.filter(p => p.featured);
-    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce', 'alleydata']);
+    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce', 'surginav-xr', 'alleydata']);
   });
 
   it('gives XTS its screenshots, highlights and architecture', () => {
@@ -109,5 +109,19 @@ describe('projects', () => {
       }
     }
   });
-});
 
+  it('presents SurgiNav XR as a Healthcare prototype, with an honest notice and its results chart', () => {
+    const nav = findProject('surginav-xr')!;
+    expect(nav.domains).toContain('Healthcare');
+    expect(nav.status).toBe('Prototype');
+    expect(nav.notice).toMatch(/not a medical device/i);
+    expect(nav.flow!.steps).toHaveLength(5);
+    expect(nav.architecture!.layers.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(nav.highlights!.map(h => h.title)).size).toBe(nav.highlights!.length);
+    for (const figure of nav.figures!) expect(existsSync(`public${figure.src}`), figure.src).toBe(true);
+  });
+
+  it('shows only drawings for SurgiNav XR, never volunteers\' photos (the consent note promises they are not published)', () => {
+    for (const shot of findProject('surginav-xr')!.screenshots!) expect(shot.src).toMatch(/\.svg$/);
+  });
+});
