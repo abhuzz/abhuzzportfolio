@@ -28,7 +28,7 @@ const Teaser = ({ project }: { project: Project }) => {
       {shots.length > 0 && (
         <div className="featured-teaser-shots">
           {shots.map(shot => (
-            <img key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <img key={shot.src} src={shot.thumb ?? shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
           ))}
         </div>
       )}

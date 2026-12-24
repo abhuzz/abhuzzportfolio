@@ -14,6 +14,8 @@ export type ProjectStatus = 'Live' | 'Coming soon' | 'Prototype';
 
 export interface Screenshot {
   src: string;
+  /** A small copy for rows where the screenshot is shown narrow (Home teasers, featured cards). */
+  thumb?: string;
   alt: string;
   width: number;
   height: number;
@@ -204,9 +206,9 @@ export const projects: Project[] = [
     highlight: 'Enterprise · White-label · Real-time',
     link: 'https://symphonyfintech.com/xts/',
     screenshots: [
-      { src: '/projects/xts/watchlist.png', alt: 'Watchlist of NIFTY 50 stocks with live prices and changes', width: 246, height: 455 },
-      { src: '/projects/xts/market-depth.png', alt: 'Market depth: best five buy and sell prices, last traded price and day range', width: 254, height: 451 },
-      { src: '/projects/xts/chart.png', alt: 'Interactive candlestick chart with drawing tools', width: 368, height: 418 },
+      { src: '/projects/xts/watchlist.png', thumb: '/projects/xts/thumbs/watchlist.jpg', alt: 'Watchlist of NIFTY 50 stocks with live prices and changes', width: 246, height: 455 },
+      { src: '/projects/xts/market-depth.png', thumb: '/projects/xts/thumbs/market-depth.jpg', alt: 'Market depth: best five buy and sell prices, last traded price and day range', width: 254, height: 451 },
+      { src: '/projects/xts/chart.png', thumb: '/projects/xts/thumbs/chart.jpg', alt: 'Interactive candlestick chart with drawing tools', width: 368, height: 418 },
       { src: '/projects/xts/dashboard.png', alt: 'Dashboard with net holdings, asset allocation and position summary', width: 103, height: 204 },
     ],
     highlights: [
@@ -256,15 +258,15 @@ export const projects: Project[] = [
     appStore: 'https://apps.apple.com/in/app/bullforce/id6473841422',
     playStore: 'https://play.google.com/store/apps/details?id=com.bullforce.xts&hl=en_IN&pli=1',
     screenshots: [
-      { src: '/projects/bullforce/home.jpg', alt: 'Home dashboard with indices, equity profit, net assets and profit summary', width: 361, height: 830 },
-      { src: '/projects/bullforce/stock-detail.jpg', alt: 'Stock detail with Buy and Sell, today\'s performance and market depth', width: 400, height: 866 },
-      { src: '/projects/bullforce/order-ticket.jpg', alt: 'Order ticket with order types, quantity, GTT and swipe to buy', width: 375, height: 850 },
-      { src: '/projects/bullforce/sector-performance.jpg', alt: 'Sector performance heatmap for NSE and BSE', width: 375, height: 862 },
-      { src: '/projects/bullforce/add-funds.jpg', alt: 'Add funds with net banking, UPI, Google Pay and PhonePe', width: 400, height: 866 },
-      { src: '/projects/bullforce/link-bank.jpg', alt: 'Link bank account with a one-rupee verification', width: 400, height: 866 },
-      { src: '/projects/bullforce/photo-identity.jpg', alt: 'Onboarding: photo identity check with face match and liveness scores', width: 375, height: 812 },
-      { src: '/projects/bullforce/signature.jpg', alt: 'Onboarding: signature capture', width: 375, height: 812 },
-      { src: '/projects/bullforce/two-factor.jpg', alt: 'Prompt to enable two-factor authentication', width: 400, height: 866 },
+      { src: '/projects/bullforce/home.jpg', thumb: '/projects/bullforce/thumbs/home.jpg', alt: 'Home dashboard with indices, equity profit, net assets and profit summary', width: 361, height: 830 },
+      { src: '/projects/bullforce/stock-detail.jpg', thumb: '/projects/bullforce/thumbs/stock-detail.jpg', alt: 'Stock detail with Buy and Sell, today\'s performance and market depth', width: 400, height: 866 },
+      { src: '/projects/bullforce/order-ticket.jpg', thumb: '/projects/bullforce/thumbs/order-ticket.jpg', alt: 'Order ticket with order types, quantity, GTT and swipe to buy', width: 375, height: 850 },
+      { src: '/projects/bullforce/sector-performance.jpg', thumb: '/projects/bullforce/thumbs/sector-performance.jpg', alt: 'Sector performance heatmap for NSE and BSE', width: 375, height: 862 },
+      { src: '/projects/bullforce/add-funds.jpg', thumb: '/projects/bullforce/thumbs/add-funds.jpg', alt: 'Add funds with net banking, UPI, Google Pay and PhonePe', width: 400, height: 866 },
+      { src: '/projects/bullforce/link-bank.jpg', thumb: '/projects/bullforce/thumbs/link-bank.jpg', alt: 'Link bank account with a one-rupee verification', width: 400, height: 866 },
+      { src: '/projects/bullforce/photo-identity.jpg', thumb: '/projects/bullforce/thumbs/photo-identity.jpg', alt: 'Onboarding: photo identity check with face match and liveness scores', width: 375, height: 812 },
+      { src: '/projects/bullforce/signature.jpg', thumb: '/projects/bullforce/thumbs/signature.jpg', alt: 'Onboarding: signature capture', width: 375, height: 812 },
+      { src: '/projects/bullforce/two-factor.jpg', thumb: '/projects/bullforce/thumbs/two-factor.jpg', alt: 'Prompt to enable two-factor authentication', width: 400, height: 866 },
     ],
     highlights: [
       { icon: 'layers', title: 'Modular-first architecture', text: 'An enterprise mobile system designed with a modular-first architecture.' },
@@ -335,14 +337,14 @@ export const projects: Project[] = [
     appStore: 'https://apps.apple.com/us/app/alley-data/id1367464100',
     playStore: 'https://play.google.com/store/apps/details?id=com.datallc.alley',
     screenshots: [
-      { src: '/projects/alleydata/schedule.jpg', alt: 'Staff schedule with a month calendar and the day\'s individuals', width: 400, height: 825 },
-      { src: '/projects/alleydata/menu.jpg', alt: 'Main menu: Schedule, Individuals, Messages, Timesheet, Mileage Log and Signature', width: 400, height: 825 },
-      { src: '/projects/alleydata/individual-menu.jpg', alt: 'Everything for one individual: eMAR, TAR, incidents, daily chores, behavior support and care forms', width: 400, height: 825 },
-      { src: '/projects/alleydata/emar.jpg', alt: 'eMAR with routine, PRN and behavior medication tabs', width: 400, height: 825 },
-      { src: '/projects/alleydata/homemaker-care.jpg', alt: 'Homemaker personal care tasks, each with a Submit button', width: 400, height: 842 },
-      { src: '/projects/alleydata/daily-chores.jpg', alt: 'Daily chores with a confirmation code before submitting', width: 400, height: 826 },
-      { src: '/projects/alleydata/mileage-route.jpg', alt: 'Mileage log route shown on a map', width: 400, height: 825 },
-      { src: '/projects/alleydata/incident.jpg', alt: 'Incident report, step 1 of 4', width: 400, height: 825 },
+      { src: '/projects/alleydata/schedule.jpg', thumb: '/projects/alleydata/thumbs/schedule.jpg', alt: 'Staff schedule with a month calendar and the day\'s individuals', width: 400, height: 825 },
+      { src: '/projects/alleydata/menu.jpg', thumb: '/projects/alleydata/thumbs/menu.jpg', alt: 'Main menu: Schedule, Individuals, Messages, Timesheet, Mileage Log and Signature', width: 400, height: 825 },
+      { src: '/projects/alleydata/individual-menu.jpg', thumb: '/projects/alleydata/thumbs/individual-menu.jpg', alt: 'Everything for one individual: eMAR, TAR, incidents, daily chores, behavior support and care forms', width: 400, height: 825 },
+      { src: '/projects/alleydata/emar.jpg', thumb: '/projects/alleydata/thumbs/emar.jpg', alt: 'eMAR with routine, PRN and behavior medication tabs', width: 400, height: 825 },
+      { src: '/projects/alleydata/homemaker-care.jpg', thumb: '/projects/alleydata/thumbs/homemaker-care.jpg', alt: 'Homemaker personal care tasks, each with a Submit button', width: 400, height: 842 },
+      { src: '/projects/alleydata/daily-chores.jpg', thumb: '/projects/alleydata/thumbs/daily-chores.jpg', alt: 'Daily chores with a confirmation code before submitting', width: 400, height: 826 },
+      { src: '/projects/alleydata/mileage-route.jpg', thumb: '/projects/alleydata/thumbs/mileage-route.jpg', alt: 'Mileage log route shown on a map', width: 400, height: 825 },
+      { src: '/projects/alleydata/incident.jpg', thumb: '/projects/alleydata/thumbs/incident.jpg', alt: 'Incident report, step 1 of 4', width: 400, height: 825 },
     ],
     highlights: [
       { icon: 'heart', title: 'Built for I/DD care providers', text: 'An easy-to-use, affordable way for developmental disability agencies to enter and manage data at the point of care.' },

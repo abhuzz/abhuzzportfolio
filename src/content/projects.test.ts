@@ -46,6 +46,7 @@ describe('projects', () => {
     for (const p of projects) {
       for (const shot of p.screenshots ?? []) {
         expect(existsSync(`public${shot.src}`), `${p.slug}: ${shot.src}`).toBe(true);
+        if (shot.thumb) expect(existsSync(`public${shot.thumb}`), `${p.slug}: ${shot.thumb}`).toBe(true);
         expect(shot.width).toBeGreaterThan(0);
         expect(shot.height).toBeGreaterThan(0);
         expect(shot.alt.length).toBeGreaterThan(10);
@@ -98,6 +99,15 @@ describe('projects', () => {
 
   it('keeps the demo sign-in screen, with its sample email, out of the public screenshots', () => {
     for (const shot of findProject('alleydata')!.screenshots!) expect(shot.src).not.toMatch(/sign-?in|login/);
+  });
+
+  it('gives every screenshot shown in a teaser or featured card a thumbnail, except the transparent XTS dashboard', () => {
+    for (const slug of ['xtsapp', 'bullforce', 'alleydata']) {
+      for (const shot of findProject(slug)!.screenshots!) {
+        if (shot.src.endsWith('/dashboard.png')) expect(shot.thumb).toBeUndefined();
+        else expect(shot.thumb, `${slug}: ${shot.src}`).toBeDefined();
+      }
+    }
   });
 });
 

@@ -160,10 +160,10 @@ page renders must give the same result on the server and in the browser: no `win
 
 ### Images
 
-Project screenshots live in `public/projects/<project>/`. Keep them near the size they are shown (about 400 px wide); a very tall full-page capture should be cut at phone-screen height.
+Project screenshots live in `public/projects/<project>/`. Keep them near the size they are shown (about 400 px wide); a very tall full-page capture should be cut at phone-screen height. Featured projects also need a small copy (about 240 px wide, set as `thumb` on the screenshot in `projects.ts`) in `public/projects/<project>/thumbs/`: the Home teasers and the featured cards use those, which keeps Home light.
 
 Keep pictures close to the size they're shown at. The favicon is a 48 px copy (`favicon-48.png`) and the
-home picture a 560 px copy (`spaceprofile-560.png`); the full-size originals stay in `public/` for the
+home picture a 560 px WebP copy (`spaceprofile-560.webp`, 52 KB instead of 296 KB as a PNG); the full-size originals stay in `public/` for the
 share preview and other uses. Contribution pictures are 280 px copies (`*-280.png`, twice the 140 px they
 are shown at); give each one's `imageWidth` and `imageHeight` in `src/content/contributions.ts`.
 Lighthouse in the PR check warns when a page grows past 1.6 MB.
