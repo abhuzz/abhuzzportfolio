@@ -39,6 +39,7 @@ const ProjectDetailPage = () => {
         </div>
         <h1 className="page-title project-detail-title">{project.title}</h1>
         <p className="section-text">{project.description}</p>
+        {project.notice && <p className="project-notice" role="note">{project.notice}</p>}
 
         <div className="project-detail-meta">
           {stacksOf(project).map(stack => (
@@ -81,6 +82,18 @@ const ProjectDetailPage = () => {
           <h2 id="highlights-title" className="section-title">Highlights</h2>
           <ProjectHighlights highlights={project.highlights} />
         </section>
+      )}
+
+      {project.figures && project.figures.length > 0 && (
+        <GlassCard className="project-detail-section">
+          <h2 className="section-title">Results</h2>
+          {project.figures.map(figure => (
+            <figure key={figure.src} className="project-figure">
+              <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+              <figcaption>{figure.caption}</figcaption>
+            </figure>
+          ))}
+        </GlassCard>
       )}
 
       {project.flow && (

@@ -77,7 +77,7 @@ Text and data live in `src/content/`, so most changes don't touch any page code.
 
 | To change | Edit |
 |---|---|
-| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. Optional fields make a richer page: `screenshots`, `highlights` (icon cards), `flow` (a numbered journey, such as onboarding), `architecture` (a layered diagram), `appStore` and `playStore` (store badges), and `featured: true` (a wide card first on Projects and a teaser on Home; XTS, BullForce and Alley Data are featured). |
+| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. Optional fields make a richer page: `screenshots`, `highlights` (icon cards), `flow` (a numbered journey, such as onboarding), `architecture` (a layered diagram), `appStore` and `playStore` (store badges), and `figures` (a captioned chart in a Results section), `notice` (an honest note under the description), and `featured: true` (a wide card first on Projects and a teaser on Home; XTS, BullForce, SurgiNav XR and Alley Data are featured). |
 | Jobs | `src/content/experience.ts` (the earliest start date sets "years of experience") |
 | Skills | `src/content/skills.ts` |
 | Learning resources | `src/content/contributions.ts` (newest first; `topics` feed the topic filter) |

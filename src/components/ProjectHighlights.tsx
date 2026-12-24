@@ -2,7 +2,10 @@ import {
   Activity,
   Building2,
   CalendarDays,
+  Camera,
+  CheckCircle2,
   ClipboardList,
+  Cpu,
   Fingerprint,
   HeartPulse,
   Layers,
@@ -14,8 +17,10 @@ import {
   Pill,
   Plug,
   Radio,
+  Ruler,
   ShieldCheck,
   Split,
+  Target,
   WifiOff,
   Zap,
 } from 'lucide-react';
@@ -43,6 +48,11 @@ const ICONS: Record<HighlightIcon, LucideIcon> = {
   message: MessageSquare,
   clipboard: ClipboardList,
   lock: Lock,
+  camera: Camera,
+  ruler: Ruler,
+  cpu: Cpu,
+  checkCircle: CheckCircle2,
+  target: Target,
 };
 
 // A grid of short "what I built" points, each with an icon.

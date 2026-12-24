@@ -124,7 +124,7 @@ test('the XTS page shows its screenshots, highlights and architecture', async ({
 
 test('the Home page teases each featured project and opens it', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Featured project')).toHaveCount(3);
+  await expect(page.getByText('Featured project')).toHaveCount(4);
   await page.getByRole('link', { name: /See BullForce/ }).click();
   await expect(page).toHaveURL(/\/projects\/bullforce$/);
   await expect(page.getByRole('heading', { level: 1, name: 'BullForce' })).toBeVisible();
@@ -160,6 +160,24 @@ test('the Alley Data page shows its screenshots, highlights and feature map', as
   for (let i = 0; i < 8; i++) {
     await shots.nth(i).scrollIntoViewIfNeeded();
     await expect.poll(() => shots.nth(i).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.waitForLoadState('networkidle');
+  expect(errors).toEqual([]);
+});
+
+test('the SurgiNav XR page shows its drawing, results chart, notice and measurement steps', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', message => message.type() === 'error' && errors.push(message.text()));
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/projects/surginav-xr/');
+  await expect(page.getByRole('note')).toContainText('not a medical device');
+  await expect(page.getByRole('heading', { level: 2, name: 'Results' })).toBeVisible();
+  await expect(page.locator('.flow-step')).toHaveCount(5);
+  const images = page.locator('.screenshot img, .project-figure img');
+  await expect(images).toHaveCount(2);
+  for (let i = 0; i < 2; i++) {
+    await images.nth(i).scrollIntoViewIfNeeded();
+    await expect.poll(() => images.nth(i).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   }
   await page.waitForLoadState('networkidle');
   expect(errors).toEqual([]);
