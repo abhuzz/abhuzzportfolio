@@ -53,9 +53,9 @@ describe('projects', () => {
     }
   });
 
-  it('features the two fintech projects, XTS first', () => {
+  it('features XTS, BullForce and Alley Data, in that order', () => {
     const featured = projects.filter(p => p.featured);
-    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce']);
+    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce', 'alleydata']);
   });
 
   it('gives XTS its screenshots, highlights and architecture', () => {
@@ -83,6 +83,21 @@ describe('projects', () => {
     const bull = findProject('bullforce')!;
     expect(bull.appStore).toBe('https://apps.apple.com/in/app/bullforce/id6473841422');
     expect(bull.playStore).toContain('play.google.com/store/apps/details?id=com.bullforce.xts');
+  });
+
+  it('gives Alley Data its screenshots, highlights, feature map and store links', () => {
+    const alley = findProject('alleydata')!;
+    expect(alley.domains).toEqual(['Healthcare']);
+    expect(alley.screenshots).toHaveLength(8);
+    expect(alley.highlights!.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(alley.highlights!.map(h => h.title)).size).toBe(alley.highlights!.length);
+    expect(alley.architecture!.layers.map(l => l.label)).toContain('Staff menu');
+    expect(alley.appStore).toBe('https://apps.apple.com/us/app/alley-data/id1367464100');
+    expect(alley.playStore).toBe('https://play.google.com/store/apps/details?id=com.datallc.alley');
+  });
+
+  it('keeps the demo sign-in screen, with its sample email, out of the public screenshots', () => {
+    for (const shot of findProject('alleydata')!.screenshots!) expect(shot.src).not.toMatch(/sign-?in|login/);
   });
 });
 

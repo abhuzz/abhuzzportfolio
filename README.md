@@ -77,7 +77,7 @@ Text and data live in `src/content/`, so most changes don't touch any page code.
 
 | To change | Edit |
 |---|---|
-| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. Optional fields make a richer page: `screenshots`, `highlights` (icon cards), `flow` (a numbered journey, such as onboarding), `architecture` (a layered diagram), `appStore` and `playStore` (store badges), and `featured: true` (a wide card first on Projects and a teaser on Home; XTS and BullForce are featured). |
+| Projects | `src/content/projects.ts`: each needs a `slug` (its address) and `domains`; the stack filter is worked out from `tags`, and App Store links get live details automatically. A new project gets its own pre-rendered page and sitemap entry. Optional fields make a richer page: `screenshots`, `highlights` (icon cards), `flow` (a numbered journey, such as onboarding), `architecture` (a layered diagram), `appStore` and `playStore` (store badges), and `featured: true` (a wide card first on Projects and a teaser on Home; XTS, BullForce and Alley Data are featured). |
 | Jobs | `src/content/experience.ts` (the earliest start date sets "years of experience") |
 | Skills | `src/content/skills.ts` |
 | Learning resources | `src/content/contributions.ts` (newest first; `topics` feed the topic filter) |
@@ -187,10 +187,11 @@ Lighthouse runs on all six pages plus a project page and fails the PR if perform
 
 ## The portfolio PDF
 
-`public/Portfolio_Abhay_Korat.pdf` is linked from the Projects page and is a Pages export. Its cover and pages 3 and 4
-are the original export; page 2 (projects list) and the last two pages (featured XTS and BullForce) were rebuilt as HTML
-with the same fonts and spliced in, so the page numbers in the footers still run in order. If a project changes, update the
-matching entry on page 2 and its featured page, and keep the links intact.
+`public/Portfolio_Abhay_Korat.pdf` is linked from the Projects page and is a Pages export. Its cover and page 4
+(Legacy Vault, achievements, latest project) are the original export; pages 2 and 3 (the projects lists) and the last
+three pages (featured XTS, BullForce and Alley Data) were rebuilt as HTML with the same fonts and spliced in, so the page
+numbers in the footers still run in order. If a project changes, update its entry on page 2 or 3 and its featured page, and
+keep the links intact. The screenshots on the featured pages are small copies (about 220 px wide) to keep the file light.
 
 ## Deployment
 

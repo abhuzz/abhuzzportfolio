@@ -1,4 +1,24 @@
-import { Activity, Building2, Fingerprint, Layers, Package, Palette, Plug, Radio, ShieldCheck, Split, Zap } from 'lucide-react';
+import {
+  Activity,
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  Fingerprint,
+  HeartPulse,
+  Layers,
+  Lock,
+  MapPin,
+  MessageSquare,
+  Package,
+  Palette,
+  Pill,
+  Plug,
+  Radio,
+  ShieldCheck,
+  Split,
+  WifiOff,
+  Zap,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import GlassCard from './GlassCard';
 import type { Highlight, HighlightIcon } from '../content/projects';
@@ -15,6 +35,14 @@ const ICONS: Record<HighlightIcon, LucideIcon> = {
   fingerprint: Fingerprint,
   zap: Zap,
   package: Package,
+  heart: HeartPulse,
+  calendar: CalendarDays,
+  mapPin: MapPin,
+  wifiOff: WifiOff,
+  pill: Pill,
+  message: MessageSquare,
+  clipboard: ClipboardList,
+  lock: Lock,
 };
 
 // A grid of short "what I built" points, each with an icon.

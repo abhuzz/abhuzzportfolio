@@ -104,13 +104,13 @@ describe('routes', () => {
     expect(document.querySelector('.architecture')).toBeNull();
   });
 
-  it('puts the featured projects first on the Projects page, wide, with their screenshots', () => {
+  it('puts the three featured projects first on the Projects page, wide, with their screenshots', () => {
     renderAt('/projects');
     const titles = [...document.querySelectorAll('.project-card .project-title')].map(h => h.textContent);
-    expect(titles.slice(0, 2)).toEqual(['XTSApp', 'BullForce']);
-    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(2);
-    expect(screen.getAllByText('Featured')).toHaveLength(2);
-    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9);
+    expect(titles.slice(0, 3)).toEqual(['XTSApp', 'BullForce', 'AlleyData']);
+    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(3);
+    expect(screen.getAllByText('Featured')).toHaveLength(3);
+    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9 + 8);
   });
 
   it('shows BullForce\'s onboarding journey, diagram and both store links', () => {
@@ -128,10 +128,26 @@ describe('routes', () => {
     expect(screen.getByRole('link', { name: 'Get it on Google Play: BullForce' })).toBeInTheDocument();
   });
 
+  it('shows Alley Data\'s feature map, highlights and both store links', () => {
+    renderAt('/projects/alleydata');
+    expect(screen.getByRole('heading', { level: 2, name: 'Highlights' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'What is inside the app' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Staff menu' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download on the App Store: AlleyData' })).toHaveAttribute('href', expect.stringContaining('id1367464100'));
+    expect(screen.getByRole('link', { name: 'Get it on Google Play: AlleyData' })).toHaveAttribute('href', expect.stringContaining('com.datallc.alley'));
+  });
+
+  it('lets you filter the projects by the Healthcare domain', () => {
+    renderAt('/projects?domain=healthcare');
+    expect(screen.getByText(/Showing 1 of \d+ projects/)).toBeInTheDocument();
+    expect(document.querySelector('.project-card .project-title')?.textContent).toBe('AlleyData');
+  });
+
   it('teases each featured project on Home and links to it', () => {
     renderAt('/');
-    expect(screen.getAllByText('Featured project')).toHaveLength(2);
+    expect(screen.getAllByText('Featured project')).toHaveLength(3);
     expect(screen.getByRole('link', { name: /See XTSApp/ })).toHaveAttribute('href', '/projects/xtsapp');
     expect(screen.getByRole('link', { name: /See BullForce/ })).toHaveAttribute('href', '/projects/bullforce');
+    expect(screen.getByRole('link', { name: /See AlleyData/ })).toHaveAttribute('href', '/projects/alleydata');
   });
 });

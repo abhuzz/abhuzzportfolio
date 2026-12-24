@@ -75,5 +75,11 @@ describe('seo', () => {
     expect(tags).toContain('"@type":"MobileApplication"');
     expect(tags).toContain('"downloadUrl":"https://apps.apple.com/in/app/bullforce/id6473841422"');
   });
+
+  it('describes Alley Data as a mobile application with its App Store link', () => {
+    const tags = renderHeadTags('/projects/alleydata');
+    expect(headFor('/projects/alleydata').title).toBe('AlleyData | Abhay Korat');
+    expect(tags).toContain('"downloadUrl":"https://apps.apple.com/us/app/alley-data/id1367464100"');
+  });
 });
 
