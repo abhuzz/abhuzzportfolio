@@ -94,7 +94,7 @@ const ProjectsPage = () => {
                   <ul className="featured-shots" tabIndex={0} aria-label={`${project.title} screenshots, scroll sideways`}>
                     {project.screenshots.map(shot => (
                       <li key={shot.src}>
-                        <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+                        <img src={shot.thumb ?? shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
                       </li>
                     ))}
                   </ul>

@@ -12,7 +12,8 @@
         "http://localhost:4175/contributions/",
         "http://localhost:4175/contact/",
         "http://localhost:4175/projects/xtsapp/",
-        "http://localhost:4175/projects/bullforce/"
+        "http://localhost:4175/projects/bullforce/",
+        "http://localhost:4175/projects/alleydata/"
       ],
       "numberOfRuns": 1,
       "settings": {

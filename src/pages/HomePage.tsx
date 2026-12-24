@@ -15,7 +15,7 @@ const HomePage = () => (
         <div className="cyber-orbit orbit-2" />
         <div className="cyber-orbit orbit-3" />
         <div className="profile-image-wrapper">
-          <img src="/spaceprofile-560.png" alt="Abhay Korat" className="profile-image" width={560} height={560} fetchPriority="high" />
+          <img src="/spaceprofile-560.webp" alt="Abhay Korat" className="profile-image" width={560} height={560} fetchPriority="high" />
           <div className="hologram-overlay" />
         </div>
       </div>
