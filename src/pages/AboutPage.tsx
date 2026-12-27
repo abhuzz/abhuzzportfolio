@@ -7,6 +7,8 @@ import { AiSkillsSection } from '../components/AiSkills';
 
 const AboutPage = () => (
   <div className="page about-page">
+    <AiSkillsSection />
+
     <GlassCard>
       <h2 className="section-title">Professional Summary</h2>
       <p className="section-text">
@@ -45,8 +47,6 @@ const AboutPage = () => (
         <li>Technical leadership: ADRs, design docs, architecture reviews, critical PR approval, and mentoring 12+ engineers through reviews and pairing</li>
       </ul>
     </GlassCard>
-
-    <AiSkillsSection />
 
     <GlassCard>
       <h2 className="section-title">Technical Skills</h2>
