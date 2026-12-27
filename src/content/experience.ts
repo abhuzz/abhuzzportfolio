@@ -4,6 +4,8 @@ export interface Experience {
   role: string;
   period: string;
   achievements: string[];
+  /** AI skills that apply to this role, shown as chips. */
+  aiSkills?: string[];
 }
 
 export const experiences: Experience[] = [
@@ -20,7 +22,8 @@ export const experiences: Experience[] = [
       'Defined the testing strategy (XCTest unit tests, XCUITest UI tests, snapshot tests, Flutter unit and widget tests) with coverage, linting, code review and release-readiness gates',
       'Designed API contracts with middleware teams covering REST, pagination, error handling, offline sync and versioning',
       'Built CI/CD with GitHub Actions, GitLab CI/CD Runners and script-based runs; mentor 12+ engineers through reviews, pairing and architecture discussions'
-    ]
+    ],
+    aiSkills: ['Integrating AI into product architecture', 'Agent design with Google ADK', 'Edge AI trade-offs']
   },
   {
     company: 'Finoux Solutions Private Limited',
@@ -32,7 +35,8 @@ export const experiences: Experience[] = [
       'Designed white-label Flutter architecture enabling single codebase deployment across multiple brands and environments',
       'Established modular architecture and CI/CD pipelines using GitHub Actions + CodeMagic, reducing release cycles by 40%',
       'Mentoring team of 12+ engineers, conducting code reviews, and driving sprint planning'
-    ]
+    ],
+    aiSkills: ['AI agents with Google ADK', 'AI-accelerated CI/CD', 'ChatGPT for engineering work']
   },
   {
     company: 'Sunflower Lab',
@@ -45,7 +49,8 @@ export const experiences: Experience[] = [
       'Reduced app size by 25% and improved startup time by 35% through performance optimization',
       'Implemented automated CI/CD pipelines with Fastlane and Firebase App Distribution',
       'Mentored junior developers and conducted architecture reviews'
-    ]
+    ],
+    aiSkills: ['Edge AI on mobile', 'AI-assisted development', 'On-device models in app architecture']
   },
   {
     company: 'Knackit',
