@@ -18,5 +18,5 @@ export const coreSkills: SkillCategory[] = [
   { category: 'CI/CD & Release', skills: ['GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Fastlane', 'CodeMagic', 'Code Signing & Provisioning', 'CocoaPods', 'SPM', 'App Store Connect & TestFlight', 'Phased Releases', 'Feature Flags', 'Firebase App Distribution'] },
   { category: 'Platform Features', skills: ['APNs & Push Notifications', 'StoreKit IAP & Subscriptions', 'Tap to Pay on iPhone', 'Card Readers & POS', 'PCI DSS', 'Payment Gateways', 'CallKit / VoIP', 'BLE / CoreBluetooth', 'Localisation in 14+ Languages'] },
   { category: 'Leadership', skills: ['ADRs & Design Docs', 'RCA Reports', 'Technical Roadmap', 'Architecture Reviews', 'Critical PR Approval', 'Mentoring 12+ Engineers', 'Agile / Scrum'] },
-  { category: 'Also', skills: ['AI-assisted Development'] }
+  { category: 'AI & Agents', skills: ['Google Agent Development Kit (ADK)', 'AI Agents & Tool Use', 'Edge AI & On-device ML', 'ML Kit Pose Estimation', 'AI in Product Architecture', 'AI-assisted Development', 'ChatGPT for Work'] }
 ];

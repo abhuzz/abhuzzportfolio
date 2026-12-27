@@ -3,6 +3,7 @@ import GlassCard from '../components/GlassCard';
 import ContactForm from '../components/ContactForm';
 import { BOOKING_URL, CONTACT } from '../content/site';
 import { services } from '../content/services';
+import { AiCertificates } from '../components/AiSkills';
 
 // A fixed pseudo-random sequence: the particles look scattered, never jump
 // on re-render, and match between the pre-rendered HTML and the browser.
@@ -42,6 +43,10 @@ const ContactPage = () => {
             </GlassCard>
           ))}
         </div>
+        <GlassCard className="services-ai">
+          <h2 className="section-title">AI licences and certificates</h2>
+          <AiCertificates />
+        </GlassCard>
         <div className="services-cta">
           {BOOKING_URL && (
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">

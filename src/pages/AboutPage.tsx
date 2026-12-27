@@ -3,6 +3,7 @@ import GlassCard from '../components/GlassCard';
 import { coreSkills } from '../content/skills';
 import { YEARS_OF_EXPERIENCE } from '../content/stats';
 import SkillConstellation from '../magic/SkillConstellation';
+import { AiSkillsSection } from '../components/AiSkills';
 
 const AboutPage = () => (
   <div className="page about-page">
@@ -44,6 +45,8 @@ const AboutPage = () => (
         <li>Technical leadership: ADRs, design docs, architecture reviews, critical PR approval, and mentoring 12+ engineers through reviews and pairing</li>
       </ul>
     </GlassCard>
+
+    <AiSkillsSection />
 
     <GlassCard>
       <h2 className="section-title">Technical Skills</h2>

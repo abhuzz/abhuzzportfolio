@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import WarpTimeline from '../magic/WarpTimeline';
 import { experiences } from '../content/experience';
+import { RoleAiSkills } from '../components/AiSkills';
 
 // "Jan 2026 – Present" → "2026"
 const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? '';
@@ -33,6 +34,7 @@ const ExperiencePage = () => (
                 <li key={i}>{achievement}</li>
               ))}
             </ul>
+            {exp.aiSkills && <RoleAiSkills skills={exp.aiSkills} />}
           </GlassCard>
         </div>
       ))}

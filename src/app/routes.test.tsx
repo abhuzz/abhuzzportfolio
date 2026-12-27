@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './routes';
@@ -158,5 +158,21 @@ describe('routes', () => {
     expect(screen.getByRole('note')).toHaveTextContent(/not a medical device/i);
     expect(screen.getByRole('heading', { level: 2, name: 'Results' })).toBeInTheDocument();
     expect(document.querySelectorAll('.flow-step')).toHaveLength(5);
+  });
+
+  it('shows AI skills on Home, About, Experience and Contact', () => {
+    renderAt('/');
+    expect(screen.getByRole('heading', { level: 2, name: /Building with AI/ })).toBeInTheDocument();
+    cleanup();
+    renderAt('/about');
+    expect(screen.getByRole('heading', { level: 2, name: 'AI Skills' })).toBeInTheDocument();
+    expect(screen.getByText('Building Agents with the Google Agent Development Toolkit (ADK)', { selector: 'strong' })).toBeInTheDocument();
+    cleanup();
+    renderAt('/experience');
+    expect(screen.getAllByLabelText('AI skills for this role')).toHaveLength(3);
+    cleanup();
+    renderAt('/contact');
+    expect(screen.getByRole('heading', { level: 2, name: 'AI in your product' })).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem').some(li => li.textContent?.includes('ChatGPT for Work'))).toBe(true);
   });
 });

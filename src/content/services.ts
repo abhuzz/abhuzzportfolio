@@ -17,6 +17,11 @@ export const services: Service[] = [
     points: ['Flutter and Dart', 'Swift and SwiftUI, watchOS', 'Kotlin and Jetpack Compose, Wear OS', 'Payments, offline sync and real-time data'],
   },
   {
+    title: 'AI in your product',
+    summary: 'Working out where AI belongs in an app, then building it so it is safe, measurable and easy to change.',
+    points: ['Agents built with the Google Agent Development Kit', 'On-device (edge) AI for speed and privacy', 'Where a model fits in the architecture', 'AI-assisted engineering for your team'],
+  },
+  {
     title: 'Team leadership',
     summary: 'Leading and growing mobile teams so they ship steadily and safely.',
     points: ['Design docs and ADRs', 'Code review and quality gates', 'Mentoring engineers', 'Release planning'],
