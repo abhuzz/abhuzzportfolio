@@ -182,7 +182,8 @@ export const projects: Project[] = [
     ],
     tags: ['Flutter', 'Dart', 'Hive', 'MVVM', 'Clean Architecture', 'Excel', 'PDF', 'JSON', 'Provider'],
     highlight: 'Featured Product',
-    link: 'https://apps.apple.com/us/app/lekha-sheet/id6761659449'
+    link: 'https://abhaykorat.com/LekhaSheet/',
+    appStore: 'https://apps.apple.com/us/app/lekha-sheet/id6761659449'
   },
   {
     slug: 'xtsapp',
