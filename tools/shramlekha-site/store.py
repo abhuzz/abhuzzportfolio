@@ -1,6 +1,6 @@
 # The App Store switch. When Apple releases the app, set APP_LIVE to True, run build.py and publish.
 # Until then the site says "Coming soon" and links nowhere, because Apple's page does not exist yet.
-APP_LIVE = False
+APP_LIVE = True
 
 APP_STORE_ID = "6804784281"
 # No country in the address, so Apple opens the visitor's own store.

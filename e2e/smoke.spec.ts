@@ -124,7 +124,7 @@ test('the XTS page shows its screenshots, highlights and architecture', async ({
 
 test('the Home page teases each featured project and opens it', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Featured project')).toHaveCount(4);
+  await expect(page.getByText('Featured project')).toHaveCount(5);
   await page.getByRole('link', { name: /See BullForce/ }).click();
   await expect(page).toHaveURL(/\/projects\/bullforce$/);
   await expect(page.getByRole('heading', { level: 1, name: 'BullForce' })).toBeVisible();

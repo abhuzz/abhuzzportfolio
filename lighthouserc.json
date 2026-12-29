@@ -14,7 +14,8 @@
         "http://localhost:4175/projects/xtsapp/",
         "http://localhost:4175/projects/bullforce/",
         "http://localhost:4175/projects/alleydata/",
-        "http://localhost:4175/projects/surginav-xr/"
+        "http://localhost:4175/projects/surginav-xr/",
+        "http://localhost:4175/projects/shramlekha/"
       ],
       "numberOfRuns": 1,
       "settings": {

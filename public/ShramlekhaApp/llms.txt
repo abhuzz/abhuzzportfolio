@@ -4,7 +4,7 @@
 
 Key facts:
 - Maker: SAHASTRASTACK (India). Support: sahastrastack@gmail.com
-- Platforms: iPhone and Apple Watch (Pro plan), coming soon to the App Store; Android later.
+- Platforms: iPhone and Apple Watch (Pro plan), on the App Store; Android later.
 - Markets: India (English, Hindi, Gujarati), United States and United Kingdom pages.
 - Languages: English, Hindi (मजदूर खाता: हाजिरी व पगार), Gujarati (મજૂર ખાતું: હાજરી અને પગાર).
 - Free plan: up to 2 projects and 10 workers per project. Pro removes limits and adds factory projects, voice entry, the home-screen widget, the Apple Watch app and automatic backups. Business adds AI attendance-card scanning (50 AI credits every calendar month; extra packs of 30, 90 or 270 credits at INR 299, 899, 2599) and teams. India monthly prices: Pro INR 699, Business INR 999. Other countries: shown in the App Store.

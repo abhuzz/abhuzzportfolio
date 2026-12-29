@@ -54,9 +54,9 @@ describe('projects', () => {
     }
   });
 
-  it('features XTS, BullForce, SurgiNav XR and Alley Data', () => {
+  it('features Shramlekha, XTS, BullForce, SurgiNav XR and Alley Data', () => {
     const featured = projects.filter(p => p.featured);
-    expect(featured.map(p => p.slug)).toEqual(['xtsapp', 'bullforce', 'surginav-xr', 'alleydata']);
+    expect(featured.map(p => p.slug)).toEqual(['shramlekha', 'xtsapp', 'bullforce', 'surginav-xr', 'alleydata']);
   });
 
   it('gives XTS its screenshots, highlights and architecture', () => {
@@ -102,12 +102,29 @@ describe('projects', () => {
   });
 
   it('gives every screenshot shown in a teaser or featured card a thumbnail, except the transparent XTS dashboard', () => {
-    for (const slug of ['xtsapp', 'bullforce', 'alleydata']) {
+    for (const slug of ['shramlekha', 'xtsapp', 'bullforce', 'alleydata']) {
       for (const shot of findProject(slug)!.screenshots!) {
         if (shot.src.endsWith('/dashboard.png')) expect(shot.thumb).toBeUndefined();
         else expect(shot.thumb, `${slug}: ${shot.src}`).toBeDefined();
       }
     }
+  });
+
+  it('presents Shramlekha as a live App Store app with its features, screenshots, flow and architecture', () => {
+    const app = findProject('shramlekha')!;
+    expect(app.status).toBe('Live');
+    expect(app.appStore).toBe('https://apps.apple.com/us/app/shramlekha/id6804784281');
+    expect(app.link).toBe('https://abhaykorat.com/ShramlekhaApp/');
+    expect(app.screenshots).toHaveLength(8);
+    for (const shot of app.screenshots!) {
+      expect(existsSync(`public${shot.src}`), shot.src).toBe(true);
+      expect(existsSync(`public${shot.thumb}`), shot.thumb).toBe(true);
+    }
+    expect(app.highlights!.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(app.highlights!.map(h => h.title)).size).toBe(app.highlights!.length);
+    expect(app.flow!.steps).toHaveLength(5);
+    expect(app.architecture!.layers.length).toBeGreaterThanOrEqual(5);
+    expect(app.notice).toMatch(/estimates/i);
   });
 
   it('presents SurgiNav XR as a Healthcare prototype, with an honest notice and its results chart', () => {
