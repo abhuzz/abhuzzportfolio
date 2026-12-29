@@ -104,13 +104,13 @@ describe('routes', () => {
     expect(document.querySelector('.architecture')).toBeNull();
   });
 
-  it('puts the four featured projects first on the Projects page, wide, with their screenshots', () => {
+  it('puts the five featured projects first on the Projects page, wide, with their screenshots', () => {
     renderAt('/projects');
     const titles = [...document.querySelectorAll('.project-card .project-title')].map(h => h.textContent);
-    expect(titles.slice(0, 4)).toEqual(['XTSApp', 'BullForce', 'SurgiNav XR', 'AlleyData']);
-    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(4);
-    expect(screen.getAllByText('Featured')).toHaveLength(4);
-    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(4 + 9 + 1 + 8);
+    expect(titles.slice(0, 5)).toEqual(['Shramlekha', 'XTSApp', 'BullForce', 'SurgiNav XR', 'AlleyData']);
+    expect(document.querySelectorAll('.project-card-featured')).toHaveLength(5);
+    expect(screen.getAllByText('Featured')).toHaveLength(5);
+    expect(document.querySelectorAll('.featured-shots img')).toHaveLength(8 + 4 + 9 + 1 + 8);
   });
 
   it('shows BullForce\'s onboarding journey, diagram and both store links', () => {
@@ -146,11 +146,20 @@ describe('routes', () => {
 
   it('teases each featured project on Home and links to it', () => {
     renderAt('/');
-    expect(screen.getAllByText('Featured project')).toHaveLength(4);
+    expect(screen.getAllByText('Featured project')).toHaveLength(5);
+    expect(screen.getByRole('link', { name: /See Shramlekha/ })).toHaveAttribute('href', '/projects/shramlekha');
     expect(screen.getByRole('link', { name: /See XTSApp/ })).toHaveAttribute('href', '/projects/xtsapp');
     expect(screen.getByRole('link', { name: /See BullForce/ })).toHaveAttribute('href', '/projects/bullforce');
     expect(screen.getByRole('link', { name: /See AlleyData/ })).toHaveAttribute('href', '/projects/alleydata');
     expect(screen.getByRole('link', { name: /See SurgiNav XR/ })).toHaveAttribute('href', '/projects/surginav-xr');
+  });
+
+  it('shows Shramlekha with its App Store link, flow and architecture', () => {
+    renderAt('/projects/shramlekha');
+    expect(screen.getByRole('link', { name: 'Download on the App Store: Shramlekha' })).toHaveAttribute('href', 'https://apps.apple.com/us/app/shramlekha/id6804784281');
+    expect(screen.getByRole('heading', { level: 2, name: 'A month with Shramlekha' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.flow-step')).toHaveLength(5);
+    expect(screen.getByRole('heading', { level: 2, name: 'How the app is built' })).toBeInTheDocument();
   });
 
   it('shows the SurgiNav XR notice, results chart and measurement steps', () => {

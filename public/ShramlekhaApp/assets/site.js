@@ -4,7 +4,7 @@
   // ---- Settings you can change ----------------------------------------------------------------------------
   // Paste the store links here once the app is live; until then the buttons say "Coming soon".
   var STORE = {
-    ios: "",     // e.g. "https://apps.apple.com/in/app/id0000000000"
+    ios: "https://apps.apple.com/app/shramlekha/id6804784281",
     android: ""  // e.g. "https://play.google.com/store/apps/details?id=com.sahastrastack.shramlekha"
   };
   // Analytics is off until one of these is filled in. Both are cookie-free, so no cookie banner is needed.
