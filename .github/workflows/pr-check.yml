@@ -42,7 +42,9 @@ jobs:
         run: |
           set -e
           for page in SundarkandPath/index.html SundarkandPath/support/index.html \
-                      SundarkandPath/privacy/index.html SundarkandPath/terms/index.html; do
+                      SundarkandPath/privacy/index.html SundarkandPath/terms/index.html \
+                      LekhaSheet/index.html LekhaSheet/support.html \
+                      LekhaSheet/privacy.html LekhaSheet/terms.html; do
             test -s "dist/$page" || { echo "::error::Missing dist/$page"; exit 1; }
             echo "✓ $page"
           done
@@ -53,7 +55,8 @@ jobs:
           import pathlib, re, sys
           dist = pathlib.Path("dist")
           bad = 0
-          for html in dist.rglob("SundarkandPath/**/*.html"):
+          pages = [p for site in ("SundarkandPath", "LekhaSheet") for p in (dist / site).rglob("*.html")]
+          for html in pages:
               text = html.read_text(encoding="utf-8")
               for ref in re.findall(r'(?:href|src)="(/[^"#?]*)', text):
                   target = dist / ref.lstrip("/")
@@ -63,7 +66,7 @@ jobs:
                       continue
                   print(f"::error file={html}::Broken link {ref}")
                   bad += 1
-          print(f"Checked links in {len(list(dist.rglob('SundarkandPath/**/*.html')))} pages, {bad} broken")
+          print(f"Checked links in {len(pages)} pages, {bad} broken")
           sys.exit(1 if bad else 0)
           EOF
 

@@ -35,7 +35,7 @@ for (const path of PRERENDER_PATHS) {
   console.log(`prerendered ${path}`);
 }
 
-// Sitemap: keep every other entry (Sundarkand, Shramlekha), replace ours.
+// Sitemap: keep every other entry (Sundarkand, Shramlekha, LekhaSheet), replace ours.
 const lastmod = (() => {
   try {
     return execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim();

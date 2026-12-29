@@ -15,7 +15,11 @@
         "http://localhost:4175/projects/bullforce/",
         "http://localhost:4175/projects/alleydata/",
         "http://localhost:4175/projects/surginav-xr/",
-        "http://localhost:4175/projects/shramlekha/"
+        "http://localhost:4175/projects/shramlekha/",
+        "http://localhost:4175/LekhaSheet/",
+        "http://localhost:4175/LekhaSheet/support.html",
+        "http://localhost:4175/LekhaSheet/privacy.html",
+        "http://localhost:4175/LekhaSheet/terms.html"
       ],
       "numberOfRuns": 1,
       "settings": {

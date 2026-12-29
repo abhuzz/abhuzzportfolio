@@ -5,8 +5,8 @@
 
 **Live site:** [abhaykorat.com](https://abhaykorat.com)
 
-The same repository also hosts the [Sundarkand Path](https://abhaykorat.com/SundarkandPath/) and
-[Shramlekha](https://abhaykorat.com/ShramlekhaApp/) app websites, which are plain static pages in `public/`.
+The same repository also hosts the [Sundarkand Path](https://abhaykorat.com/SundarkandPath/),
+[Shramlekha](https://abhaykorat.com/ShramlekhaApp/) and [LekhaSheet](https://abhaykorat.com/LekhaSheet/) app websites, which are plain static pages in `public/`.
 
 ---
 
@@ -179,10 +179,11 @@ Lighthouse in the PR check warns when a page grows past 1.6 MB.
 
 The browser tests check that every page is pre-rendered, loads and hydrates without console errors,
 that links move between pages without reloading, and that the contact form validates and sends (the
-form service is answered by the test, so no real message goes out). Locally they use your installed
+form service is answered by the test, so no real message goes out). They also check the LekhaSheet pages: titles,
+heading order, links, images, page weight and the sample sheet. Locally they use your installed
 Google Chrome; CI installs Playwright's Chromium.
 
-Lighthouse runs on all six pages plus a project page and fails the PR if performance drops below 0.6, accessibility below
+Lighthouse runs on all six pages, some project pages and the LekhaSheet site, and fails the PR if performance drops below 0.6, accessibility below
 0.9, or best practices or SEO below 0.95. Reports are uploaded as a `test-reports` artifact.
 
 ## The portfolio PDF
@@ -208,6 +209,7 @@ keep the links intact. The screenshots on the featured pages are small copies (a
 ```
 ├── public/                    Static files served as-is
 │   ├── SundarkandPath/        Sundarkand Path app website
+│   ├── LekhaSheet/            LekhaSheet app website (landing, support, privacy, terms)
 │   ├── ShramlekhaApp/         Shramlekha app website (generated, see tools/shramlekha-site)
 │   ├── *.pdf                  CV, cover letter, portfolio
 │   └── sitemap.xml, robots.txt, CNAME, 404.html
